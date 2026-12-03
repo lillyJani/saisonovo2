@@ -943,6 +943,171 @@ const KB = {
   _matchCache: {},
 };
 
+/* ───────────── Nährwerte (Ciqual-Daten, ANSES) ─────────────
+   naehrwerte.json: ~120 Grundzutaten mit Nährwerten je 100 g und Suchmustern (deutsch/englisch).
+   Pro Rezept werden die Zutaten mit Mengenangabe in Gramm umgerechnet und aufsummiert.
+   Ergebnis ist eine Näherung – angezeigt nur, wenn genug Zutaten erkannt wurden. */
+const NW = { daten: null, matchCache: new Map(), werte: new WeakMap() };
+const _NW_KEINE_ZUTAT = /schüssel|backblech|spie(ß|ss)|förmchen|papier|folie|backform|\btopf\b|\bpfanne\b|zahnstocher|skewer|bowl\b|baking sheet/i;
+const _NW_REF_KCAL = { hauptgericht: 600, suppe: 350, salat: 350, fruehstueck: 400, dessert: 350 };
+
+async function nwLoad() {
+  if (NW.daten) return NW.daten;
+  try {
+    const res = await fetch('naehrwerte.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const d = await res.json();
+    NW.daten = (d.lebensmittel || []).map(e => ({ ...e, re: e.muster.map(m => new RegExp(m, 'i')) }));
+  } catch (e) {
+    console.warn('Nährwerte konnten nicht geladen werden:', e);
+    NW.daten = [];
+  }
+  return NW.daten;
+}
+
+// Bestes Lebensmittel für einen Zutatennamen: längster Treffer; Treffer am Wortende (Grundwort
+// eines zusammengesetzten Wortes, z. B. „Kartoffel*stärke*“) zählen mehr.
+function _nwMatch(name) {
+  if (!NW.daten || !name) return null;
+  const key = name.toLowerCase().trim();
+  if (NW.matchCache.has(key)) return NW.matchCache.get(key);
+  let best = null, bestScore = 0;
+  for (const e of NW.daten) {
+    for (const re of e.re) {
+      const m = re.exec(key);
+      if (!m) continue;
+      const ende = m.index + m[0].length;
+      const rest = key.slice(ende).match(/^[a-zäöüß]*/)[0].length;   // Buchstaben bis zum Wortende
+      const score = m[0].length + (rest <= 2 ? 5 : 0);
+      if (score > bestScore) { best = e; bestScore = score; }
+    }
+  }
+  NW.matchCache.set(key, best);
+  return best;
+}
+
+// Menge + Einheit → Gramm (null = nicht umrechenbar)
+function _nwGramm(z, e) {
+  if (z.menge == null) return null;
+  const m = Number(z.menge);
+  const u = (z.einheit || '').toLowerCase().replace(/\.$/, '');
+  const el = e.el || 12, stueck = e.stueck != null ? e.stueck : 100;
+  const F = {
+    g: 1, gramm: 1, kg: 1000, mg: 0.001, ml: 1, l: 1000, cl: 10, dl: 100,
+    el: el, tbsp: el, tl: el / 3, tsp: el / 3, prise: 0.4, pinch: 0.4, msp: 0.3, dash: 0.5, tropfen: 0.05, drop: 0.05,
+    tasse: e.tasse || 150, cup: e.tasse || 150, oz: 28.35, 'fl oz': 30, lb: 453.6, pint: 473, quart: 946,
+    zehe: e.id === 'knoblauch' ? stueck : 4, clove: e.id === 'knoblauch' ? stueck : 4,
+    stück: stueck, piece: stueck, '': stueck,
+    dose: e.stueck || 400, can: e.stueck || 400, glas: 350, jar: 350, becher: 200, bottle: 500,
+    bund: 50, bunch: 50, zweig: 2, sprig: 2, handvoll: 30, handful: 30, blatt: e.id === 'gelatine' ? 2 : 1, leaf: 1,
+    päckchen: e.stueck || 125, package: e.stueck || 125, beutel: 125, tüte: 125, block: e.stueck || 200,
+    scheibe: e.id === 'brot' ? 40 : 25, slice: e.id === 'brot' ? 40 : 25, würfel: e.stueck || 10,
+    kopf: e.stueck || 500, head: e.stueck || 500, knolle: e.stueck || 300, stange: 50, stalk: 50, stick: 50,
+    schuss: 10, dutzend: 12 * stueck,
+  };
+  // „100 Butter“ ohne Einheit: so viele Stück gibt es nicht – gemeint sind Gramm bzw. Milliliter
+  if (u === '' && m > 20 && !(e.stueck != null && e.stueck <= 5)) return m;
+  const f = F[u];
+  return f == null ? null : m * f;
+}
+
+// Nährwerte für das ganze Rezept (in der Grundmenge) – zwischengespeichert pro Rezeptobjekt
+function _nwGesamt(r) {
+  if (!NW.daten || !NW.daten.length) return null;
+  if (NW.werte.has(r)) return NW.werte.get(r);
+  const sum = { kcal: 0, eiweiss: 0, kh: 0, fett: 0, bst: 0, zucker: 0, salz: 0, gramm: 0 };
+  let mitMenge = 0, erkannt = 0, unbekanntGramm = 0;
+  const haeufig = {};
+  for (const z of r.zutaten || []) {
+    if (z.menge == null || _NW_KEINE_ZUTAT.test(z.name)) continue;
+    mitMenge += 1;
+    const e = _nwMatch(z.name);
+    if (!e) {
+      const gu = _nwGramm(z, { id: '' });                  // grob geschätztes Gewicht der unbekannten Zutat
+      if (gu != null && isFinite(gu)) unbekanntGramm += gu;
+      continue;
+    }
+    haeufig[e.id] = (haeufig[e.id] || 0) + 1;
+    let g = _nwGramm(z, e);
+    if (g == null || !isFinite(g)) continue;
+    // Fett zum Ausbacken/Frittieren: nur ein kleiner Teil bleibt im Essen
+    if (['oel', 'butter', 'margarine'].includes(e.id) && /ausback|frittier|zum braten|zum backen|fry|frying/i.test(z.name + ' ' + (z.hinweis || ''))) g *= 0.15;
+    erkannt += 1;
+    for (const k of ['kcal', 'eiweiss', 'kh', 'fett', 'bst', 'zucker', 'salz']) sum[k] += (e[k] || 0) * g / 100;
+    sum.gramm += g;
+  }
+  const abdeckung = mitMenge ? erkannt / mitMenge : 0;
+  // Mehrere Rezeptvarianten auf einer Seite (z. B. Mehl und Milch je zwei- oder dreimal): Summe wäre falsch
+  const NEBEN = ['salz', 'gewuerz', 'wasser', 'zucker', 'butter', 'oel', 'kraeuter', 'ei'];
+  const varianten = Object.entries(haeufig).filter(([id, n]) => n >= 2 && !NEBEN.includes(id)).length >= 2;
+  const ok = mitMenge >= 2 && abdeckung >= 0.75 && sum.kcal > 20 && !varianten
+    && unbekanntGramm <= 0.15 * (sum.gramm + unbekanntGramm);   // große unbekannte Zutaten (z. B. 500 g Gnocchi) verfälschen sonst alles
+  const res = { sum, mitMenge, erkannt, abdeckung, ok };
+  NW.werte.set(r, res);
+  return res;
+}
+
+// Nährwerte pro Portion (Grundrezept) + abgeleitete Kennzahlen für die Kategorien
+function kbNaehrwerte(r) {
+  const g = _nwGesamt(r);
+  if (!g || !g.ok || !r.portionen) return null;
+  const p = r.portionen, s = g.sum;
+  const pro = {};
+  for (const k of Object.keys(s)) pro[k] = s[k] / p;
+  // Unplausibel (meist mehrere Rezeptvarianten auf einer Seite oder falsche Portionsangabe): lieber nichts anzeigen
+  if (pro.kcal < 30 || pro.kcal > 1500) return null;
+  return {
+    ...pro,
+    portionen: p, geschaetzt: !!r.portionenGeschaetzt, erkannt: g.erkannt, mitMenge: g.mitMenge,
+    eiweissAnteil: s.kcal ? s.eiweiss * 4 / s.kcal : 0,
+    khAnteil: s.kcal ? s.kh * 4 / s.kcal : 0,
+    bstPro100kcal: s.kcal ? s.bst / s.kcal * 100 : 0,
+    fettPro100g: s.gramm ? s.fett / s.gramm * 100 : 0,
+  };
+}
+
+// Rezepte ohne Portionsangabe: Portionen aus den Kalorien schätzen (Richtwert je Rezeptart)
+function _nwPortionenSchaetzen(rezepte) {
+  for (const r of rezepte) {
+    if (r.portionen) continue;
+    const g = _nwGesamt(r);
+    if (!g || !g.ok) continue;
+    const ref = _NW_REF_KCAL[r.typ] || 500;
+    const max = ['dessert', 'fruehstueck'].includes(r.typ) ? 24 : 12;   // Kuchen & Brot: viele Stücke
+    r.portionen = Math.max(1, Math.min(max, Math.round(g.sum.kcal / ref)));
+    r.portionenGeschaetzt = true;
+  }
+}
+
+function _kbNaehrwertHtml(r) {
+  const n = kbNaehrwerte(r);
+  if (!n) return '';
+  const f = (x, d = 0) => _gmFmt(x, d);
+  const zeile = (lbl, val, unit, sub) => `
+          <div class="kb-nw-row${sub ? ' kb-nw-row--sub' : ''}"><span>${lbl}</span><strong>${val} ${unit}</strong></div>`;
+  return `
+      <div class="kb-nw card">
+        <div class="kb-nw-head">
+          <h2>Nährwerte <small>pro Portion, ca.</small></h2>
+          <div class="kb-nw-kcal"><strong>${f(Math.round(n.kcal / 10) * 10, 0)}</strong><span>kcal</span></div>
+        </div>
+        <div class="kb-nw-bar" aria-hidden="true">
+          <span style="flex:${Math.max(n.eiweiss * 4, 0.01)}" class="kb-nw-p"></span>
+          <span style="flex:${Math.max(n.kh * 4, 0.01)}" class="kb-nw-k"></span>
+          <span style="flex:${Math.max(n.fett * 9, 0.01)}" class="kb-nw-f"></span>
+        </div>
+        <div class="kb-nw-grid">
+          ${zeile('<i class="kb-nw-dot kb-nw-p"></i>Eiweiß', f(n.eiweiss), 'g')}
+          ${zeile('<i class="kb-nw-dot kb-nw-k"></i>Kohlenhydrate', f(n.kh), 'g')}
+          ${zeile('davon Zucker', f(n.zucker), 'g', true)}
+          ${zeile('<i class="kb-nw-dot kb-nw-f"></i>Fett', f(n.fett), 'g')}
+          ${zeile('Ballaststoffe', f(n.bst), 'g')}
+          ${zeile('Salz', f(n.salz, 1), 'g')}
+        </div>
+        <p class="kb-nw-note">Näherung aus ${n.erkannt} von ${n.mitMenge} Zutaten mit Mengenangabe${n.geschaetzt ? `, Portionenzahl geschätzt (${n.portionen})` : ''}. Zutaten ohne Menge (z. B. Salz nach Geschmack) sind nicht enthalten. Daten: <a href="https://ciqual.anses.fr" target="_blank" rel="noopener">Ciqual (ANSES)</a>.</p>
+      </div>`;
+}
+
 async function kbLoad() {
   if (KB.rezepte) return KB.rezepte;
   // rezepte.json = eigene Saisonovo-Rezepte; rezepte-wikibooks.json = Rezepte aus dem deutschen
@@ -957,10 +1122,11 @@ async function kbLoad() {
       return [];
     }
   };
-  const [eigene, wiki] = await Promise.all([laden('rezepte.json', true), laden('rezepte-wikibooks.json', false)]);
+  const [eigene, wiki] = await Promise.all([laden('rezepte.json', true), laden('rezepte-wikibooks.json', false), nwLoad()]);
   const ids = new Set(eigene.map(r => r.id));
   const titel = new Set(eigene.map(r => (r.titel || '').trim().toLowerCase()));   // gleiche Gerichte nicht doppelt
   KB.rezepte = [...eigene, ...wiki.filter(r => r && r.id && r.titel && r.lizenz && !ids.has(r.id) && !titel.has(r.titel.trim().toLowerCase()))];
+  _nwPortionenSchaetzen(KB.rezepte);
   return KB.rezepte;
 }
 kbLoad();
@@ -1053,7 +1219,8 @@ function kbRecipeInfo(r, portionen) {
 
   const score = saisonZutaten ? summe / saisonZutaten : 0.5;
   let status;
-  if (!saisonZutaten) status = { key: 'neutral', label: 'Saisonunabhängig', dot: '⚪' };
+  if (!saisonZutaten && r.lizenz?.sprache === 'en') status = { key: 'neutral', label: 'Saison nicht erkannt (englische Zutaten)', dot: '⚪' };
+  else if (!saisonZutaten) status = { key: 'neutral', label: 'Saisonunabhängig', dot: '⚪' };
   else if (score >= 0.75 && rot === 0) status = { key: 'saison', label: 'In Saison', dot: '🟢' };
   else if (score >= 0.4) status = { key: 'teils', label: 'Teilweise saisonal', dot: '🟡' };
   else status = { key: 'aus', label: 'Außerhalb der Saison', dot: '🔴' };
@@ -1176,24 +1343,48 @@ function kbSetSearch(q) {
   kbRenderList();
 }
 
+// Herz aus dem Heroicons-Set (24px): leer = „outline“, gefüllt = „solid“ – wie die übrigen App-Icons.
+function kbHeart(gefuellt, size = 22) {
+  return gefuellt
+    ? `<svg class="hi-heart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="${size}" height="${size}" aria-hidden="true"><path d="m11.645 20.91-.007-.003-.022-.012a15.247 15.247 0 0 1-.383-.218 25.18 25.18 0 0 1-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0 1 12 5.052 5.5 5.5 0 0 1 16.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 0 1-4.244 3.17 15.247 15.247 0 0 1-.383.219l-.022.012-.007.004-.003.001a.752.752 0 0 1-.704 0l-.003-.001Z" /></svg>`
+    : `<svg class="hi-heart" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="${size}" height="${size}" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" /></svg>`;
+}
+
+// Kleine farbige Markierungen unter dem Rezeptnamen – dieselben Regeln wie die Kategorien
+function _kbBadges(r) {
+  const out = [];
+  const tags = r.tags || [];
+  const kat = key => { const k = KB_KATEGORIEN.find(x => x.key === key); try { return !!k && k.test(r); } catch (e) { return false; } };
+  if (tags.includes('vegan')) out.push({ cls: 'vegan', label: 'vegan' });
+  else if (tags.includes('vegetarisch')) out.push({ cls: 'veggie', label: 'vegetarisch' });
+  if (!tags.includes('vegan') && kat('laktosefrei')) out.push({ cls: 'laktose', label: 'laktosefrei' });
+  if (kat('glutenfrei')) out.push({ cls: 'gluten', label: 'glutenfrei' });
+  if (kat('highprotein')) out.push({ cls: 'protein', label: 'High Protein' });
+  if (kat('lowcarb')) out.push({ cls: 'lowcarb', label: 'Low Carb' });
+  if (kat('kalorienarm')) out.push({ cls: 'light', label: 'kalorienarm' });
+  if (kat('ballaststoffe')) out.push({ cls: 'fibre', label: 'ballaststoffreich' });
+  if (kat('fettarm')) out.push({ cls: 'fat', label: 'fettarm' });
+  if (kat('schnell')) out.push({ cls: 'quick', label: 'schnell' });
+  if (r.lizenz?.sprache === 'en') out.push({ cls: 'lang', label: 'EN' });
+  return out;
+}
+
 function _kbCardHtml(r, info, favs, inOverlay) {
   const fav = favs.includes(r.id);
-  const tags = [];
-  if ((r.tags || []).includes('vegan')) tags.push('<span class="kb-tag kb-tag--vegan">vegan</span>');
-  else if ((r.tags || []).includes('vegetarisch')) tags.push('<span class="kb-tag">vegetarisch</span>');
-  const saisonText = info.saisonZutaten ? `${info.gruen} von ${info.saisonZutaten} frischen Zutaten in Saison` : 'Nur Vorratszutaten';
+  const tags = _kbBadges(r).map(b => `<span class="kb-badge kb-badge--${b.cls}">${b.label}</span>`);
+  const saisonTitel = info.saisonZutaten ? `${info.status.label}: ${info.gruen} von ${info.saisonZutaten} frischen Zutaten in Saison`
+    : r.lizenz?.sprache === 'en' ? 'Saison nicht erkannt' : 'Nur Vorratszutaten';
   const open = inOverlay ? `kbOvOpen('rezept','${r.id}')` : `kbOpenRecipe('${r.id}')`;
   return `
     <div class="kb-card g9" onclick="${open}" role="button" tabindex="0">
       <div class="kb-card-thumb span-2 kb-thumb--${info.status.key}">${r.emoji || '🍽️'}${r.bild ? `<img class="kb-thumb-img" src="${_gmEsc(r.bild)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>
       <div class="kb-card-body span-6">
-        <div class="kb-card-title">${_gmEsc(r.titel)}</div>
-        <div class="kb-card-meta">${[r.zeit ? `${r.zeit} Min.` : '', r.portionen ? `${r.portionen} Port.` : ''].filter(Boolean).join(' · ')} ${tags.join('')}</div>
-        <div class="kb-card-season kb-season--${info.status.key}">${info.status.dot} ${saisonText}</div>
+        <div class="kb-card-title"><span class="kb-dot kb-dot--${info.status.key}" title="${_gmEsc(saisonTitel)}" aria-label="${_gmEsc(saisonTitel)}"></span><span>${_gmEsc(r.titel)}</span></div>
+        ${tags.length ? `<div class="kb-badges">${tags.join('')}</div>` : ''}
       </div>
       ${r.eigene
-        ? '<span class="kb-fav kb-fav--own span-1" aria-label="Importiert und gespeichert">♥</span>'
-        : `<button class="kb-fav span-1${fav ? ' active' : ''}" onclick="event.stopPropagation();kbToggleFav('${r.id}')" aria-label="${fav ? 'Nicht mehr speichern' : 'Rezept speichern'}">${fav ? '♥' : '♡'}</button>`}
+        ? `<span class="kb-fav kb-fav--own span-1" aria-label="Importiert und gespeichert">${kbHeart(true)}</span>`
+        : `<button class="kb-fav span-1${fav ? ' active' : ''}" onclick="event.stopPropagation();kbToggleFav('${r.id}')" aria-label="${fav ? 'Nicht mehr speichern' : 'Rezept speichern'}">${kbHeart(fav)}</button>`}
     </div>`;
 }
 
@@ -1267,34 +1458,69 @@ function kbOpenToday() {
 
 /* ───────────── Kategorien ───────────── */
 
-const _KB_GLUTEN_RE = /(mehl|brot|brötchen|brösel|hafer|nudel|pasta|weizen|dinkel|gerste|roggen|couscous|bulgur|grieß)/i;
+const _KB_GLUTEN_RE = /(mehl|brot|brötchen|semmel|brösel|hafer|nudel|pasta|spaghetti|weizen|dinkel|gerste|graupen|roggen|couscous|bulgur|grieß|seitan|teig|zwieback|keks|bier\b|lasagne|spätzle|knödel|gnocchi|cannelloni|ravioli|tortelli|toast|baguette|ciabatta|pumpernickel)/i;
 
+// Milchprodukte: über ernaehrung.json und die Nährwert-Zuordnung (erkennt auch englische Zutaten).
+// Pflanzliche Varianten (Kokosmilch, Sojamilch, Erdnussbutter …) zählen nicht.
+const _KB_MILCH_IDS = ['milch', 'sahne', 'saure_sahne', 'joghurt', 'quark', 'kaese', 'mozzarella', 'butter'];
+const _KB_PFLANZLICH_RE = /soja|soy|hafer|oat|mandel|almond|kokos|coconut|reis(?:milch|drink)|rice milk|vegan|pflanzlich|plant|margarine|erdnuss|peanut|nussmus|cashew/i;
 function _kbHatMilch(r) {
-  return (r.zutaten || []).some(z => !_KB_VORRAT_RE.test(z.name) && _matchErnaehrung(z.name)?._kategorie === 'milchprodukte');
+  if ((r.tags || []).includes('vegan')) return false;
+  return (r.zutaten || []).some(z => {
+    if (_KB_VORRAT_RE.test(z.name) || _KB_PFLANZLICH_RE.test(z.name)) return false;
+    if (_matchErnaehrung(z.name)?._kategorie === 'milchprodukte') return true;
+    const e = typeof _nwMatch === 'function' ? _nwMatch(z.name) : null;
+    return !!e && _KB_MILCH_IDS.includes(e.id);
+  });
+}
+
+// Gluten: Weizen, Dinkel, Roggen, Gerste, Hafer & Co. – deutsch und englisch.
+// Glutenfreie Mehle (Reis-, Mais-, Kichererbsen-, Buchweizenmehl …) sind ausgenommen.
+const _KB_GLUTEN_EN_RE = /\b(flour|bread|breadcrumbs?|pasta|noodles?|wheat|barley|rye|oats?|oatmeal|couscous|bulgur|semolina|seitan|spelt|panko|crackers?|pita|naan|chapati|roti|puris?|pastry|spaghetti|macaroni|vermicelli|beer)\b/i;
+const _KB_GLUTENFREI_MEHL_RE = /(reis|rice|kichererbsen|chickpea|gram|besan|mandel|almond|kokos|coconut|mais|corn|maize|buchweizen|buckwheat|teff|kartoffel|potato|tapioka|tapioca|soja|soy|hirse|millet|quinoa|amaranth|glutenfrei|gluten-?free)[- ]?(mehl|flour|stärke|starch|nudeln|noodles|pasta|bread|brot)/i;
+function _kbHatGluten(r) {
+  // „Mehl oder Reismehl“: enthält gluten, sobald eine der Möglichkeiten Gluten hat
+  return (r.zutaten || []).some(z => z.name.split(/\s+(?:oder|or|bzw\.?)\s+|\s*\/\s*/i).some(n => {
+    if (_KB_GLUTENFREI_MEHL_RE.test(n)) return false;
+    return _KB_GLUTEN_RE.test(n) || _KB_GLUTEN_EN_RE.test(n);
+  }));
 }
 
 const KB_KATEGORIEN = [
+  { key: 'alle',         icon: '📚', titel: 'Gesamtes Kochbuch', test: () => true, alphabetisch: true,
+    hinweis: 'Alle Rezepte von A bis Z. Die farbigen Markierungen zeigen auf einen Blick, was dich erwartet.' },
   { key: 'saison',       icon: '🟢', titel: 'In Saison',        test: r => r._info.status.key === 'saison' },
   { key: 'vegetarisch',  icon: '🥕', titel: 'Vegetarisch',      test: r => (r.tags || []).some(t => t === 'vegetarisch' || t === 'vegan') },
   { key: 'vegan',        icon: '🌱', titel: 'Vegan',            test: r => (r.tags || []).includes('vegan') },
   { key: 'laktosefrei',  icon: '🥛', titel: 'Laktosefrei',      test: r => !_kbHatMilch(r),
     hinweis: 'Ohne Milch, Butter, Sahne, Käse, Joghurt oder Quark.' },
-  { key: 'glutenfrei',   icon: '🌾', titel: 'Ohne Gluten',      test: r => !(r.zutaten || []).some(z => _KB_GLUTEN_RE.test(z.name)),
+  { key: 'glutenfrei',   icon: '🌾', titel: 'Ohne Gluten',      test: r => !_kbHatGluten(r),
     hinweis: 'Ohne Mehl, Brot, Hafer & Co. Bei Zöliakie bitte die Packungsangaben von Brühe und Gewürzen prüfen.' },
   { key: 'schnell',      icon: '⏱️', titel: 'Schnell (≤ 30 Min.)', test: r => r.zeit && r.zeit <= 30 },
+  { key: 'highprotein',  icon: '💪', titel: 'High Protein',     test: r => { const n = kbNaehrwerte(r); return !!n && n.eiweissAnteil >= 0.20 && n.eiweiss >= 10; },
+    hinweis: 'Mindestens 20 % der Kalorien aus Eiweiß und mindestens 10 g Eiweiß pro Portion (berechnet, Näherung).' },
+  { key: 'lowcarb',      icon: '🥑', titel: 'Low Carb',         test: r => { const n = kbNaehrwerte(r); return !!n && n.khAnteil <= 0.26; },
+    hinweis: 'Höchstens 26 % der Kalorien aus Kohlenhydraten (berechnet, Näherung).' },
+  { key: 'kalorienarm',  icon: '🪶', titel: 'Kalorienarm',      test: r => { const n = kbNaehrwerte(r); return !!n && !n.geschaetzt && n.kcal <= 400; },
+    hinweis: 'Höchstens 400 kcal pro Portion – nur Rezepte mit angegebener Portionenzahl (berechnet, Näherung).' },
+  { key: 'ballaststoffe', icon: '🫘', titel: 'Ballaststoffreich', test: r => { const n = kbNaehrwerte(r); return !!n && n.bstPro100kcal >= 3; },
+    hinweis: 'Mindestens 3 g Ballaststoffe pro 100 kcal (berechnet, Näherung).' },
+  { key: 'fettarm',      icon: '💧', titel: 'Fettarm',          test: r => { const n = kbNaehrwerte(r); return !!n && n.fettPro100g <= 3; },
+    hinweis: 'Höchstens 3 g Fett pro 100 g (berechnet, Näherung).' },
   { key: 'hauptgericht', icon: '🍽️', titel: 'Hauptgerichte',    test: r => r.typ === 'hauptgericht' },
   { key: 'suppe',        icon: '🍲', titel: 'Suppen & Eintöpfe', test: r => r.typ === 'suppe' },
   { key: 'salat',        icon: '🥗', titel: 'Salate',           test: r => r.typ === 'salat' },
   { key: 'fruehstueck',  icon: '🥣', titel: 'Frühstück & Snacks', test: r => r.typ === 'fruehstueck' },
   { key: 'dessert',      icon: '🍰', titel: 'Süßes',            test: r => r.typ === 'dessert' },
   { key: 'wikibooks',    icon: '📖', titel: 'Wikibooks-Kochbuch', test: r => !!r.lizenz,
-    hinweis: 'Rezepte aus dem freien Wikibooks-Kochbuch (de.wikibooks.org). Lizenz: CC BY-SA 4.0 – die Quelle steht bei jedem Rezept.' },
+    hinweis: 'Rezepte aus dem freien Wikibooks-Kochbuch (de.wikibooks.org) und vegane Rezepte aus dem englischen Wikibooks Cookbook (auf Englisch). Lizenz: CC BY-SA 4.0 – die Quelle steht bei jedem Rezept.' },
 ];
 
 function _kbKategorieRezepte(key) {
   const k = KB_KATEGORIEN.find(x => x.key === key);
   if (!k) return [];
-  return _kbRanked(kbAllRecipes()).filter(r => { try { return k.test(r); } catch (e) { return false; } });
+  const list = _kbRanked(kbAllRecipes()).filter(r => { try { return k.test(r); } catch (e) { return false; } });
+  return k.alphabetisch ? list.sort((a, b) => a.titel.localeCompare(b.titel, 'de', { sensitivity: 'base' })) : list;
 }
 
 /* ───────────── Overlay (Rezept des Tages, Kategorien, Gespeichert) ───────────── */
@@ -1362,8 +1588,8 @@ function kbOvRender(keepScroll) {
     const aktion = istTemp
       ? `<button class="kb-ov-save" onclick="kbImportSave()">Speichern</button>`
       : r.eigene
-        ? `<span class="kb-ov-saved">♥ Gespeichert</span>`
-        : `<button class="kb-fav${fav ? ' active' : ''}" onclick="kbToggleFav('${r.id}')" aria-label="${fav ? 'Nicht mehr speichern' : 'Rezept speichern'}">${fav ? '♥' : '♡'}</button>`;
+        ? `<span class="kb-ov-saved">${kbHeart(true, 16)} Gespeichert</span>`
+        : `<button class="kb-fav${fav ? ' active' : ''}" onclick="kbToggleFav('${r.id}')" aria-label="${fav ? 'Nicht mehr speichern' : 'Rezept speichern'}">${kbHeart(fav)}</button>`;
     head.innerHTML = `${back}<div class="kb-ov-actions">${aktion}${close}</div>`;
     const kicker = top.opts.heute
       ? `<div class="kb-ov-kicker">✨ Rezept des Tages · ${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</div>`
@@ -1399,10 +1625,10 @@ function kbOvRender(keepScroll) {
     const eigene = _kbRanked(st.eigene);
     head.innerHTML = `${back}${close}`;
     body.innerHTML = `
-      <h2 class="kb-ov-title">♥ Gespeichert</h2>
+      <h2 class="kb-ov-title kb-ov-title--icon">${kbHeart(true, 24)} Gespeichert</h2>
       <div class="kb-list">${gemerkt.length
         ? gemerkt.map(r => _kbCardHtml(r, r._info, favs, true)).join('')
-        : `<div class="card kb-empty"><div style="font-size:30px;margin-bottom:6px">♡</div>Noch nichts gespeichert. Tippe bei einem Rezept auf das Herz, um es hier zu sammeln.</div>`}</div>
+        : `<div class="card kb-empty"><div class="kb-empty-icon">${kbHeart(false, 32)}</div>Noch nichts gespeichert. Tippe bei einem Rezept auf das Herz, um es hier zu sammeln.</div>`}</div>
       ${eigene.length ? `<div class="section-label">Importierte Rezepte</div><div class="kb-list">${eigene.map(r => _kbCardHtml(r, r._info, favs, true)).join('')}</div>` : ''}
       <button class="recipe-import-btn-prominent kb-import-cta" onclick="kbOvClose();showRecipeImport()">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="18" height="18" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" /></svg>
@@ -1432,7 +1658,7 @@ function kbToggleFav(id) {
   const added = i === -1;
   if (added) st.favoriten.push(id); else st.favoriten.splice(i, 1);
   kbSaveStore(st);
-  _showToast(added ? '♥ Gespeichert' : 'Aus „Gespeichert“ entfernt');
+  _showToast(added ? 'Gespeichert' : 'Aus „Gespeichert“ entfernt');
   _kbRerender();
   if (_kbOvIsOpen() && document.getElementById('pane-kochbuch')) { kbRenderSavedButton(); kbRenderList(); }
 }
@@ -1527,6 +1753,7 @@ function _kbRecipeBodyHtml(r, info, inOverlay) {
       ${r.beschreibung ? `<p class="sub">${_gmEsc(r.beschreibung)}</p>` : ''}
       <div class="kb-chip-row">
         ${r.zeit ? `<span class="kb-chip">⏱️ ${r.zeit} Min.</span>` : ''}
+        ${r.lizenz?.sprache === 'en' ? '<span class="kb-chip kb-chip-lang">EN · auf Englisch</span>' : ''}
         ${(r.tags || []).includes('vegan') ? '<span class="kb-chip">🌱 vegan</span>' : (r.tags || []).includes('vegetarisch') ? '<span class="kb-chip">🥕 vegetarisch</span>' : ''}
         <span class="kb-chip kb-season--${info.status.key}">${info.status.dot} ${info.status.label}</span>
       </div>
@@ -1537,8 +1764,11 @@ function _kbRecipeBodyHtml(r, info, inOverlay) {
           <span class="kb-stat-lbl">frische Zutaten im ${_GM_MONATE[new Date().getMonth()]} in Saison</span>
         </div>
         <div class="kb-stat span-5">
-          <span class="kb-stat-val kb-co2--${co2Lbl.cls}">≈ ${_gmFmt(info.co2Portion, 2)} kg</span>
-          <span class="kb-stat-lbl">CO₂ pro Portion* · ${co2Lbl.text}</span>
+          ${info.erfasst
+            ? `<span class="kb-stat-val kb-co2--${co2Lbl.cls}">≈ ${_gmFmt(info.co2Portion, 2)} kg</span>
+          <span class="kb-stat-lbl">CO₂ pro Portion* · ${co2Lbl.text}</span>`
+            : `<span class="kb-stat-val">–</span>
+          <span class="kb-stat-lbl">CO₂ pro Portion: keine Zutat erkannt</span>`}
         </div>
       </div>
 
@@ -1555,9 +1785,10 @@ function _kbRecipeBodyHtml(r, info, inOverlay) {
       <button class="btn-primary" onclick="kbAddToList()">🛒 Zutaten auf die Einkaufsliste</button>
 
       ${schritteHtml ? `<h2 style="margin-top:var(--s-xl)">Zubereitung</h2>${schritteHtml}` : ''}
+      ${_kbNaehrwertHtml(r)}
       ${r.quelle ? `<a class="btn-outline kb-source-link" href="${_gmEsc(r.quelle)}" target="_blank" rel="noopener">${/instagram\.com/i.test(r.quelle) ? 'Zum Instagram-Beitrag ↗' : 'Zum Originalrezept ↗'}</a>` : ''}
       ${r.lizenz ? _kbLizenzHtml(r.lizenz) : ''}
-      ${KB.temp && r.id === KB.temp.id ? `<button class="btn-outline kb-import-save-big" onclick="kbImportSave()">♡ Im Kochbuch speichern</button>` : ''}
+      ${KB.temp && r.id === KB.temp.id ? `<button class="btn-outline kb-import-save-big" onclick="kbImportSave()">${kbHeart(false, 18)} Im Kochbuch speichern</button>` : ''}
 
       <div class="kb-cook-card">
         ${cooked
@@ -1581,7 +1812,7 @@ function kbRenderDetail(keepScroll) {
     <div class="scroll-area kb-detail">
       <div class="kb-detail-topbar">
         <button onclick="kbCloseDetail()" aria-label="Zurück" class="kb-back"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" width="24" height="24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" /></svg></button>
-        <button class="kb-fav kb-fav--lg${fav ? ' active' : ''}" onclick="kbToggleFav('${r.id}')" aria-label="${fav ? 'Nicht mehr speichern' : 'Rezept speichern'}">${fav ? '♥' : '♡'}</button>
+        <button class="kb-fav kb-fav--lg${fav ? ' active' : ''}" onclick="kbToggleFav('${r.id}')" aria-label="${fav ? 'Nicht mehr speichern' : 'Rezept speichern'}">${kbHeart(fav, 26)}</button>
       </div>
       ${_kbRecipeBodyHtml(r, info, false)}
     </div>`;
@@ -2056,7 +2287,7 @@ function kbImportSave() {
     id = 'own-' + Date.now();
     st.eigene.unshift({ ...t, id, eigene: true, importiertAm: new Date().toISOString().slice(0, 10) });
     kbSaveStore(st);
-    _showToast('♥ Unter „Gespeichert“ abgelegt');
+    _showToast('Unter „Gespeichert“ abgelegt');
   }
   KB.temp = null;
   KB.ov.forEach(e => { if (e.view === 'rezept' && e.arg === 'import-tmp') e.arg = id; });
@@ -3094,3 +3325,95 @@ try { listClearBought({ render: false }); } catch (e) { console.warn(e); }
   });
   document.addEventListener('touchcancel', ende);
 })();
+
+/* ══════════════════════════════════════════
+   EINKAUFSLISTE: nach links wischen → roter Löschknopf
+   ══════════════════════════════════════════ */
+// Wie bei Mail-Apps: Artikel nach links ziehen, dann erscheint rechts der rote Löschknopf.
+// Kurz ziehen = Knopf bleibt offen (antippen löscht), weit ziehen = direkt löschen.
+(function listSwipe() {
+  const OFFEN = 88;              // Breite des sichtbaren Löschknopfs
+  let st = null;                 // { row, item, x0, y0, basis, achse, dx }
+
+  const schliessenAlle = (ausser) => {
+    document.querySelectorAll('#list-items .swipe-row.open').forEach(r => {
+      if (r === ausser) return;
+      r.classList.remove('open');
+      const it = r.querySelector('.list-item');
+      it.style.transition = 'transform .2s ease';
+      it.style.transform = '';
+    });
+  };
+
+  document.addEventListener('pointerdown', e => {
+    const item = e.target.closest && e.target.closest('#list-items .swipe-row > .list-item');
+    if (!item || e.target.closest('button') || (e.pointerType === 'mouse' && e.button !== 0)) {
+      if (!e.target.closest || !e.target.closest('#list-items .swipe-row')) schliessenAlle();
+      return;
+    }
+    const row = item.parentElement;
+    schliessenAlle(row);
+    st = { row, item, x0: e.clientX, y0: e.clientY, basis: row.classList.contains('open') ? -OFFEN : 0, achse: null, dx: 0 };
+  });
+
+  document.addEventListener('pointermove', e => {
+    if (!st) return;
+    const dx = e.clientX - st.x0, dy = e.clientY - st.y0;
+    if (!st.achse) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      st.achse = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      if (st.achse === 'y') { st = null; return; }        // senkrecht = normal scrollen
+      st.row.classList.add('swiping');
+      st.item.style.transition = 'none';
+      try { st.item.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+    const breite = st.row.offsetWidth;
+    st.dx = Math.min(0, Math.max(-breite, st.basis + dx));
+    st.item.style.transform = `translateX(${st.dx}px)`;
+    e.preventDefault();
+  }, { passive: false });
+
+  const ende = () => {
+    if (!st) return;
+    const { row, item } = st;
+    if (st.achse === 'x') {
+      listSwipeWasDrag._flag = true;                       // den folgenden Klick nicht als „Details öffnen“ werten
+      setTimeout(() => { listSwipeWasDrag._flag = false; }, 60);
+      const breite = row.offsetWidth;
+      item.style.transition = 'transform .2s ease';
+      if (st.dx < -breite * 0.6) {
+        listSwipeDelete(Number(row.dataset.id));
+      } else if (st.dx < -OFFEN / 2) {
+        row.classList.add('open');
+        item.style.transform = `translateX(${-OFFEN}px)`;
+      } else {
+        row.classList.remove('open');
+        item.style.transform = '';
+      }
+      row.classList.remove('swiping');
+    }
+    st = null;
+  };
+  document.addEventListener('pointerup', ende);
+  document.addEventListener('pointercancel', ende);
+})();
+
+function listSwipeWasDrag() {
+  // vom Klick-Handler der Artikel abgefragt (app.js: listItemClick)
+  return document.querySelector('#list-items .swipe-row.swiping') !== null || listSwipeWasDrag._flag === true;
+}
+
+// Löschen mit kurzer Animation: Artikel fährt nach links raus, Zeile klappt zu
+function listSwipeDelete(id) {
+  const row = document.querySelector(`#list-items .swipe-row[data-id="${id}"]`);
+  if (!row) { removeItem(id); return; }
+  const item = row.querySelector('.list-item');
+  row.style.height = row.offsetHeight + 'px';
+  item.style.transition = 'transform .18s ease';
+  item.style.transform = `translateX(-${row.offsetWidth}px)`;
+  setTimeout(() => {
+    row.style.transition = 'height .18s ease';
+    row.style.height = '0px';
+  }, 160);
+  setTimeout(() => removeItem(id), 360);
+}
