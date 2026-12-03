@@ -196,7 +196,7 @@ const GM_BADGES = [
 ];
 
 // Monatsabzeichen: 20 nachhaltige Gerichte aus dem Kochbuch in einem Monat
-// (alle Kochbuch-Rezepte sind vegetarisch/vegan und saisonal bewertet).
+// (bei vegetarischem/veganem Profil werden nur passende Rezepte vorgeschlagen).
 const GM_MONAT_ZIEL = 20;
 const GM_MONAT_ICONS = ['🥬', '🥕', '🌱', '🌿', '🍓', '🍒', '🫐', '🍅', '🍎', '🎃', '🍄', '🌰'];
 
@@ -787,8 +787,41 @@ function listFinalizeTrips() {
     if ((e.items || []).length && !_listHatFleisch(e.items) && typeof updateChallengeProgress === 'function') {
       updateChallengeProgress('veggie-week', 1);
     }
+    // Flugfrei: nur Tage, deren Artikel schon mit Bezugsart gespeichert wurden
+    const its = e.items || [];
+    if (its.length && its.every(x => 'regelKey' in x) && !its.some(x => x.regelKey === 'import_flug') &&
+        typeof updateChallengeProgress === 'function') {
+      updateChallengeProgress('flugfrei-3', 1);
+    }
   }
   if (changed) _listSaveHistory(h);
+}
+
+// Challenges rund um den Einkauf: Lagerware, Hülsenfrüchte, neue Sorten.
+const _LIST_HUELSEN_RE = /(linse|kichererbse|bohne|erbse|lupine|edamame|mungbohne|kidney)/i;
+const _LIST_KEINE_HUELSEN_RE = /(kaffee|kakao|vanille|tonka|erbsenprotein-?drink)/i;
+function _listChallengeKauf(item, produkt, saison) {
+  if (typeof updateChallengeProgress !== 'function') return;
+  if (saison?.regelKey === 'regional_lager') updateChallengeProgress('lager-5', 1);
+  if (produkt?.kategorie === 'Huelsenfruechte' ||
+      (_LIST_HUELSEN_RE.test(item.text || '') && !_LIST_KEINE_HUELSEN_RE.test(item.text || ''))) {
+    updateChallengeProgress('huelsen-3', 1);
+  }
+  if (produkt) {
+    // Alle bisher gekauften Sorten; beim ersten Mal aus dem Verlauf aufbauen
+    const KEY = 'gruenkorb-gekaufte-sorten';
+    let sorten = null;
+    try { sorten = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { sorten = null; }
+    if (!Array.isArray(sorten)) {
+      sorten = [...new Set(_listHistory().flatMap(h => (h.items || []).map(x => x.produktId))
+        .filter(id => id && id !== item.produktId))];
+    }
+    if (!sorten.includes(produkt.id)) {
+      sorten.push(produkt.id);
+      updateChallengeProgress('neu-3', 1);
+    }
+    localStorage.setItem(KEY, JSON.stringify(sorten));
+  }
 }
 
 function listRecordPurchase(item) {
@@ -819,7 +852,12 @@ function listRecordPurchase(item) {
     }
 
     e.items = (e.items || []).filter(x => x.listId !== item.id);
-    e.items.push(_listItemSnapshot(item));
+    const snap = _listItemSnapshot(item);
+    const produkt = item.produktId && typeof _saisondaten !== 'undefined' && _saisondaten
+      ? _saisondaten.produkte.find(pr => pr.id === item.produktId) : null;
+    const saison = produkt && typeof _calculateSaisonScore === 'function' ? _calculateSaisonScore(produkt, []) : null;
+    snap.regelKey = saison?.regelKey || null;   // für „Flugfrei einkaufen“
+    e.items.push(snap);
     e.footprint = typeof _computeFootprintTotals === 'function' ? _computeFootprintTotals(e.items) : null;
 
     if (!item.purchaseScored) {
@@ -834,6 +872,7 @@ function listRecordPurchase(item) {
         }
         if (typeof updateChallengeProgress === 'function') updateChallengeProgress('regional-seasonal', 1);
       }
+      _listChallengeKauf(item, produkt, saison);
     }
     item.purchaseDay = tag;
 
@@ -1141,13 +1180,34 @@ function kbSaveStore(st) {
   localStorage.setItem(KB_KEY, JSON.stringify(st));
 }
 
+// Wer sich als vegetarisch oder vegan registriert hat, bekommt nirgends Rezepte mit Fleisch oder
+// Fisch vorgeschlagen (Liste, Kategorien, Rezept des Tages, Scan, Detailansicht). Grundlage sind die
+// Tags „vegetarisch“/„vegan“, die beim Import an den Zutaten geprüft werden. Rezepte ohne Tag gelten
+// vorsichtshalber als nicht vegetarisch. Gemerkte und eigene Rezepte bleiben sichtbar.
+function kbStrengeDiaet() {
+  let diet = [];
+  try { diet = JSON.parse(localStorage.getItem('gruenkorb-profile') || '{}').diet || []; } catch (e) { diet = []; }
+  if (diet.includes('Veganer') || diet.includes('Frutarier')) return 'vegan';
+  if (diet.includes('Vegetarier')) return 'vegetarisch';
+  return null;
+}
+function kbPasstStreng(r, d = kbStrengeDiaet()) {
+  if (!d) return true;
+  const t = r.tags || [];
+  return d === 'vegan' ? t.includes('vegan') : (t.includes('vegetarisch') || t.includes('vegan'));
+}
+function kbRezepteFuerMich() {
+  const d = kbStrengeDiaet();
+  return (KB.rezepte || []).filter(r => kbPasstStreng(r, d));
+}
+
 function kbAllRecipes() {
-  return [...(KB.rezepte || []), ...kbStore().eigene];
+  return [...kbRezepteFuerMich(), ...kbStore().eigene];
 }
 
 function kbFind(id) {
   if (KB.temp && KB.temp.id === id) return KB.temp;
-  return kbAllRecipes().find(r => r.id === id) || null;
+  return [...(KB.rezepte || []), ...kbStore().eigene].find(r => r.id === id) || null;
 }
 
 function _kbDataReady() {
@@ -1243,7 +1303,7 @@ function kbRecipesWithProduct(info) {
   const ernId = typeof _matchErnaehrung === 'function' ? _matchErnaehrung(info.name || '')?.id : null;
   if (!info.produktId && !ernId) return [];
   const hits = [];
-  for (const r of KB.rezepte) {
+  for (const r of kbRezepteFuerMich()) {
     if (!KB._matchCache[r.id]) {
       KB._matchCache[r.id] = (r.zutaten || []).map(z => ({
         s: _kbMatch(z.name)?.id || null,
@@ -1438,7 +1498,7 @@ function kbDietInfo() {
 // Rezept des Tages: wechselt täglich, passt zur Ernährung im Profil und bevorzugt Rezepte,
 // die gerade voll in Saison sind. Findet sich nichts Passendes, wird die Ernährung gelockert.
 function kbRecipeOfDay() {
-  const ranked = _kbRanked(KB.rezepte || []);
+  const ranked = _kbRanked(kbRezepteFuerMich());
   const diet = kbDietInfo();
   const passend = ranked.filter(diet.passt);
   const basis = passend.length ? passend : ranked;
@@ -1618,6 +1678,7 @@ function kbOvRender(keepScroll) {
     body.innerHTML = `
       <h2 class="kb-ov-title">${k.icon} ${k.titel}</h2>
       ${k.hinweis ? `<p class="kb-ov-hint">${k.hinweis}</p>` : ''}
+      ${kbStrengeDiaet() ? `<p class="kb-ov-hint">Passend zu deinem Profil (${kbStrengeDiaet()}) siehst du nur ${kbStrengeDiaet() === 'vegan' ? 'vegane' : 'vegetarische und vegane'} Rezepte.</p>` : ''}
       <div class="kb-list">${list.map(r => _kbCardHtml(r, r._info, favs, true)).join('') || '<div class="card kb-empty">Keine Rezepte in dieser Kategorie.</div>'}</div>`;
   } else if (top.view === 'gespeichert') {
     const st = kbStore();
@@ -1657,6 +1718,14 @@ function kbToggleFav(id) {
   const i = st.favoriten.indexOf(id);
   const added = i === -1;
   if (added) st.favoriten.push(id); else st.favoriten.splice(i, 1);
+  // Rezeptsammler-Challenge: jedes Rezept zählt nur einmal (kein Mehrfach-Zählen durch An/Aus)
+  if (added) {
+    st.jeGemerkt = st.jeGemerkt || [];
+    if (!st.jeGemerkt.includes(id)) {
+      st.jeGemerkt.push(id);
+      if (typeof updateChallengeProgress === 'function') updateChallengeProgress('favs-5', 1);
+    }
+  }
   kbSaveStore(st);
   _showToast(added ? 'Gespeichert' : 'Aus „Gespeichert“ entfernt');
   _kbRerender();
@@ -1858,7 +1927,10 @@ function kbMarkCooked(id) {
 
   _showToast(`🍳 +${pts} Punkte – guten Appetit!`);
   if (saisonal && typeof _trackGoodDecision === 'function') _trackGoodDecision();
-  if (typeof updateChallengeProgress === 'function') updateChallengeProgress('cook-3', 1);
+  if (typeof updateChallengeProgress === 'function') {
+    updateChallengeProgress('cook-3', 1);
+    if ((r.tags || []).includes('vegan')) updateChallengeProgress('vegan-cook-3', 1);
+  }
   gmCheckProgress();
   _kbRerender();
 }

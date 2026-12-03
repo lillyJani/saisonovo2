@@ -1727,3 +1727,6 @@
 .qty-step:disabled { opacity: .35; cursor: default; }
 .qty-num { min-width: 30px; text-align: center; font-size: 14px; font-weight: 600; white-space: nowrap; }
 .qty-num small { font-size: 11px; font-weight: 500; color: var(--muted); margin-left: 2px; }
+
+/* Quellenangabe unten in der Obst-/Gemüse-Detailansicht */
+.detail-quellen { margin: 14px 2px 0; font-size: 11px; line-height: 1.45; color: var(--muted); }

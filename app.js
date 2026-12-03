@@ -903,6 +903,31 @@ function filterSeason(q) {
   });
 }
 
+// Quellen für die Saisonangaben eines Lebensmittels: aus den Hinweisen in saisondaten3.json erkannt.
+const _SAISON_QUELLEN = [
+  [/verbraucherzentrale/i, 'Verbraucherzentrale-Saisonkalender'],
+  [/\bNABU\b/, 'NABU-Saisonkalender'],
+  [/BZfE/, 'BZfE-Saisonkalender'],
+  [/lebensmittellexikon/i, 'lebensmittellexikon.de'],
+  [/regional-saisonal/i, 'regional-saisonal.de'],
+  [/\bBLE\b/, 'BLE'],
+  [/EU-Kommission/i, 'EU-Kommission'],
+  [/\bCBI\b/, 'CBI (EU-Importdaten)'],
+  [/\bAMI\b|Fruchthandel|Lebensmittelpraxis|Freshplaza/i, 'Fachpresse (AMI, Fruchthandel u. a.)'],
+  [/Apotheken Umschau/i, 'Apotheken Umschau'],
+  [/t-online|Utopia|Öko-Test|REWE|topagrar|Heidelberg24|emsa|Liebherr|gartenjournal/i, 'Verbraucher- und Ratgeberportale'],
+  [/WWF/, 'WWF-Ratgeber'],
+];
+function _saisonQuellenHtml(produkt) {
+  const text = [produkt.hinweis || '', ...(produkt.laender || []).map(l => l.hinweis || '')].join(' ');
+  const namen = _SAISON_QUELLEN.filter(([re]) => re.test(text)).map(([, n]) => n);
+  if (!namen.length) namen.push('Verbraucherzentrale-Saisonkalender', 'lebensmittellexikon.de');
+  const hatImport = (produkt.laender || []).some(l => l.transportart && l.transportart !== 'regional');
+  return `<p class="detail-quellen">Quellen Saison: ${namen.join(', ')}.`
+    + (hatImport ? ' Wasserstress: WRI Aqueduct Water Risk Atlas.' : '')
+    + ' Transportart teils eingeschätzt.</p>';
+}
+
 function showFoodDetails(produktId) {
   if (!_saisondaten) return;
   const produkt = _saisondaten.produkte.find(p => p.id === produktId);
@@ -940,6 +965,10 @@ function showFoodDetails(produktId) {
         </div>
       </div>
 
+      ${produkt.kein_angebot?.monate?.includes(monat) ? `
+      <div class="card" style="font-size:var(--t-sm);color:var(--muted)">
+        Im ${['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'][monat - 1]} gibt es ${escapeHtml(produkt.name)} laut Saisonkalendern praktisch nicht im Handel – weder aus Deutschland noch als Import.
+      </div>` : ''}
       ${inCard2}
       ${outCard2}
 
@@ -953,6 +982,7 @@ function showFoodDetails(produktId) {
       ${typeof kbFoodRecipesHtml === 'function' ? kbFoodRecipesHtml(produkt.id) : ''}
 
       <button class="btn-primary" style="width:100%;margin-top:var(--s-md)" onclick="addItem('${escapeHtml(produkt.name)}'); closeFoodDetails()">+ Zur Einkaufsliste</button>
+      ${_saisonQuellenHtml(produkt)}
       <div style="height:12px"></div>
     </div>`;
 }
@@ -1046,7 +1076,7 @@ function renderProfileView() {
       if (!active && !expanded) return '';
       const level = challengeProgress[c.id]?.level || 0;
       const target = getChallengeTarget(c, level);
-      const count = challengeProgress[c.id]?.count || 0;
+      const count = c.stand ? Math.min(c.stand(), target) : (challengeProgress[c.id]?.count || 0);
       const pct = Math.min(100, Math.round(count / target * 100));
       const done = challengeProgress[c.id]?.rewarded;
       const levelBadge = level > 0 ? ` <span style="font-size:10px;background:${c.color};color:#fff;border-radius:4px;padding:1px 5px">Lvl ${level + 1}</span>` : '';
@@ -1088,6 +1118,8 @@ function toggleChallengeFromProfile(challengeId) {
   if (idx > -1) challenges.splice(idx, 1);
   else challenges.push(challengeId);
   saveChallenges(challenges);
+  // Challenges mit festem Stand (z. B. gelesene Mythen) gleich abgleichen
+  if (idx === -1 && availableChallenges.find(c => c.id === challengeId)?.stand) updateChallengeProgress(challengeId, 0);
   renderProfileView();
 }
 
@@ -1274,6 +1306,80 @@ const availableChallenges = [
     target: 3,
     unit: 'Mythen gelesen',
     reward: 5
+  },
+  {
+    id: 'myths-all',
+    title: 'Mythen-Profi',
+    description: 'Lies alle Karten aus „Mythos vs. Fakten“',
+    icon: '🧠',
+    color: '#4e342e',
+    target: 24,
+    unit: 'Karten gelesen',
+    reward: 25,
+    // einmalig: wird nicht wöchentlich zurückgesetzt; Fortschritt = Anzahl gelesener Karten
+    einmalig: true,
+    ziel: () => weeklyMyths.length,
+    stand: () => { try { return JSON.parse(localStorage.getItem('gruenkorb-myths-read') || '[]').length; } catch (e) { return 0; } }
+  },
+  {
+    id: 'lager-5',
+    title: 'Lager-Held',
+    description: 'Kaufe 5× regionale Lagerware (z. B. Äpfel, Kartoffeln, Kohl im Winter)',
+    icon: '📦',
+    color: '#8d6e63',
+    target: 5,
+    unit: 'Lagerprodukte gekauft',
+    reward: 20
+  },
+  {
+    id: 'neu-3',
+    title: 'Neues entdecken',
+    description: 'Kaufe 3 Obst- oder Gemüsesorten, die du noch nie gekauft hast',
+    icon: '🔍',
+    color: '#7b1fa2',
+    target: 3,
+    unit: 'neue Sorten',
+    reward: 20
+  },
+  {
+    id: 'huelsen-3',
+    title: 'Hülsenfrucht-Woche',
+    description: 'Kaufe 3× Hülsenfrüchte wie Linsen, Bohnen, Erbsen oder Kichererbsen',
+    icon: '🫘',
+    color: '#795548',
+    target: 3,
+    unit: 'Hülsenfrüchte gekauft',
+    reward: 15
+  },
+  {
+    id: 'flugfrei-3',
+    title: 'Flugfrei einkaufen',
+    description: 'Schließe 3 Einkaufstage ganz ohne Flugware ab',
+    icon: '🛬',
+    color: '#455a64',
+    target: 3,
+    unit: 'flugfreie Einkäufe',
+    reward: 20
+  },
+  {
+    id: 'vegan-cook-3',
+    title: 'Vegan kochen',
+    description: 'Koche 3 vegane Rezepte aus dem Kochbuch',
+    icon: '🌱',
+    color: '#388e3c',
+    target: 3,
+    unit: 'vegane Rezepte gekocht',
+    reward: 20
+  },
+  {
+    id: 'favs-5',
+    title: 'Rezeptsammler',
+    description: 'Speichere 5 Rezepte aus dem Kochbuch mit dem Herz',
+    icon: '❤️',
+    color: '#c62828',
+    target: 5,
+    unit: 'Rezepte gespeichert',
+    reward: 10
   }
 ];
 
@@ -1294,7 +1400,7 @@ function updateChallengeProgress(id, increment) {
   if (!challenge) return;
   if (p[id].rewarded) return;
   const target = getChallengeTarget(challenge, p[id].level || 0);
-  p[id].count = Math.min((p[id].count || 0) + increment, target);
+  p[id].count = Math.min(challenge.stand ? challenge.stand() : (p[id].count || 0) + increment, target);
   saveChallengeProgress(p);
 
   if (p[id].count >= target && !p[id].rewarded) {
@@ -1396,6 +1502,90 @@ const weeklyMyths = [
     fact: 'Hefeflocken sind eine überraschend gute Alternative: ähnlicher Umami-Geschmack, ein Bruchteil der Emissionen.',
     source: 'FAO / Poore & Nemecek (2018)'
   },
+  {
+    icon: '🗑️',
+    title: 'Mythos: Lebensmittel verschwenden vor allem Handel und Industrie',
+    text: 'Der größte Teil der Lebensmittelabfälle in Deutschland entsteht zu Hause: rund 58 % – etwa 6,3 Millionen Tonnen im Jahr. Die Verarbeitung folgt mit 17 %, der Handel liegt bei nur 6–7 %.',
+    fact: 'Mit Einkaufsliste planen, Reste einfrieren und das MHD nicht als Wegwerfdatum sehen – genau dafür ist die Einkaufsliste in Saisonovo da.',
+    source: 'Umweltbundesamt, Lebensmittelabfälle in Deutschland (Bezugsjahr 2022/2023)'
+  },
+  {
+    icon: '📅',
+    title: 'Mythos: Nach dem Mindesthaltbarkeitsdatum ab in den Müll',
+    text: 'Das MHD garantiert nur, dass ein Produkt bis dahin Geschmack und Qualität behält. Viele Lebensmittel wie Joghurt, Nudeln oder Reis sind danach noch lange gut. Anders beim Verbrauchsdatum („zu verbrauchen bis“), etwa bei Hackfleisch oder Geflügel.',
+    fact: 'Nach dem MHD einfach anschauen, riechen, probieren – das spart Geld und Lebensmittel.',
+    source: 'BMEL-Initiative „Zu gut für die Tonne!“, Verbraucherzentrale'
+  },
+  {
+    icon: '🚰',
+    title: 'Mythos: Mineralwasser ist besser als Leitungswasser',
+    text: 'Trinkwasser ist in Deutschland eines der am strengsten kontrollierten Lebensmittel – die Trinkwasserverordnung ist teils strenger als die Mineralwasserverordnung. Abfüllen, Flaschen und Transport fallen beim Leitungswasser komplett weg.',
+    fact: 'Ein Liter Flaschenwasser verursacht laut Umweltbundesamt bis zu rund 200 g CO₂, Leitungswasser nur etwa 0,35 g – und kostet einen Bruchteil.',
+    source: 'Umweltbundesamt (2025), GUTcert-Studie 2020'
+  },
+  {
+    icon: '🍚',
+    title: 'Mythos: Pflanzlich ist automatisch klimafreundlich',
+    text: 'Fast immer stimmt das – aber nicht bei allem gleich stark. Nassreis setzt auf überfluteten Feldern viel Methan frei und kommt auf rund 4 kg CO₂e pro kg. Kartoffeln liegen bei etwa 0,5 kg.',
+    fact: 'Kartoffeln, Hirse oder Buchweizen sind gute Beilagen-Alternativen zu Reis. Reis bleibt trotzdem viel klimafreundlicher als jedes Fleisch.',
+    source: 'Poore & Nemecek (2018), Science; Our World in Data'
+  },
+  {
+    icon: '🍌',
+    title: 'Mythos: Bananen sind wegen der langen Reise Klimasünder',
+    text: 'Bananen kommen per Schiff, und Seefracht ist pro Kilo sehr effizient. Mit unter 1 kg CO₂e pro kg gehören Bananen zu den klimafreundlichsten Obstsorten überhaupt.',
+    fact: 'Nicht die Entfernung zählt, sondern das Verkehrsmittel: Schiff ist unproblematisch, Flugzeug ist das eigentliche Problem.',
+    source: 'Poore & Nemecek (2018); Our World in Data'
+  },
+  {
+    icon: '🚚',
+    title: 'Mythos: Fleisch vom Bauern nebenan ist klimafreundlich',
+    text: 'Bei Rindfleisch entfällt weniger als 1 % der Emissionen auf den Transport. Der Großteil entsteht durch Methan aus dem Pansen, Futteranbau und Landnutzung – egal, wie nah der Hof ist.',
+    fact: 'Regional ist bei Obst und Gemüse ein guter Hebel – bei Fleisch zählt vor allem, wie viel davon auf dem Teller landet.',
+    source: 'Poore & Nemecek (2018), Science'
+  },
+  {
+    icon: '🧊',
+    title: 'Mythos: Tiefkühlgemüse hat kaum noch Vitamine',
+    text: 'Gemüse wird meist wenige Stunden nach der Ernte schockgefrostet. Dadurch bleiben Vitamine gut erhalten – oft besser als bei „frischem“ Gemüse, das tagelang transportiert und gelagert wurde.',
+    fact: 'TK-Gemüse ist im Winter eine gute Alternative zu Flugware – und es landet seltener im Müll.',
+    source: 'Verbraucherzentrale; Li et al. (2017), Journal of Food Composition and Analysis'
+  },
+  {
+    icon: '🥒',
+    title: 'Mythos: Krummes Gemüse ist schlechter',
+    text: 'Form und Größe sagen nichts über Geschmack oder Nährwert. Die EU hat die Vermarktungsnormen für 26 Obst- und Gemüsearten schon 2009 abgeschafft – trotzdem bleibt viel „unschönes“ Gemüse auf dem Feld.',
+    fact: 'Wer zu krummen Möhren oder kleinen Äpfeln greift, hilft direkt gegen Lebensmittelverschwendung.',
+    source: 'EU-Kommission (Verordnung 1221/2008, Änderung 2009), BZfE'
+  },
+  {
+    icon: '🫙',
+    title: 'Mythos: Glas ist immer die beste Verpackung',
+    text: 'Einweg-Glas ist schwer und braucht viel Energie beim Schmelzen und Transport. Ökologisch vorn liegen Mehrwegflaschen und -gläser aus der Region, die oft wiederbefüllt werden.',
+    fact: 'Mehrweg vor Einweg – und kurze Wege. Die Verpackung ist aber fast immer kleiner als der Fußabdruck des Lebensmittels selbst.',
+    source: 'Umweltbundesamt, Mehrweg-Getränkeverpackungen'
+  },
+  {
+    icon: '🥬',
+    title: 'Mythos: Spinat ist der Eisen-König',
+    text: 'Spinat enthält rund 3–4 mg Eisen pro 100 g – nicht mehr als viele andere Gemüse. Hülsenfrüchte, Hirse, Haferflocken und Kürbiskerne liefern deutlich mehr.',
+    fact: 'Pflanzliches Eisen wird besser aufgenommen, wenn Vitamin C dabei ist – etwa Linsen mit Paprika oder ein Glas Orangensaft.',
+    source: 'Deutsche Gesellschaft für Ernährung (DGE), Bundeslebensmittelschlüssel'
+  },
+  {
+    icon: '🥚',
+    title: 'Mythos: Braune Eier sind gesünder als weiße',
+    text: 'Die Schalenfarbe hängt nur von der Hühnerrasse ab. Nährwert und Geschmack sind gleich – entscheidend ist die Haltungsform.',
+    fact: 'Auf den Code achten: 0 = Bio, 1 = Freiland, 2 = Boden. Der Code steht direkt auf dem Ei.',
+    source: 'BZfE, Verbraucherzentrale'
+  },
+  {
+    icon: '📆',
+    title: 'Mythos: Saisonal heißt automatisch aus Deutschland',
+    text: 'Saison hat jedes Land zu einer anderen Zeit. Im Winter haben Orangen in Spanien Saison – sie kommen per LKW und ohne beheiztes Gewächshaus zu uns. Das ist oft besser als eine heimische Tomate aus dem Treibhaus.',
+    fact: 'Deshalb zeigt Saisonovo nicht nur „regional“, sondern bewertet Ernte, Lager, Gewächshaus und Transportweg zusammen.',
+    source: 'Verbraucherzentrale; Theurl et al. (2014)'
+  },
 ];
 
 let _mythCardIdx = 0;
@@ -1439,6 +1629,7 @@ function openMythCards() {
     read.push(_mythCardIdx);
     localStorage.setItem(readKey, JSON.stringify(read));
     updateChallengeProgress('myths-3', 1);
+    updateChallengeProgress('myths-all', 1);
   }
 
   // Swipe support
@@ -1471,6 +1662,7 @@ function mythNav(dir) {
     read.push(_mythCardIdx);
     localStorage.setItem(readKey, JSON.stringify(read));
     updateChallengeProgress('myths-3', 1);
+    updateChallengeProgress('myths-all', 1);
   }
 }
 
@@ -1523,6 +1715,7 @@ function checkWeeklyReset() {
   const p = loadChallengeProgress();
   let changed = false;
   for (const [id, data] of Object.entries(p)) {
+    if (availableChallenges.find(c => c.id === id)?.einmalig) continue;
     if (data.rewarded && data.weekCompleted && currentWeek > data.weekCompleted) {
       p[id] = { count: 0, rewarded: false, level: (data.level || 0) + 1, weekCompleted: null };
       changed = true;
@@ -1532,6 +1725,7 @@ function checkWeeklyReset() {
 }
 
 function getChallengeTarget(c, level) {
+  if (c.einmalig) return c.ziel ? c.ziel() : c.target;
   return Math.round(c.target * (1 + (level || 0) * 0.5));
 }
 
@@ -1611,7 +1805,7 @@ function renderSelectedChallenges() {
   container.innerHTML = selectedChallenges.map(challengeId => {
     const challenge = availableChallenges.find(c => c.id === challengeId);
     if (!challenge) return '';
-    const count = progress[challengeId]?.count || 0;
+    const count = challenge.stand ? challenge.stand() : (progress[challengeId]?.count || 0);
     // Ziel steigt mit jedem Level (wie im Profil) – vorher stand hier immer das Grundziel
     const target = getChallengeTarget(challenge, progress[challengeId]?.level || 0);
     const pct = Math.min(100, Math.round(count / target * 100));
