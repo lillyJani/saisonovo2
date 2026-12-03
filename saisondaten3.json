@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Primärquelle für Deutschland-Werte ist jetzt der Verbraucherzentrale-Saisonkalender (verbraucherzentrale.de, fachlich betreut von Leibniz-Institut für Gemüse- und Zierpflanzenbau/IGZ und Universität Bonn/INRES Gartenbauwissenschaft, textbasiert aus 12 Monatsseiten ausgewertet, Stand teils 2026) - abgelöst NABU als Rang 1, da wissenschaftlich transparenter belegt (Nutzer-Entscheidung). Der ursprüngliche NABU-Saisonkalender (Screenshot vom Nutzer bereitgestellt, Legende: Sonne=Ernte/Freiland/unbeheiztes Gewächshaus/geschützter Anbau, Balken=Lagerware, Haus=beheiztes Gewächshaus) ist weiterhin eine verlässliche Sekundärquelle. Zusätzlich gegengecheckt gegen lebensmittellexikon.de, regional-saisonal.de und den BZfE-Saisonkalender (Bundeszentrum für Ernährung/BLE, vom Nutzer als Bild bereitgestellt). Pro Produkt wird zwischen 'ernte'/'lager'-Phasen mit konfidenz:'hoch' (Kernsaison, i.d.R. von VZ bestätigt bzw. von der Mehrheit der Quellen getragen) und konfidenz:'niedrig' (Randsaison, nur von einzelnen Sekundärquellen wie NABU allein gestützt) unterschieden. Fehlt das Feld 'konfidenz' bei einer Phase, ist implizit 'hoch' gemeint (unstrittiger Wert bzw. nicht durch VZ abgedeckt, z. B. bei exotischen Importfrüchten). Über 60 Produkte wurden nach diesem Schema mit VZ als Kernsaison-Quelle aktualisiert - jeweils mit Quellenangaben im produktspezifischen 'hinweis'-Feld. Exotische/importierte Früchte sowie einige Nischen-Gemüsesorten (Wildfrüchte, ungewöhnliche Salate) sind nicht im VZ-Kalender enthalten und bleiben bei ihrer bisherigen Quelle (meist lebensmittellexikon.de). Paprika und Auberginen werden laut NABU-Fußnote in Deutschland nur in sehr geringen Mengen angebaut und sind im Original-Kalender nicht aufgeführt - hier weiterhin als reine Importware aus allgemeinem Wissen ergänzt, mit kleinem NABU-unabhängigem Deutschland-Anbau laut regional-saisonal.de ergänzt. Länder außerhalb Deutschlands (Spanien, Peru, Neuseeland, etc.) sind NICHT Teil des NABU-Kalenders (der ist Deutschland-spezifisch) und stammen aus allgemeinem Wissen/CBI-FAO-USDA-Hinweisen sowie lebensmittellexikon.de - zur Veranschaulichung der Import-Vergleichslogik. PLU-Codes sind Richtwerte, keine verifizierte IFPS-Quelle. PLU-Codes wurden entfernt, da sie nicht gegen die offizielle IFPS-Datenbank (ifpsglobal.com, nur interaktiv/JS-basiert abrufbar) verifiziert werden konnten - ein gefundenes Duplikat (Kohlrabi/Rote Bete) zeigte, dass die geschätzten Codes unzuverlässig waren.",
+  "_hinweis": "Primärquelle für Deutschland-Werte ist jetzt der Verbraucherzentrale-Saisonkalender (verbraucherzentrale.de, fachlich betreut von Leibniz-Institut für Gemüse- und Zierpflanzenbau/IGZ und Universität Bonn/INRES Gartenbauwissenschaft, textbasiert aus 12 Monatsseiten ausgewertet, Stand teils 2026) - abgelöst NABU als Rang 1, da wissenschaftlich transparenter belegt (Nutzer-Entscheidung). Der ursprüngliche NABU-Saisonkalender (Screenshot vom Nutzer bereitgestellt, Legende: Sonne=Ernte/Freiland/unbeheiztes Gewächshaus/geschützter Anbau, Balken=Lagerware, Haus=beheiztes Gewächshaus) ist weiterhin eine verlässliche Sekundärquelle. Zusätzlich gegengecheckt gegen lebensmittellexikon.de, regional-saisonal.de und den BZfE-Saisonkalender (Bundeszentrum für Ernährung/BLE, vom Nutzer als Bild bereitgestellt). Pro Produkt wird zwischen 'ernte'/'lager'-Phasen mit konfidenz:'hoch' (Kernsaison, i.d.R. von VZ bestätigt bzw. von der Mehrheit der Quellen getragen) und konfidenz:'niedrig' (Randsaison, nur von einzelnen Sekundärquellen wie NABU allein gestützt) unterschieden. Fehlt das Feld 'konfidenz' bei einer Phase, ist implizit 'hoch' gemeint (unstrittiger Wert bzw. nicht durch VZ abgedeckt, z. B. bei exotischen Importfrüchten). Über 60 Produkte wurden nach diesem Schema mit VZ als Kernsaison-Quelle aktualisiert - jeweils mit Quellenangaben im produktspezifischen 'hinweis'-Feld. Exotische/importierte Früchte sowie einige Nischen-Gemüsesorten (Wildfrüchte, ungewöhnliche Salate) sind nicht im VZ-Kalender enthalten und bleiben bei ihrer bisherigen Quelle (meist lebensmittellexikon.de). Paprika und Auberginen werden laut NABU-Fußnote in Deutschland nur in sehr geringen Mengen angebaut und sind im Original-Kalender nicht aufgeführt - hier weiterhin als reine Importware aus allgemeinem Wissen ergänzt, mit kleinem NABU-unabhängigem Deutschland-Anbau laut regional-saisonal.de ergänzt. Länder außerhalb Deutschlands (Spanien, Peru, Neuseeland, etc.) sind NICHT Teil des NABU-Kalenders (der ist Deutschland-spezifisch) und stammen aus allgemeinem Wissen/CBI-FAO-USDA-Hinweisen sowie lebensmittellexikon.de - zur Veranschaulichung der Import-Vergleichslogik. PLU-Codes sind Richtwerte, keine verifizierte IFPS-Quelle. PLU-Codes wurden entfernt, da sie nicht gegen die offizielle IFPS-Datenbank (ifpsglobal.com, nur interaktiv/JS-basiert abrufbar) verifiziert werden konnten - ein gefundenes Duplikat (Kohlrabi/Rote Bete) zeigte, dass die geschätzten Codes unzuverlässig waren. | 12/2026: Datenlücken mit lebensmittellexikon.de, Verbraucherzentrale, Apotheken Umschau, EU-Obst-/Gemüsekalender u. a. ergänzt (Phasen mit \"ergaenzt\": \"2026-12\"); Monate ohne Angebot stehen je Produkt in \"kein_angebot\".",
   "phasentypen": {
     "ernte": "Frisch geerntet (Freiland, unbeheiztes Gewächshaus oder geschützter Anbau)",
     "lager": "Regionale Lagerware - außerhalb der Ernte, aber ohne Zusatzenergie für Anbau",
@@ -303,6 +303,23 @@
               ]
             }
           ]
+        },
+        {
+          "land": "Spanien",
+          "transportart": "lkw",
+          "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland)",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                7,
+                8,
+                9
+              ],
+              "konfidenz": "hoch",
+              "ergaenzt": "2026-12"
+            }
+          ]
         }
       ],
       "hinweis": "Quelle: lebensmittellexikon.de/saisonkalender/obst - Transportart ist eine plausible Einordnung (Europa=lkw, robuste Ware uebersee=schiff, empfindliche Ware uebersee=flug), da die Quelle selbst keine Transportart angibt. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [8, 9, 10]."
@@ -330,11 +347,33 @@
                 9
               ],
               "konfidenz": "niedrig"
+            },
+            {
+              "typ": "lager",
+              "monate": [
+                12
+              ],
+              "konfidenz": "mittel",
+              "ergaenzt": "2026-12"
             }
-          ]
+          ],
+          "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland); Liebherr/Apotheken Umschau (Quitten-Ernte Ende Sept. bis Nov., bis zu 8 Wochen lagerfähig) | Ergänzt 12/2026 – Quelle: Liebherr/Apotheken Umschau (Quitten-Ernte Ende Sept. bis Nov., bis zu 8 Wochen lagerfähig)"
         }
       ],
-      "hinweis": "regional-saisonal.de (Obst-/Salat-Saisonkalender): zeigt Sep-Nov statt Okt-Nov (NABU-Wert) - ein Monat früherer Start. Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet): zeigt nur Okt-Nov (kein September) - stuetzt den urspruenglichen NABU-Wert gegenueber der RS-Erweiterung. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [10, 11]."
+      "hinweis": "regional-saisonal.de (Obst-/Salat-Saisonkalender): zeigt Sep-Nov statt Okt-Nov (NABU-Wert) - ein Monat früherer Start. Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet): zeigt nur Okt-Nov (kein September) - stuetzt den urspruenglichen NABU-Wert gegenueber der RS-Erweiterung. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [10, 11].",
+      "kein_angebot": {
+        "monate": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "aprikose",
@@ -403,7 +442,15 @@
           ]
         }
       ],
-      "hinweis": "Quelle: lebensmittellexikon.de/saisonkalender/obst - Transportart ist eine plausible Einordnung (Europa=lkw, robuste Ware uebersee=schiff, empfindliche Ware uebersee=flug), da die Quelle selbst keine Transportart angibt. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [6, 7, 8]."
+      "hinweis": "Quelle: lebensmittellexikon.de/saisonkalender/obst - Transportart ist eine plausible Einordnung (Europa=lkw, robuste Ware uebersee=schiff, empfindliche Ware uebersee=flug), da die Quelle selbst keine Transportart angibt. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [6, 7, 8].",
+      "kein_angebot": {
+        "monate": [
+          4,
+          10,
+          11
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "kirsche",
@@ -442,7 +489,19 @@
           ]
         }
       ],
-      "hinweis": "Quelle: lebensmittellexikon.de/saisonkalender/obst - Transportart ist eine plausible Einordnung (Europa=lkw, robuste Ware uebersee=schiff, empfindliche Ware uebersee=flug), da die Quelle selbst keine Transportart angibt. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [6, 7, 8]."
+      "hinweis": "Quelle: lebensmittellexikon.de/saisonkalender/obst - Transportart ist eine plausible Einordnung (Europa=lkw, robuste Ware uebersee=schiff, empfindliche Ware uebersee=flug), da die Quelle selbst keine Transportart angibt. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [6, 7, 8].",
+      "kein_angebot": {
+        "monate": [
+          1,
+          2,
+          3,
+          4,
+          10,
+          11,
+          12
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "mirabelle",
@@ -478,10 +537,23 @@
                 10
               ]
             }
-          ]
+          ],
+          "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland)"
         }
       ],
-      "hinweis": "Quelle: lebensmittellexikon.de/saisonkalender/obst - Transportart ist eine plausible Einordnung (Europa=lkw, robuste Ware uebersee=schiff, empfindliche Ware uebersee=flug), da die Quelle selbst keine Transportart angibt. regional-saisonal.de (Obst-/Salat-Saisonkalender): zeigt für Deutschland Jul-Sep statt Aug-Sep (NABU-Wert) - beginnt einen Monat früher. Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet): bestaetigt Jul-Sep, Juli damit von 2 Quellen gestuetzt und auf Kernsaison hochgestuft. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [7, 8, 9]."
+      "hinweis": "Quelle: lebensmittellexikon.de/saisonkalender/obst - Transportart ist eine plausible Einordnung (Europa=lkw, robuste Ware uebersee=schiff, empfindliche Ware uebersee=flug), da die Quelle selbst keine Transportart angibt. regional-saisonal.de (Obst-/Salat-Saisonkalender): zeigt für Deutschland Jul-Sep statt Aug-Sep (NABU-Wert) - beginnt einen Monat früher. Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet): bestaetigt Jul-Sep, Juli damit von 2 Quellen gestuetzt und auf Kernsaison hochgestuft. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [7, 8, 9].",
+      "kein_angebot": {
+        "monate": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          11,
+          12
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "pfirsich",
@@ -580,7 +652,13 @@
           ]
         }
       ],
-      "hinweis": "Quelle: lebensmittellexikon.de/saisonkalender/obst - Transportart ist eine plausible Einordnung (Europa=lkw, robuste Ware uebersee=schiff, empfindliche Ware uebersee=flug), da die Quelle selbst keine Transportart angibt. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [7, 8, 9]."
+      "hinweis": "Quelle: lebensmittellexikon.de/saisonkalender/obst - Transportart ist eine plausible Einordnung (Europa=lkw, robuste Ware uebersee=schiff, empfindliche Ware uebersee=flug), da die Quelle selbst keine Transportart angibt. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [7, 8, 9].",
+      "kein_angebot": {
+        "monate": [
+          10
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "pflaume",
@@ -658,7 +736,19 @@
           ]
         }
       ],
-      "hinweis": "Deutschland-Werte direkt aus NABU-Screenshot (primaer). Abweichende Zweitquelle lebensmittellexikon.de zeigt fuer Deutschland Jul-Okt statt nur Sep-Okt - deutlich breiter. NABU wird als verifizierte Primaerquelle beibehalten, Abweichung zur Kenntnisnahme dokumentiert. Quelle: lebensmittellexikon.de/saisonkalender/obst - Transportart ist eine plausible Einordnung (Europa=lkw, robuste Ware uebersee=schiff, empfindliche Ware uebersee=flug), da die Quelle selbst keine Transportart angibt. regional-saisonal.de (Obst-/Salat-Saisonkalender): zeigt für Deutschland (Pflaumen wie auch separat Zwetschgen) Jul-Sep bzw. Jul-Okt - das ist jetzt schon die DRITTE Quelle (nach lebensmittellexikon.de), die einen deutlich früheren Start als der aktuelle NABU-Wert (Sep-Okt) nahelegt. Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet): zeigt nur Aug-Sep, widerspricht damit dem fruehen Juli-Start von LLX/RS - Juli wird dadurch von Kern- auf Randsaison zurueckgestuft (2:2 Patt statt vorheriger Mehrheit), Aug-Okt bleibt Kernsaison. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [8, 9]."
+      "hinweis": "Deutschland-Werte direkt aus NABU-Screenshot (primaer). Abweichende Zweitquelle lebensmittellexikon.de zeigt fuer Deutschland Jul-Okt statt nur Sep-Okt - deutlich breiter. NABU wird als verifizierte Primaerquelle beibehalten, Abweichung zur Kenntnisnahme dokumentiert. Quelle: lebensmittellexikon.de/saisonkalender/obst - Transportart ist eine plausible Einordnung (Europa=lkw, robuste Ware uebersee=schiff, empfindliche Ware uebersee=flug), da die Quelle selbst keine Transportart angibt. regional-saisonal.de (Obst-/Salat-Saisonkalender): zeigt für Deutschland (Pflaumen wie auch separat Zwetschgen) Jul-Sep bzw. Jul-Okt - das ist jetzt schon die DRITTE Quelle (nach lebensmittellexikon.de), die einen deutlich früheren Start als der aktuelle NABU-Wert (Sep-Okt) nahelegt. Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet): zeigt nur Aug-Sep, widerspricht damit dem fruehen Juli-Start von LLX/RS - Juli wird dadurch von Kern- auf Randsaison zurueckgestuft (2:2 Patt statt vorheriger Mehrheit), Aug-Okt bleibt Kernsaison. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [8, 9].",
+      "kein_angebot": {
+        "monate": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          11,
+          12
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "brombeere",
@@ -715,7 +805,13 @@
           ]
         }
       ],
-      "hinweis": "Quelle: lebensmittellexikon.de/saisonkalender/obst - Transportart ist eine plausible Einordnung (Europa=lkw, robuste Ware uebersee=schiff, empfindliche Ware uebersee=flug), da die Quelle selbst keine Transportart angibt. regional-saisonal.de (Obst-/Salat-Saisonkalender): zeigt für Deutschland Jul-Sep statt Aug-Okt (NABU-Wert) - beginnt einen Monat früher, endet einen Monat früher. Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet): zeigt Jul-Okt, damit sind Juli und Oktober jetzt von 2 von 3 Quellen gestuetzt und auf Kernsaison hochgestuft. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [7, 8, 9, 10]."
+      "hinweis": "Quelle: lebensmittellexikon.de/saisonkalender/obst - Transportart ist eine plausible Einordnung (Europa=lkw, robuste Ware uebersee=schiff, empfindliche Ware uebersee=flug), da die Quelle selbst keine Transportart angibt. regional-saisonal.de (Obst-/Salat-Saisonkalender): zeigt für Deutschland Jul-Sep statt Aug-Okt (NABU-Wert) - beginnt einen Monat früher, endet einen Monat früher. Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet): zeigt Jul-Okt, damit sind Juli und Oktober jetzt von 2 von 3 Quellen gestuetzt und auf Kernsaison hochgestuft. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [7, 8, 9, 10].",
+      "kein_angebot": {
+        "monate": [
+          5
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "erdbeere",
@@ -929,6 +1025,23 @@
               ]
             }
           ]
+        },
+        {
+          "land": "Spanien_Marokko",
+          "transportart": "lkw",
+          "hinweis": "Ergänzt 12/2026 – Quelle: Lebensmittelpraxis, Fruchthandel/AMI (Himbeeren aus Spanien, Marokko, Portugal; Heidelbeeren im Frühjahr aus Spanien, Marokko, Frankreich)",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                3,
+                4,
+                5
+              ],
+              "konfidenz": "mittel",
+              "ergaenzt": "2026-12"
+            }
+          ]
         }
       ],
       "hinweis": "Quelle: lebensmittellexikon.de/saisonkalender/obst - Transportart ist eine plausible Einordnung (Europa=lkw, robuste Ware uebersee=schiff, empfindliche Ware uebersee=flug), da die Quelle selbst keine Transportart angibt. regional-saisonal.de (Obst-/Salat-Saisonkalender): zeigt für Deutschland ein breiteres Fenster Jun-Sep statt nur Jul-Aug (NABU-Wert). Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet): bestaetigt Jul-Aug exakt wie der urspruengliche NABU-Wert - stuetzt zusammen mit BZfE die engere Spanne gegenueber RS. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [7, 8]."
@@ -950,8 +1063,17 @@
                 8
               ],
               "konfidenz": "hoch"
+            },
+            {
+              "typ": "ernte",
+              "monate": [
+                9
+              ],
+              "konfidenz": "hoch",
+              "ergaenzt": "2026-12"
             }
-          ]
+          ],
+          "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland)"
         },
         {
           "land": "Chile_Neuseeland_Guatemala",
@@ -982,9 +1104,32 @@
               ]
             }
           ]
+        },
+        {
+          "land": "Spanien_Marokko_Portugal",
+          "transportart": "lkw",
+          "hinweis": "Ergänzt 12/2026 – Quelle: Lebensmittelpraxis, Fruchthandel/AMI (Himbeeren aus Spanien, Marokko, Portugal; Heidelbeeren im Frühjahr aus Spanien, Marokko, Frankreich)",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                3,
+                4,
+                5
+              ],
+              "konfidenz": "mittel",
+              "ergaenzt": "2026-12"
+            }
+          ]
         }
       ],
-      "hinweis": "Quelle: lebensmittellexikon.de/saisonkalender/obst - Transportart ist eine plausible Einordnung (Europa=lkw, robuste Ware uebersee=schiff, empfindliche Ware uebersee=flug), da die Quelle selbst keine Transportart angibt. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [6, 7, 8]."
+      "hinweis": "Quelle: lebensmittellexikon.de/saisonkalender/obst - Transportart ist eine plausible Einordnung (Europa=lkw, robuste Ware uebersee=schiff, empfindliche Ware uebersee=flug), da die Quelle selbst keine Transportart angibt. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [6, 7, 8].",
+      "kein_angebot": {
+        "monate": [
+          10
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "johannisbeere",
@@ -1021,7 +1166,20 @@
           ]
         }
       ],
-      "hinweis": "Quelle: lebensmittellexikon.de/saisonkalender/obst - Transportart ist eine plausible Einordnung (Europa=lkw, robuste Ware uebersee=schiff, empfindliche Ware uebersee=flug), da die Quelle selbst keine Transportart angibt. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [6, 7, 8]."
+      "hinweis": "Quelle: lebensmittellexikon.de/saisonkalender/obst - Transportart ist eine plausible Einordnung (Europa=lkw, robuste Ware uebersee=schiff, empfindliche Ware uebersee=flug), da die Quelle selbst keine Transportart angibt. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [6, 7, 8].",
+      "kein_angebot": {
+        "monate": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          10,
+          11,
+          12
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "stachelbeere",
@@ -1066,7 +1224,19 @@
           ]
         }
       ],
-      "hinweis": "Deutschland-Werte direkt aus NABU-Screenshot (primaer). Abweichende Zweitquelle lebensmittellexikon.de zeigt Mai-Aug statt Jul-Sep - verschobenes Fenster. NABU wird als verifizierte Primaerquelle beibehalten, Abweichung zur Kenntnisnahme dokumentiert. Quelle: lebensmittellexikon.de/saisonkalender/obst - Transportart ist eine plausible Einordnung (Europa=lkw, robuste Ware uebersee=schiff, empfindliche Ware uebersee=flug), da die Quelle selbst keine Transportart angibt. BZfE-Saisonkalender (Bundeszentrum für Ernährung/BLE, vom Nutzer als Bild bereitgestellt, ungefähr abgelesen): heimisches Angebot bereits ab Jun sichtbar (nicht erst Jul), leicht früherer Start als NABU-Wert. regional-saisonal.de (Obst-/Salat-Saisonkalender): zeigt Jun-Aug, das deckt sich mit dem BZfE-Hinweis (Start bereits Jun) und weicht vom aktuellen NABU-Wert Jul-Sep ab. Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet): bestaetigt Jun-Aug exakt - zusammen mit RS und BZfE jetzt klare Mehrheit fuer diese Spanne gegenueber dem engeren NABU-Wert Jul-Sep. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [6, 7, 8]."
+      "hinweis": "Deutschland-Werte direkt aus NABU-Screenshot (primaer). Abweichende Zweitquelle lebensmittellexikon.de zeigt Mai-Aug statt Jul-Sep - verschobenes Fenster. NABU wird als verifizierte Primaerquelle beibehalten, Abweichung zur Kenntnisnahme dokumentiert. Quelle: lebensmittellexikon.de/saisonkalender/obst - Transportart ist eine plausible Einordnung (Europa=lkw, robuste Ware uebersee=schiff, empfindliche Ware uebersee=flug), da die Quelle selbst keine Transportart angibt. BZfE-Saisonkalender (Bundeszentrum für Ernährung/BLE, vom Nutzer als Bild bereitgestellt, ungefähr abgelesen): heimisches Angebot bereits ab Jun sichtbar (nicht erst Jul), leicht früherer Start als NABU-Wert. regional-saisonal.de (Obst-/Salat-Saisonkalender): zeigt Jun-Aug, das deckt sich mit dem BZfE-Hinweis (Start bereits Jun) und weicht vom aktuellen NABU-Wert Jul-Sep ab. Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet): bestaetigt Jun-Aug exakt - zusammen mit RS und BZfE jetzt klare Mehrheit fuer diese Spanne gegenueber dem engeren NABU-Wert Jul-Sep. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [6, 7, 8].",
+      "kein_angebot": {
+        "monate": [
+          1,
+          2,
+          3,
+          4,
+          10,
+          11,
+          12
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "tafeltraube",
@@ -1155,6 +1325,27 @@
               "konfidenz": "hoch"
             }
           ]
+        },
+        {
+          "land": "Spanien",
+          "transportart": "lkw",
+          "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland); Apotheken Umschau (Eisbergsalat außerhalb Mai–Okt. aus Spanien; Batavia Nov.–Apr. aus Frankreich/Italien)",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                11,
+                12
+              ],
+              "konfidenz": "hoch",
+              "ergaenzt": "2026-12"
+            }
+          ]
         }
       ],
       "hinweis": "regional-saisonal.de (Obst-/Salat-Saisonkalender): zeigt Jun-Okt statt Mai-Okt (NABU-Wert) - ein Monat später Start. Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet): bestaetigt Mai-Okt (deckungsgleich mit dem urspruenglichen NABU-Wert) - Mai damit von 2 Quellen gestuetzt und auf Kernsaison zurueck-hochgestuft (war durch RS allein auf Randsaison herabgestuft). Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [5, 6, 7, 8, 9, 10]."
@@ -1187,6 +1378,40 @@
                 12
               ],
               "konfidenz": "niedrig"
+            }
+          ]
+        },
+        {
+          "land": "Frankreich_Italien_Spanien",
+          "transportart": "lkw",
+          "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland)",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                1,
+                2,
+                12
+              ],
+              "konfidenz": "mittel",
+              "ergaenzt": "2026-12"
+            }
+          ]
+        },
+        {
+          "land": "Niederlande",
+          "transportart": "lkw",
+          "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland)",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                3,
+                4,
+                5
+              ],
+              "konfidenz": "mittel",
+              "ergaenzt": "2026-12"
             }
           ]
         }
@@ -1302,6 +1527,28 @@
               "konfidenz": "hoch"
             }
           ]
+        },
+        {
+          "land": "Italien_Frankreich",
+          "transportart": "lkw",
+          "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland)",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                10,
+                11,
+                12
+              ],
+              "konfidenz": "hoch",
+              "ergaenzt": "2026-12"
+            }
+          ]
         }
       ],
       "hinweis": "regional-saisonal.de (Obst-/Salat-Saisonkalender): zeigt ein engeres Frischefenster Aug-Nov (statt Jun-Nov, NABU-Wert) sowie zusätzlich eine Lagerware-Phase Jan/Feb/Dez, die in dieser Datei bisher komplett fehlt. Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet): bestaetigt Jun-Nov (deckungsgleich mit dem urspruenglichen NABU-Wert) - Juni und Juli damit von 2 Quellen gestuetzt und auf Kernsaison zurueck-hochgestuft (waren durch RS allein auf Randsaison herabgestuft). Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [6, 7, 8, 9, 10, 11]."
@@ -1327,6 +1574,27 @@
                 11
               ],
               "konfidenz": "hoch"
+            }
+          ]
+        },
+        {
+          "land": "Spanien_Italien_Frankreich",
+          "transportart": "lkw",
+          "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland)",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                11,
+                12
+              ],
+              "konfidenz": "hoch",
+              "ergaenzt": "2026-12"
             }
           ]
         }
@@ -1475,6 +1743,27 @@
               "konfidenz": "hoch"
             }
           ]
+        },
+        {
+          "land": "Italien_Spanien",
+          "transportart": "lkw",
+          "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland); Apotheken Umschau (Brokkoli: außerhalb der Saison aus Italien und Spanien)",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                11,
+                12
+              ],
+              "konfidenz": "hoch",
+              "ergaenzt": "2026-12"
+            }
+          ]
         }
       ],
       "hinweis": "Gegencheck: LLX zeigt für Deutschland nur Aug-Okt (deutlich enger als NABU-Wert Mai-Okt), regional-saisonal.de zeigt Jun-Okt (näher an NABU). NABU bleibt Primärquelle. BZfE-Saisonkalender (Bundeszentrum für Ernährung/BLE, vom Nutzer als Bild bereitgestellt, ungefähr abgelesen): heimisches Angebot Jun-Okt, stützt eher regional-saisonal.de als die engere LLX-Angabe. Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet): zeigt Mai-Nov, noch breiter als bisher angenommen - November als weitere Randsaison-Ergaenzung. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [5, 6, 7, 8, 9, 10, 11]."
@@ -1541,11 +1830,31 @@
                 12
               ],
               "konfidenz": "hoch"
+            },
+            {
+              "typ": "ernte",
+              "monate": [
+                3,
+                9
+              ],
+              "konfidenz": "mittel",
+              "ergaenzt": "2026-12"
             }
-          ]
+          ],
+          "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland)"
         }
       ],
-      "hinweis": "BZfE-Saisonkalender (Bundeszentrum für Ernährung/BLE, vom Nutzer als Bild bereitgestellt, ungefähr abgelesen): heimisches Angebot bereits ab Okt sichtbar (nicht erst Nov), etwas breiter als aktueller NABU-Wert, aber schmaler als LLX-Angabe. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [1, 2, 10, 11, 12]."
+      "hinweis": "BZfE-Saisonkalender (Bundeszentrum für Ernährung/BLE, vom Nutzer als Bild bereitgestellt, ungefähr abgelesen): heimisches Angebot bereits ab Okt sichtbar (nicht erst Nov), etwas breiter als aktueller NABU-Wert, aber schmaler als LLX-Angabe. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [1, 2, 10, 11, 12].",
+      "kein_angebot": {
+        "monate": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "rosenkohl",
@@ -1574,11 +1883,29 @@
                 3
               ],
               "konfidenz": "niedrig"
+            },
+            {
+              "typ": "ernte",
+              "monate": [
+                8
+              ],
+              "konfidenz": "mittel",
+              "ergaenzt": "2026-12"
             }
-          ]
+          ],
+          "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland)"
         }
       ],
-      "hinweis": "Quelle: regional-saisonal.de (Gemüse-Saisonkalender, deutschlandspezifische Tabelle) zusätzlich abgeglichen. März ist laut dieser Quelle noch frische Ernte, nicht nur Lager. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [1, 2, 9, 10, 11, 12]."
+      "hinweis": "Quelle: regional-saisonal.de (Gemüse-Saisonkalender, deutschlandspezifische Tabelle) zusätzlich abgeglichen. März ist laut dieser Quelle noch frische Ernte, nicht nur Lager. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [1, 2, 9, 10, 11, 12].",
+      "kein_angebot": {
+        "monate": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "rotkohl",
@@ -1651,7 +1978,14 @@
           ]
         }
       ],
-      "hinweis": "WICHTIGER GEGENCHECK: LLX und regional-saisonal.de zeigen UNABHÄNGIG VONEINANDER übereinstimmend eine viel kürzere deutsche Saison von nur Mai-Jun, statt Mai-Nov (NABU-Wert). Das ist ein auffällig starker Widerspruch zweier unabhängiger Quellen gegen den NABU-Screenshot-Wert - eventuell lohnt sich ein erneuter Blick auf das Original (evtl. Verwechslung mit Weißkohl/Wirsing im Screenshot). NABU bleibt gemäß Quellenhierarchie Primärquelle, aber diese Abweichung ist deutlich auffälliger als die üblichen kleinen Verschiebungen. BZfE-Saisonkalender (Bundeszentrum für Ernährung/BLE, vom Nutzer als Bild bereitgestellt, ungefähr abgelesen): heimisches Angebot hier breiter (ca. Jun-Okt) als bei LLX/regional-saisonal.de (nur Mai-Jun) - relativiert den vorherigen starken Widerspruch etwas, bleibt aber trotzdem enger als der aktuelle NABU-Wert Mai-Nov. Insgesamt uneindeutige Quellenlage bei diesem Produkt. Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet): bestaetigt Mai-Nov und stuetzt damit eher die urspruengliche breitere NABU/BZfE-Einordnung als die enge LLX/RS-Angabe - der fruehere 'Verdacht auf Fehler' ist relativiert, die Quellenlage ist inzwischen eher 3:2 fuer die breitere Spanne. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [5, 6, 7, 8, 9, 10, 11]."
+      "hinweis": "WICHTIGER GEGENCHECK: LLX und regional-saisonal.de zeigen UNABHÄNGIG VONEINANDER übereinstimmend eine viel kürzere deutsche Saison von nur Mai-Jun, statt Mai-Nov (NABU-Wert). Das ist ein auffällig starker Widerspruch zweier unabhängiger Quellen gegen den NABU-Screenshot-Wert - eventuell lohnt sich ein erneuter Blick auf das Original (evtl. Verwechslung mit Weißkohl/Wirsing im Screenshot). NABU bleibt gemäß Quellenhierarchie Primärquelle, aber diese Abweichung ist deutlich auffälliger als die üblichen kleinen Verschiebungen. BZfE-Saisonkalender (Bundeszentrum für Ernährung/BLE, vom Nutzer als Bild bereitgestellt, ungefähr abgelesen): heimisches Angebot hier breiter (ca. Jun-Okt) als bei LLX/regional-saisonal.de (nur Mai-Jun) - relativiert den vorherigen starken Widerspruch etwas, bleibt aber trotzdem enger als der aktuelle NABU-Wert Mai-Nov. Insgesamt uneindeutige Quellenlage bei diesem Produkt. Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet): bestaetigt Mai-Nov und stuetzt damit eher die urspruengliche breitere NABU/BZfE-Einordnung als die enge LLX/RS-Angabe - der fruehere 'Verdacht auf Fehler' ist relativiert, die Quellenlage ist inzwischen eher 3:2 fuer die breitere Spanne. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [5, 6, 7, 8, 9, 10, 11].",
+      "kein_angebot": {
+        "monate": [
+          3,
+          4
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "weisskohl",
@@ -1764,8 +2098,19 @@
                 12
               ],
               "konfidenz": "hoch"
+            },
+            {
+              "typ": "gewaechshaus",
+              "monate": [
+                1,
+                2,
+                3
+              ],
+              "konfidenz": "hoch",
+              "ergaenzt": "2026-12"
             }
-          ]
+          ],
+          "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland)"
         }
       ],
       "hinweis": "Mai ergänzt (Ernte), bestätigt durch regional-saisonal.de (Gemüse-Saisonkalender). NEUER HINWEIS (noch nicht ausgewertet): Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet) zeigt Kohlrabi ueberraschend breit von Apr bis Dez (9 Monate) - deutlich mehr als die aktuellen Mai-Okt. Noch nicht in Kern-/Randsaison umgesetzt, da erst durch diesen einen Gegencheck aufgefallen - bei Bedarf naeher pruefen. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [4, 5, 6, 7, 8, 9, 10, 11, 12]."
@@ -1861,7 +2206,16 @@
           ]
         }
       ],
-      "hinweis": "Quelle: regional-saisonal.de (Gemüse-Saisonkalender, deutschlandspezifische Tabelle) zusätzlich abgeglichen. Saison reicht laut Fließtext bis Ende des Winters (Jan-März), deutlich länger als zuvor angenommen. Länder ergänzt, Quelle: lebensmittellexikon.de/saisonkalender/gemuese. NEUER HINWEIS (noch nicht ausgewertet): Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet) strukturiert Pastinaken anders - frische Ernte nur Sep-Nov, Lagerware bereits ab Januar bis Mai (statt aktuell Ernte Jan-Mrz+Sep-Dez, Lager nur Apr). Noch nicht umgesetzt - bei Bedarf naeher pruefen. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [9, 10, 11]."
+      "hinweis": "Quelle: regional-saisonal.de (Gemüse-Saisonkalender, deutschlandspezifische Tabelle) zusätzlich abgeglichen. Saison reicht laut Fließtext bis Ende des Winters (Jan-März), deutlich länger als zuvor angenommen. Länder ergänzt, Quelle: lebensmittellexikon.de/saisonkalender/gemuese. NEUER HINWEIS (noch nicht ausgewertet): Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet) strukturiert Pastinaken anders - frische Ernte nur Sep-Nov, Lagerware bereits ab Januar bis Mai (statt aktuell Ernte Jan-Mrz+Sep-Dez, Lager nur Apr). Noch nicht umgesetzt - bei Bedarf naeher pruefen. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [9, 10, 11].",
+      "kein_angebot": {
+        "monate": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "rote_bete",
@@ -1967,7 +2321,14 @@
           ]
         }
       ],
-      "hinweis": "BZfE-Saisonkalender (Bundeszentrum für Ernährung/BLE, vom Nutzer als Bild bereitgestellt, ungefähr abgelesen): heimisches Angebot Apr-Okt, stützt den bestehenden Wert und regional-saisonal.de gegenüber der engeren LLX-Angabe. NEUER HINWEIS (noch nicht ausgewertet): Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet) zeigt Radieschen ueberraschend breit von Mrz bis Dez (10 Monate) - deutlich mehr als die aktuellen Apr-Okt. Noch nicht in Kern-/Randsaison umgesetzt - bei Bedarf naeher pruefen. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]."
+      "hinweis": "BZfE-Saisonkalender (Bundeszentrum für Ernährung/BLE, vom Nutzer als Bild bereitgestellt, ungefähr abgelesen): heimisches Angebot Apr-Okt, stützt den bestehenden Wert und regional-saisonal.de gegenüber der engeren LLX-Angabe. NEUER HINWEIS (noch nicht ausgewertet): Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet) zeigt Radieschen ueberraschend breit von Mrz bis Dez (10 Monate) - deutlich mehr als die aktuellen Apr-Okt. Noch nicht in Kern-/Randsaison umgesetzt - bei Bedarf naeher pruefen. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [3, 4, 5, 6, 7, 8, 9, 10, 11, 12].",
+      "kein_angebot": {
+        "monate": [
+          1,
+          2
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "rettich",
@@ -2219,6 +2580,43 @@
                 11
               ],
               "konfidenz": "niedrig"
+            }
+          ]
+        },
+        {
+          "land": "Suedafrika_Argentinien",
+          "transportart": "schiff",
+          "hinweis": "Ergänzt 12/2026 – Quelle: t-online Saisonkalender (Kürbis: gelagert bis Februar, März–Juli nur Import aus Übersee; Schalotten Juni bis Herbst; Steckrüben gelagert im Frühjahr)",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "konfidenz": "mittel",
+              "ergaenzt": "2026-12"
+            }
+          ]
+        },
+        {
+          "land": "Frankreich",
+          "transportart": "lkw",
+          "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland)",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                6,
+                7,
+                8,
+                9
+              ],
+              "konfidenz": "mittel",
+              "ergaenzt": "2026-12"
             }
           ]
         }
@@ -2491,11 +2889,33 @@
                 10
               ],
               "konfidenz": "hoch"
+            },
+            {
+              "typ": "ernte",
+              "monate": [
+                11
+              ],
+              "konfidenz": "mittel",
+              "ergaenzt": "2026-12"
             }
-          ]
+          ],
+          "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland)"
         }
       ],
-      "hinweis": "Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [8, 9, 10]."
+      "hinweis": "Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [8, 9, 10].",
+      "kein_angebot": {
+        "monate": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          12
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "paprika",
@@ -2780,6 +3200,54 @@
               "konfidenz": "niedrig"
             }
           ]
+        },
+        {
+          "land": "Marokko",
+          "transportart": "lkw",
+          "hinweis": "Ergänzt 12/2026 – Quelle: Öko-Test, CBI/EU-Handelsdaten (grüne Bohnen außerhalb der Saison v. a. aus Marokko, Kenia, Ägypten)",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                10,
+                11,
+                12
+              ],
+              "konfidenz": "hoch",
+              "ergaenzt": "2026-12"
+            }
+          ]
+        },
+        {
+          "land": "Kenia",
+          "transportart": "flug",
+          "hinweis": "Ergänzt 12/2026 – Quelle: Öko-Test, CBI/EU-Handelsdaten (grüne Bohnen außerhalb der Saison v. a. aus Marokko, Kenia, Ägypten)",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "konfidenz": "mittel",
+              "ergaenzt": "2026-12"
+            }
+          ]
         }
       ],
       "hinweis": "Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [6, 7, 8, 9]."
@@ -2804,9 +3272,40 @@
               "konfidenz": "hoch"
             }
           ]
+        },
+        {
+          "land": "Frankreich_Italien_Niederlande_Ungarn",
+          "transportart": "lkw",
+          "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland)",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "konfidenz": "mittel",
+              "ergaenzt": "2026-12"
+            }
+          ]
         }
       ],
-      "hinweis": "Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [6, 7, 8, 9]."
+      "hinweis": "Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [6, 7, 8, 9].",
+      "kein_angebot": {
+        "monate": [
+          11,
+          12
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "champignon",
@@ -2925,6 +3424,26 @@
               "konfidenz": "hoch"
             }
           ]
+        },
+        {
+          "land": "Italien",
+          "transportart": "lkw",
+          "hinweis": "Ergänzt 12/2026 – Quelle: EU-Kommission, Obst- und Gemüsekalender (Mittelmeerraum: Winter/Frühjahr u. a. Mangold, Artischocken, Sellerie, Brokkoli)",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                1,
+                2,
+                3,
+                4,
+                11,
+                12
+              ],
+              "konfidenz": "mittel",
+              "ergaenzt": "2026-12"
+            }
+          ]
         }
       ],
       "hinweis": "Mai ergänzt (Ernte), bestätigt durch lebensmittellexikon.de/saisonkalender/gemuese und regional-saisonal.de (Gemüse-Saisonkalender). Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [5, 6, 7, 8, 9, 10, 11]."
@@ -2959,7 +3478,18 @@
           ]
         }
       ],
-      "hinweis": "regional-saisonal.de (Obst-/Salat-Saisonkalender): zeigt Apr-Jun, ein Monat enger als der aktuelle Wert Apr-Jul. NEUER HINWEIS (noch nicht ausgewertet): Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet) listet Rhabarber schon ab Februar (vermutlich frueher/getriebener Rhabarber) statt erst April - ungewoehnlich fruehes Startdatum, keine andere Quelle bestaetigt das. Nicht uebernommen, nur dokumentiert. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [2, 3, 4, 5, 6]."
+      "hinweis": "regional-saisonal.de (Obst-/Salat-Saisonkalender): zeigt Apr-Jun, ein Monat enger als der aktuelle Wert Apr-Jul. NEUER HINWEIS (noch nicht ausgewertet): Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet) listet Rhabarber schon ab Februar (vermutlich frueher/getriebener Rhabarber) statt erst April - ungewoehnlich fruehes Startdatum, keine andere Quelle bestaetigt das. Nicht uebernommen, nur dokumentiert. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [2, 3, 4, 5, 6].",
+      "kein_angebot": {
+        "monate": [
+          1,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "sellerie_stange",
@@ -2982,6 +3512,32 @@
                 11
               ],
               "konfidenz": "hoch"
+            }
+          ]
+        },
+        {
+          "land": "Italien",
+          "transportart": "lkw",
+          "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland); EU-Kommission, Obst- und Gemüsekalender (Mittelmeerraum: Winter/Frühjahr u. a. Mangold, Artischocken, Sellerie, Brokkoli)",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "konfidenz": "hoch",
+              "ergaenzt": "2026-12"
             }
           ]
         }
@@ -3021,6 +3577,40 @@
                 11,
                 12
               ]
+            },
+            {
+              "typ": "ernte",
+              "monate": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              "konfidenz": "hoch",
+              "ergaenzt": "2026-12"
+            }
+          ],
+          "hinweis": "Ergänzt 12/2026 – Quelle: Utopia, Heidelberg24, topagrar (Spargel aus Griechenland/Spanien ab Februar; Peru mehrmals im Jahr, eingeflogen)"
+        },
+        {
+          "land": "Griechenland_Spanien",
+          "transportart": "lkw",
+          "hinweis": "Ergänzt 12/2026 – Quelle: Utopia, Heidelberg24, topagrar (Spargel aus Griechenland/Spanien ab Februar; Peru mehrmals im Jahr, eingeflogen)",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                2,
+                3,
+                4,
+                5
+              ],
+              "konfidenz": "hoch",
+              "ergaenzt": "2026-12"
             }
           ]
         }
@@ -3083,8 +3673,17 @@
                 2,
                 3
               ]
+            },
+            {
+              "typ": "ernte",
+              "monate": [
+                4
+              ],
+              "konfidenz": "hoch",
+              "ergaenzt": "2026-12"
             }
-          ]
+          ],
+          "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland); REWE (Orangen/Mandarinen Nov.–März aus Südeuropa), Utopia (Sommerorangen aus Südafrika/USA), Freshplaza (Sommer-Mandarinen aus Peru, Chile, Südafrika)"
         },
         {
           "land": "Suedafrika",
@@ -3098,8 +3697,18 @@
                 8,
                 9
               ]
+            },
+            {
+              "typ": "ernte",
+              "monate": [
+                5,
+                10
+              ],
+              "konfidenz": "mittel",
+              "ergaenzt": "2026-12"
             }
-          ]
+          ],
+          "hinweis": "Ergänzt 12/2026 – Quelle: REWE (Orangen/Mandarinen Nov.–März aus Südeuropa), Utopia (Sommerorangen aus Südafrika/USA), Freshplaza (Sommer-Mandarinen aus Peru, Chile, Südafrika)"
         }
       ]
     },
@@ -3355,10 +3964,29 @@
                 12
               ],
               "konfidenz": "niedrig"
+            },
+            {
+              "typ": "ernte",
+              "monate": [
+                3,
+                4
+              ],
+              "konfidenz": "hoch",
+              "ergaenzt": "2026-12"
             }
-          ]
+          ],
+          "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland); gartenjournal.net (Schwarzwurzel-Ernte Oktober bis April)"
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "steckruebe",
@@ -3393,10 +4021,28 @@
                 12
               ],
               "konfidenz": "niedrig"
+            },
+            {
+              "typ": "lager",
+              "monate": [
+                4,
+                5
+              ],
+              "konfidenz": "hoch",
+              "ergaenzt": "2026-12"
             }
-          ]
+          ],
+          "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland); t-online Saisonkalender (Kürbis: gelagert bis Februar, März–Juli nur Import aus Übersee; Schalotten Juni bis Herbst; Steckrüben gelagert im Frühjahr)"
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          6,
+          7,
+          8
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "butterruebe",
@@ -3429,7 +4075,15 @@
             }
           ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          5,
+          6,
+          7
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "topinambur",
@@ -3452,10 +4106,29 @@
                 12
               ],
               "konfidenz": "hoch"
+            },
+            {
+              "typ": "ernte",
+              "monate": [
+                4,
+                5
+              ],
+              "konfidenz": "hoch",
+              "ergaenzt": "2026-12"
             }
-          ]
+          ],
+          "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland)"
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "zuckerschote",
@@ -3474,6 +4147,55 @@
                 7,
                 8
               ]
+            }
+          ]
+        },
+        {
+          "land": "Frankreich_Italien_Niederlande_Ungarn",
+          "transportart": "lkw",
+          "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland)",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                7,
+                8,
+                9,
+                12
+              ],
+              "konfidenz": "mittel",
+              "ergaenzt": "2026-12"
+            }
+          ]
+        },
+        {
+          "land": "Kenia",
+          "transportart": "flug",
+          "hinweis": "Ergänzt 12/2026 – Quelle: Öko-Test, CBI/EU-Handelsdaten (grüne Bohnen außerhalb der Saison v. a. aus Marokko, Kenia, Ägypten)",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "konfidenz": "mittel",
+              "ergaenzt": "2026-12"
             }
           ]
         }
@@ -3502,8 +4224,20 @@
                 11
               ],
               "konfidenz": "hoch"
+            },
+            {
+              "typ": "gewaechshaus",
+              "monate": [
+                1,
+                2,
+                3,
+                12
+              ],
+              "konfidenz": "mittel",
+              "ergaenzt": "2026-12"
             }
-          ]
+          ],
+          "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland)"
         }
       ]
     },
@@ -3989,7 +4723,13 @@
             }
           ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          10
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "wassermelone",
@@ -4333,7 +5073,13 @@
             }
           ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          9
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "granatapfel",
@@ -4385,7 +5131,14 @@
             }
           ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          1,
+          2
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "passionsfrucht",
@@ -4550,7 +5303,14 @@
             }
           ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          7,
+          11
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "cranberry",
@@ -4573,7 +5333,20 @@
             }
           ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "dattel",
@@ -4598,7 +5371,18 @@
             }
           ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "cherimoya",
@@ -4654,7 +5438,14 @@
             }
           ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          5,
+          6
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "sauerkirsche",
@@ -4698,7 +5489,20 @@
             }
           ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          10,
+          11,
+          12
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "kaktusfeige",
@@ -4890,7 +5694,13 @@
             }
           ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          10
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "pitahaya",
@@ -4932,7 +5742,16 @@
             }
           ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          6,
+          9,
+          10,
+          11
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "eberesche",
@@ -4953,7 +5772,22 @@
             }
           ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          11,
+          12
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "hagebutte",
@@ -4974,7 +5808,22 @@
             }
           ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "holunderbeere",
@@ -4995,7 +5844,22 @@
             }
           ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          10,
+          11,
+          12
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "sanddorn",
@@ -5017,7 +5881,21 @@
             }
           ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          11,
+          12
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "schlehe",
@@ -5038,7 +5916,22 @@
             }
           ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "preiselbeere",
@@ -5060,7 +5953,21 @@
             }
           ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          11,
+          12
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "kornelkirsche",
@@ -5082,7 +5989,21 @@
             }
           ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          11,
+          12
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "artischocke",
@@ -5103,8 +6024,36 @@
               ]
             }
           ]
+        },
+        {
+          "land": "Italien_Spanien",
+          "transportart": "lkw",
+          "hinweis": "Ergänzt 12/2026 – Quelle: EU-Kommission, Obst- und Gemüsekalender (Mittelmeerraum: Winter/Frühjahr u. a. Mangold, Artischocken, Sellerie, Brokkoli)",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                11,
+                12
+              ],
+              "konfidenz": "mittel",
+              "ergaenzt": "2026-12"
+            }
+          ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          6,
+          7
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "chicoree",
@@ -5130,7 +6079,17 @@
             }
           ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "kichererbse",
@@ -5186,7 +6145,18 @@
             }
           ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "loewenzahn",
@@ -5209,8 +6179,21 @@
                 9,
                 10
               ]
+            },
+            {
+              "typ": "gewaechshaus",
+              "monate": [
+                1,
+                2,
+                3,
+                11,
+                12
+              ],
+              "konfidenz": "hoch",
+              "ergaenzt": "2026-12"
             }
-          ]
+          ],
+          "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland)"
         }
       ]
     },
@@ -5419,10 +6402,32 @@
                 7,
                 8
               ]
+            },
+            {
+              "typ": "lager",
+              "monate": [
+                1,
+                2,
+                3,
+                9,
+                10,
+                11,
+                12
+              ],
+              "konfidenz": "mittel",
+              "ergaenzt": "2026-12"
             }
-          ]
+          ],
+          "hinweis": "Ergänzt 12/2026 – Quelle: t-online Saisonkalender (Kürbis: gelagert bis Februar, März–Juli nur Import aus Übersee; Schalotten Juni bis Herbst; Steckrüben gelagert im Frühjahr); BLE-Produktinformation Zwiebeln und Schalotten (lagerfähig ein bis neun Monate)"
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          4,
+          5
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "wasserspinat",
@@ -5448,7 +6453,17 @@
             }
           ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "batavia_salat",
@@ -5468,10 +6483,45 @@
                 7,
                 8
               ]
+            },
+            {
+              "typ": "ernte",
+              "monate": [
+                9
+              ],
+              "konfidenz": "mittel",
+              "ergaenzt": "2026-12"
+            }
+          ],
+          "hinweis": "Ergänzt 12/2026 – Quelle: emsa Salatlexikon (Batavia Freiland Mai–September)"
+        },
+        {
+          "land": "Frankreich_Italien",
+          "transportart": "lkw",
+          "hinweis": "Ergänzt 12/2026 – Quelle: Apotheken Umschau (Eisbergsalat außerhalb Mai–Okt. aus Spanien; Batavia Nov.–Apr. aus Frankreich/Italien)",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                1,
+                2,
+                3,
+                4,
+                11,
+                12
+              ],
+              "konfidenz": "mittel",
+              "ergaenzt": "2026-12"
             }
           ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          10
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "eichblattsalat",
@@ -5571,8 +6621,18 @@
                 9,
                 10
               ]
+            },
+            {
+              "typ": "ernte",
+              "monate": [
+                11,
+                12
+              ],
+              "konfidenz": "mittel",
+              "ergaenzt": "2026-12"
             }
-          ]
+          ],
+          "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland)"
         },
         {
           "land": "Frankreich_Italien_Niederlande",
@@ -5611,7 +6671,22 @@
             }
           ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "mairuebe",
@@ -5632,7 +6707,22 @@
             }
           ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "teltower_ruebchen",
@@ -5657,7 +6747,18 @@
             }
           ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          1,
+          2,
+          3,
+          4,
+          9,
+          12
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "gartenkresse",
@@ -5716,7 +6817,15 @@
             }
           ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          6,
+          7,
+          8
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "kerbelruebe",
@@ -5737,7 +6846,22 @@
             }
           ]
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          10,
+          11,
+          12
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     },
     {
       "id": "zitrone",
@@ -5800,6 +6924,35 @@
                 1,
                 2
               ]
+            },
+            {
+              "typ": "ernte",
+              "monate": [
+                3
+              ],
+              "konfidenz": "mittel",
+              "ergaenzt": "2026-12"
+            }
+          ],
+          "hinweis": "Ergänzt 12/2026 – Quelle: REWE (Orangen/Mandarinen Nov.–März aus Südeuropa), Utopia (Sommerorangen aus Südafrika/USA), Freshplaza (Sommer-Mandarinen aus Peru, Chile, Südafrika)"
+        },
+        {
+          "land": "Suedafrika_Peru_Chile",
+          "transportart": "schiff",
+          "hinweis": "Ergänzt 12/2026 – Quelle: REWE (Orangen/Mandarinen Nov.–März aus Südeuropa), Utopia (Sommerorangen aus Südafrika/USA), Freshplaza (Sommer-Mandarinen aus Peru, Chile, Südafrika)",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "konfidenz": "mittel",
+              "ergaenzt": "2026-12"
             }
           ]
         }
@@ -5921,10 +7074,27 @@
                 4,
                 5
               ]
+            },
+            {
+              "typ": "lager",
+              "monate": [
+                12
+              ],
+              "konfidenz": "hoch",
+              "ergaenzt": "2026-12"
             }
-          ]
+          ],
+          "hinweis": "Ergänzt 12/2026 – Quelle: Verbraucherzentrale, „Welches Gemüse hat im Dezember Saison?“ (Lagerware)"
         }
-      ]
+      ],
+      "kein_angebot": {
+        "monate": [
+          6,
+          7,
+          8
+        ],
+        "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
+      }
     }
   ],
   "faustregel_fuer_nicht_erfasste_laender": {
@@ -6355,28 +7525,145 @@
   "wasserstress_hinweis": "Wasserstress-Kategorie (1=niedrig bis 5=extrem hoch) pro Ursprungsland, basierend auf dem WRI Aqueduct Water Risk Atlas (Baseline Water Stress: Verhaeltnis von Wasserentnahme zu erneuerbarem Wasserdargebot), abgerufen ueber die Datenrepublikation von worldpopulationreview.com (Stand 2023er WRI-Daten). Bei kombinierten Laenderangaben (z.B. \"Chile_Suedafrika\") wird der hoechste (=strengste) Wert der genannten Laender verwendet. Fuer einige kleine/nicht separat gelistete Gebiete (Puerto Rico, Taiwan, Mauritius, Reunion, Kanarische Inseln, Hawaii) sowie fuer generische Regionsangaben (Afrika, Suedamerika, Suedeuropa, Osteuropa, Mittelmeerlaender, Tropen/Subtropen) wurde eine vorsichtige Schaetzung anhand vergleichbarer/benachbarter Laender vorgenommen (gekennzeichnet durch \"geschaetzt\": true). Der Faktor fliesst gemaess Nutzerentscheidung als zusaetzliches Kriterium direkt in die Ampel-Bewertung importierter Ware ein (siehe saison-logic.js): Kategorie 4-5 stuft eine sonst gruene oder gelbe Ampel um eine Stufe herab. Regionale (deutsche) Ware ist davon ausgenommen, da sie ohnehin die bevorzugte Wahl bleiben soll.",
   "kategorie_umwelt_hinweis": "Basiswerte pro kg gelten fuer 'regional, Ernte, Freiland' (= bewertungsregeln-Schluessel 'regional_ernte', Multiplikator 1.0x in umwelt_faktoren). Fuer alle anderen Bezugsquellen (Lagerware, Gewaechshaus, Import per LKW/Schiff/Flug) werden diese Basiswerte mit dem produktunabhaengigen Multiplikator aus 'umwelt_faktoren' fuer den jeweils aktuellen bewertungsregeln-Schluessel skaliert, damit Ampel-Logik und Fussabdruck-Zahlen konsistent sind. Quellen fuer die Multiplikatoren: Theurl et al. 2014 (Agron. Sustain. Dev., beheiztes vs. Freiland-Gewaechshaus Tomate Oesterreich/Spanien), Milà i Canals et al. 2007/2008 (Schiffs-/Flugimport-LCA UK-Regierungsbericht), Poore & Nemecek 2018 (Ecoinvent-Transportfaktoren), ScienceDirect 2018/2022 Gewaechshaus-LCA-Studien (Ertragsdichte, Energie/Wasserbedarf). Land_m2 und wasser_l aendern sich bei Gewaechshausanbau spuerbar (hoehere Ertragsdichte bzw. effizientere Bewaesserung senkt beide, trotz hoeherem CO2/Energie durch Heizung), waehrend Transportart (LKW/Schiff/Flug) primaer CO2 und Energie beeinflusst, aber Land/Wasser kaum veraendert (Anbau bleibt gleich, nur der Weg zum Verbraucher aendert sich).",
   "kategorie_umwelt": {
-    "Beeren": {"co2_kg": 1.5, "land_m2": 1.4, "wasser_l": 250, "energie_mj": 2.16, "portion_kg": 0.25},
-    "Exotische_Fruechte": {"co2_kg": 1.1, "land_m2": 1.9, "wasser_l": 500, "energie_mj": 2.52, "portion_kg": 0.3},
-    "Fruchtgemuese": {"co2_kg": 1.4, "land_m2": 0.4, "wasser_l": 180, "energie_mj": 1.8, "portion_kg": 0.2},
-    "Huelsenfruechte": {"co2_kg": 0.8, "land_m2": 2.0, "wasser_l": 300, "energie_mj": 1.08, "portion_kg": 0.3},
-    "Kernobst": {"co2_kg": 0.4, "land_m2": 0.63, "wasser_l": 190, "energie_mj": 0.9, "portion_kg": 0.15},
-    "Kohlgemuese": {"co2_kg": 0.4, "land_m2": 0.35, "wasser_l": 100, "energie_mj": 0.72, "portion_kg": 0.6},
-    "Salate": {"co2_kg": 0.5, "land_m2": 0.3, "wasser_l": 130, "energie_mj": 1.44, "portion_kg": 0.2},
-    "Sonstiges_Gemuese": {"co2_kg": 0.5, "land_m2": 0.4, "wasser_l": 150, "energie_mj": 1.08, "portion_kg": 0.3},
-    "Sonstiges_Obst": {"co2_kg": 0.7, "land_m2": 1.0, "wasser_l": 250, "energie_mj": 1.08, "portion_kg": 0.3},
-    "Steinobst": {"co2_kg": 0.5, "land_m2": 0.7, "wasser_l": 200, "energie_mj": 1.08, "portion_kg": 0.1},
-    "Wurzelgemuese": {"co2_kg": 0.4, "land_m2": 0.4, "wasser_l": 130, "energie_mj": 0.72, "portion_kg": 0.1},
-    "Zitrusfruechte": {"co2_kg": 0.4, "land_m2": 0.75, "wasser_l": 240, "energie_mj": 0.72, "portion_kg": 0.15}
+    "Beeren": {
+      "co2_kg": 1.5,
+      "land_m2": 1.4,
+      "wasser_l": 250,
+      "energie_mj": 2.16,
+      "portion_kg": 0.25
+    },
+    "Exotische_Fruechte": {
+      "co2_kg": 1.1,
+      "land_m2": 1.9,
+      "wasser_l": 500,
+      "energie_mj": 2.52,
+      "portion_kg": 0.3
+    },
+    "Fruchtgemuese": {
+      "co2_kg": 1.4,
+      "land_m2": 0.4,
+      "wasser_l": 180,
+      "energie_mj": 1.8,
+      "portion_kg": 0.2
+    },
+    "Huelsenfruechte": {
+      "co2_kg": 0.8,
+      "land_m2": 2.0,
+      "wasser_l": 300,
+      "energie_mj": 1.08,
+      "portion_kg": 0.3
+    },
+    "Kernobst": {
+      "co2_kg": 0.4,
+      "land_m2": 0.63,
+      "wasser_l": 190,
+      "energie_mj": 0.9,
+      "portion_kg": 0.15
+    },
+    "Kohlgemuese": {
+      "co2_kg": 0.4,
+      "land_m2": 0.35,
+      "wasser_l": 100,
+      "energie_mj": 0.72,
+      "portion_kg": 0.6
+    },
+    "Salate": {
+      "co2_kg": 0.5,
+      "land_m2": 0.3,
+      "wasser_l": 130,
+      "energie_mj": 1.44,
+      "portion_kg": 0.2
+    },
+    "Sonstiges_Gemuese": {
+      "co2_kg": 0.5,
+      "land_m2": 0.4,
+      "wasser_l": 150,
+      "energie_mj": 1.08,
+      "portion_kg": 0.3
+    },
+    "Sonstiges_Obst": {
+      "co2_kg": 0.7,
+      "land_m2": 1.0,
+      "wasser_l": 250,
+      "energie_mj": 1.08,
+      "portion_kg": 0.3
+    },
+    "Steinobst": {
+      "co2_kg": 0.5,
+      "land_m2": 0.7,
+      "wasser_l": 200,
+      "energie_mj": 1.08,
+      "portion_kg": 0.1
+    },
+    "Wurzelgemuese": {
+      "co2_kg": 0.4,
+      "land_m2": 0.4,
+      "wasser_l": 130,
+      "energie_mj": 0.72,
+      "portion_kg": 0.1
+    },
+    "Zitrusfruechte": {
+      "co2_kg": 0.4,
+      "land_m2": 0.75,
+      "wasser_l": 240,
+      "energie_mj": 0.72,
+      "portion_kg": 0.15
+    }
   },
   "umwelt_faktoren": {
-    "regional_ernte":         {"co2": 1.0, "land": 1.0,  "wasser": 1.0,  "energie": 1.0},
-    "regional_lager":         {"co2": 1.5, "land": 1.02, "wasser": 1.02, "energie": 1.5},
-    "regional_gewaechshaus":  {"co2": 6.0, "land": 0.22, "wasser": 0.7,  "energie": 7.5},
-    "import_ernte_lkw":       {"co2": 1.7, "land": 1.0,  "wasser": 1.2,  "energie": 1.6},
-    "import_gewaechshaus":    {"co2": 7.0, "land": 0.22, "wasser": 0.75, "energie": 8.5},
-    "import_schiff":          {"co2": 1.3, "land": 1.0,  "wasser": 1.05, "energie": 1.25},
-    "import_flug":            {"co2": 7.5, "land": 1.0,  "wasser": 1.0,  "energie": 7.5},
-    "kultur_ganzjaehrig":     {"co2": 1.0, "land": 1.0,  "wasser": 1.0,  "energie": 1.0},
-    "kaum_deutscher_anbau":   {"co2": 1.7, "land": 1.0,  "wasser": 1.2,  "energie": 1.6}
+    "regional_ernte": {
+      "co2": 1.0,
+      "land": 1.0,
+      "wasser": 1.0,
+      "energie": 1.0
+    },
+    "regional_lager": {
+      "co2": 1.5,
+      "land": 1.02,
+      "wasser": 1.02,
+      "energie": 1.5
+    },
+    "regional_gewaechshaus": {
+      "co2": 6.0,
+      "land": 0.22,
+      "wasser": 0.7,
+      "energie": 7.5
+    },
+    "import_ernte_lkw": {
+      "co2": 1.7,
+      "land": 1.0,
+      "wasser": 1.2,
+      "energie": 1.6
+    },
+    "import_gewaechshaus": {
+      "co2": 7.0,
+      "land": 0.22,
+      "wasser": 0.75,
+      "energie": 8.5
+    },
+    "import_schiff": {
+      "co2": 1.3,
+      "land": 1.0,
+      "wasser": 1.05,
+      "energie": 1.25
+    },
+    "import_flug": {
+      "co2": 7.5,
+      "land": 1.0,
+      "wasser": 1.0,
+      "energie": 7.5
+    },
+    "kultur_ganzjaehrig": {
+      "co2": 1.0,
+      "land": 1.0,
+      "wasser": 1.0,
+      "energie": 1.0
+    },
+    "kaum_deutscher_anbau": {
+      "co2": 1.7,
+      "land": 1.0,
+      "wasser": 1.2,
+      "energie": 1.6
+    }
   }
 }

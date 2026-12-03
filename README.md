@@ -8,7 +8,7 @@ Mobile Web-App für nachhaltiges Einkaufen und Kochen — mit Saisonkalender, Ba
 
 Die App läuft direkt im Browser, kein Download nötig:
 
-👉 **[lillyjani.github.io/saisonovo](https://lillyjani.github.io/saisonovo2/)**
+👉 **[lillyjani.github.io/saisonovo](https://lillyjani.github.io/saisonovo/)**
 
 ### Als App zum Homescreen hinzufügen
 
@@ -330,4 +330,42 @@ Details: [`tools/naehrwerte/README.md`](tools/naehrwerte/README.md).
   zeigt den roten Löschknopf, ein weiter Zug löscht direkt (`listSwipe` in `features.js`).
 - Lange Namen brechen um, die Zeile wird höher, nichts wird abgeschnitten. Die Saison-Angabe steht
   unter dem Namen.
+
+## Saisondaten: Lücken geschlossen (12/2026)
+
+In `saisondaten3.json` hatten 70 von 119 Lebensmitteln Monate ohne jede Angabe. Sie galten dann
+automatisch als „außerhalb der Saison“, auch wenn es sie als Lager- oder Importware gibt.
+
+- **41 Ergänzungen** mit Quellenangabe im Feld `hinweis` und der Markierung `"ergaenzt": "2026-12"`.
+  Beispiele: Brokkoli, Eisberg-, Romana-, Batavia- und Endiviensalat aus Italien oder Spanien im Winter;
+  Schalotten, Petersilienwurzel und Quitten als Lagerware; Spargel aus Griechenland, Spanien und
+  Peru; Sommer-Mandarinen und -Orangen aus Südafrika und Peru.
+- **Quellen:** lebensmittellexikon.de (Saisonkalender mit Importzeiten), Verbraucherzentrale,
+  Apotheken Umschau, EU-Obst- und Gemüsekalender, t-online, BLE, Fachpresse (AMI/Fruchthandel).
+- **Echte Nebensaison:** Bei 51 Lebensmitteln bleiben einzelne Monate ohne Angebot, z. B. Kirschen
+  im Winter. Sie stehen jetzt ausdrücklich in `kein_angebot`, und die Detailansicht sagt das.
+- Vorher/nachher im Dezember: grün 19 → 23, gelb 47 → 57, ohne Angabe 35 → 21.
+
+## Mehr Challenges, mehr Mythos vs. Fakten, Rezepte passend zur Ernährung (12/2026)
+
+- **7 neue Challenges** (jetzt 15). Jede hat einen echten Auslöser in der App:
+  - Mythen-Profi: alle Karten lesen. Einmalig, wird nicht wöchentlich zurückgesetzt.
+  - Lager-Held: 5× regionale Lagerware kaufen.
+  - Neues entdecken: 3 noch nie gekaufte Sorten kaufen.
+  - Hülsenfrucht-Woche: 3× Hülsenfrüchte kaufen.
+  - Flugfrei einkaufen: 3 Einkaufstage ohne Flugware.
+  - Vegan kochen: 3 vegane Kochbuch-Rezepte kochen.
+  - Rezeptsammler: 5 Rezepte mit dem Herz speichern. Jedes Rezept zählt nur einmal.
+- **12 neue Karten „Mythos vs. Fakten“** (jetzt 24), jede mit Quelle. Themen: Lebensmittelabfälle,
+  MHD, Leitungswasser, Reis, Bananen, Transport bei Fleisch, TK-Gemüse, krummes Gemüse, Glas,
+  Spinat, Eierfarbe, saisonal ≠ regional.
+- **Vegetarisch/vegan:** Wer sich so registriert hat, bekommt nirgends Fleisch- oder Fischrezepte
+  vorgeschlagen. Das gilt für Kochbuch, Kategorien, Suche, Rezept des Tages, Scan und Saisonkalender.
+  Gemerkte und eigene Rezepte bleiben sichtbar.
+  - Die Tags „vegan“/„vegetarisch“ werden jetzt an den Zutaten geprüft
+    (`tools/wikibooks-kochbuch/vegcheck.py`).
+  - 31 Wikibooks-Rezepte waren falsch markiert (z. B. mit Speck, Gelatine, Rindfleisch oder Honig)
+    und sind korrigiert.
+  - 7 englische Rezepte mit Fleisch sind entfernt.
+- **Quellen in der Obst-/Gemüse-Detailansicht:** ganz unten in kleiner Schrift.
 

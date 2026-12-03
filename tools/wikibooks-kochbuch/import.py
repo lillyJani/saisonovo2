@@ -13,6 +13,7 @@ Aufruf (im App-Ordner):
 Nur Python 3 – keine zusätzlichen Pakete.
 """
 import json, re, sys, html, os, time, urllib.request, urllib.parse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fractions import Fraction
 
 HIER = os.path.dirname(os.path.abspath(__file__))
@@ -875,6 +876,16 @@ def main():
         elif r['typ'] == 'dessert' and re.search(r'schinken|speck|wurst|zwiebel(?!.*kuchen)|\bham\b|bacon', t):
             r['typ'] = 'fruehstueck' if re.search(r'creme|aufstrich|spread|dip', t) else 'hauptgericht'
             r['emoji'] = EMOJI[r['typ']]
+
+    # Vegan/vegetarisch an den Zutaten prüfen; englische Rezepte (aus „Vegan recipes“) mit Fleisch fallen raus
+    from vegcheck import pruefe
+    behalten = []
+    for r in rezepte:
+        befund = pruefe(r)
+        if befund and befund[0] == 'fleisch' and r.get('lizenz', {}).get('sprache') == 'en':
+            abgelehnt.append({'seite': r['titel'], 'grund': 'enthält Fleisch/Fisch: ' + ', '.join(befund[1])}); continue
+        behalten.append(r)
+    rezepte = behalten
 
     rezepte.sort(key=lambda r: r['titel'].lower())
     json.dump({
