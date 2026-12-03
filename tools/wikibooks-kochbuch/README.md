@@ -1,8 +1,9 @@
 # Rezepte aus dem Wikibooks-Kochbuch
 
-Lädt alle Rezepte aus dem deutschen [Wikibooks-Kochbuch](https://de.wikibooks.org/wiki/Kochbuch)
-(Kategorie „Kochbuch/ Alle Rezepte“) und schreibt sie als `rezepte-wikibooks.json` in den
-App-Ordner. Die App lädt die Datei zusätzlich zu `rezepte.json`. Fehlt sie, läuft alles wie bisher.
+Lädt Rezepte aus dem deutschen [Wikibooks-Kochbuch](https://de.wikibooks.org/wiki/Kochbuch) aus den
+Kategorien „Kochbuch/ Alle Rezepte“ und „Kochbuch/ Vegane Rezepte“. Dazu kommen die veganen Rezepte
+aus dem englischen Wikibooks Cookbook („Category:Vegan recipes“, auf Englisch). Alles wird als
+`rezepte-wikibooks.json` in den App-Ordner geschrieben. Die App lädt die Datei zusätzlich zu `rezepte.json`. Fehlt sie, läuft alles wie bisher.
 
 ```bash
 python3 tools/wikibooks-kochbuch/import.py            # neu laden (aktueller Stand der Wiki-Seiten)
@@ -13,6 +14,9 @@ Es braucht nur Python 3, keine zusätzlichen Pakete und keinen Schlüssel.
 
 ## Was das Skript macht
 
+- Es markiert Rezepte als vegan oder vegetarisch, wenn die Seite in der entsprechenden
+  Wikibooks-Kategorie steht.
+- Englische Rezepte bleiben auf Englisch, mit amerikanischen Einheiten wie cup, tbsp und oz.
 - Es zerlegt jede Seite in Titel, Kurzbeschreibung, Zutaten (Menge, Einheit, Name, Hinweis),
   Arbeitsschritte, Zeit, Portionen, Tags (vegetarisch, vegan, schnell) und Rezeptart.
 - Es sortiert aus:

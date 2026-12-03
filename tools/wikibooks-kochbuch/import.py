@@ -23,16 +23,19 @@ API = 'https://de.wikibooks.org/w/api.php'
 UA = 'Saisonovo-Rezeptimport/1.0 (https://lillyjani.github.io/saisonovo/)'
 
 
-def lade_seiten():
-    """Alle Rezeptseiten samt Wikitext über die MediaWiki-API holen (50 Seiten pro Anfrage)."""
+def _api(host, q):
+    req = urllib.request.Request(f'https://{host}/w/api.php?' + urllib.parse.urlencode({'format': 'json', 'formatversion': '2', **q}),
+                                 headers={'User-Agent': UA})
+    with urllib.request.urlopen(req, timeout=60) as res:
+        return json.load(res)
+
+
+def lade_seiten(host='de.wikibooks.org', kategorie='Kategorie:Kochbuch/ Alle Rezepte', ns='0'):
+    """Alle Seiten einer Kategorie samt Wikitext über die MediaWiki-API holen (50 Seiten pro Anfrage)."""
     out, cont = [], {}
     while True:
-        q = {'action': 'query', 'format': 'json', 'formatversion': '2', 'generator': 'categorymembers',
-             'gcmtitle': 'Kategorie:Kochbuch/ Alle Rezepte', 'gcmlimit': '50', 'gcmnamespace': '0',
-             'prop': 'revisions', 'rvprop': 'content|ids|timestamp', 'rvslots': 'main', **cont}
-        req = urllib.request.Request(API + '?' + urllib.parse.urlencode(q), headers={'User-Agent': UA})
-        with urllib.request.urlopen(req, timeout=60) as res:
-            d = json.load(res)
+        d = _api(host, {'action': 'query', 'generator': 'categorymembers', 'gcmtitle': kategorie, 'gcmlimit': '50',
+                        'gcmnamespace': ns, 'prop': 'revisions', 'rvprop': 'content|ids|timestamp', 'rvslots': 'main', **cont})
         for p in d.get('query', {}).get('pages', []):
             r = (p.get('revisions') or [None])[0]
             if r:
@@ -42,6 +45,32 @@ def lade_seiten():
             return out
         cont = d['continue']
         time.sleep(0.5)
+
+
+def lade_ids(host, kategorie):
+    """Seiten-IDs einer Kategorie (auch Seiten, die nur über Vorlagen einsortiert sind)."""
+    out, cont = [], {}
+    while True:
+        d = _api(host, {'action': 'query', 'list': 'categorymembers', 'cmtitle': kategorie, 'cmlimit': '500', **cont})
+        out += [m['pageid'] for m in d.get('query', {}).get('categorymembers', [])]
+        if 'continue' not in d:
+            return out
+        cont = d['continue']
+
+
+def lade_alles():
+    print('Lade deutsche Rezepte (Kochbuch/ Alle Rezepte) …')
+    de = lade_seiten()
+    print('Lade deutsche vegane Rezepte …')
+    bekannt = {p['id'] for p in de}
+    de += [p for p in lade_seiten(kategorie='Kategorie:Kochbuch/ Vegane Rezepte') if p['id'] not in bekannt]
+    print('Lade englische vegane Rezepte (en.wikibooks.org, Category:Vegan recipes) …')
+    en = lade_seiten('en.wikibooks.org', 'Category:Vegan recipes', '102')
+    return {
+        'de': de, 'en': en,
+        'vegan_de': lade_ids('de.wikibooks.org', 'Kategorie:Kochbuch/ Vegane Rezepte'),
+        'veg_de': lade_ids('de.wikibooks.org', 'Kategorie:Kochbuch/ Vegetarische Rezepte'),
+    }
 
 AUSSCHLUSS_KAT = {
     'Getränke', 'Alkoholfreies Getränk', 'Alkoholische Getränke', 'Bowle', 'Tee', 'Cocktails', 'Likör', 'Liköre',
@@ -502,14 +531,237 @@ def slug(t):
 
 
 # ───────────── Hauptlauf ─────────────
+# ═════════════ Englische Rezepte (en.wikibooks.org, Cookbook) ═════════════
+EN_AUSSCHLUSS = re.compile(r'^(?:Beverage|Drink|Cocktail|Tea|Coffee|Sauce|Condiment|Spice mix|Seasoning|Dressing|Salad dressing|'
+                           r'Stock|Broth|Syrup|Pickle|Preserve|Jam|Basic) recipes$', re.I)
+EN_EINHEITEN = [
+    (r'cups?|c\.', 'cup'), (r'tablespoons?|tbsps?\.?|tbl\.?|T\b', 'tbsp'), (r'teaspoons?|tsps?\.?|t\b', 'tsp'),
+    (r'fluid ounces?|fl\.? ?oz\.?', 'fl oz'), (r'ounces?|oz\.?', 'oz'), (r'pounds?|lbs?\.?', 'lb'),
+    (r'kilograms?|kg', 'kg'), (r'grams?|g', 'g'), (r'millilit(?:er|re)s?|ml|mL', 'ml'), (r'lit(?:er|re)s?|l|L', 'l'),
+    (r'quarts?|qts?\.?', 'quart'), (r'pints?|pts?\.?', 'pint'), (r'pinch(?:es)?', 'pinch'), (r'dash(?:es)?', 'dash'),
+    (r'cloves?', 'clove'), (r'cans?|tins?', 'can'), (r'packages?|pkgs?\.?|packets?', 'package'), (r'slices?', 'slice'),
+    (r'bunch(?:es)?', 'bunch'), (r'sprigs?', 'sprig'), (r'handfuls?', 'handful'), (r'heads?', 'head'),
+    (r'stalks?|ribs?', 'stalk'), (r'sticks?', 'stick'), (r'pieces?', 'piece'), (r'leaves|leaf', 'leaf'),
+    (r'jars?', 'jar'), (r'bottles?', 'bottle'), (r'blocks?', 'block'), (r'drops?', 'drop'),
+]
+EN_EINHEIT_RE = re.compile(r'^(' + '|'.join(e for e, _ in EN_EINHEITEN) + r')(?=[\s,.;:)–-]|$)')
+EN_ZAHLWORT = {'a': 1, 'an': 1, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7,
+               'eight': 8, 'nine': 9, 'ten': 10, 'twelve': 12, 'half': 0.5, 'a half': 0.5}
+EN_MENGE_RE = re.compile(r'^(?:about|approx\.?|approximately|roughly|around)?\s*(' + ZAHL + r')(?:\s*(?:-|–|to)\s*(' + ZAHL + r'))?\s*')
+EN_GROESSE = re.compile(r'^(?:large|medium|small|big|heaping|heaped|level|scant|generous|good|full)\s+', re.I)
+
+
+def _en_einheit(tok):
+    for muster, norm in EN_EINHEITEN:
+        if re.fullmatch(muster, tok):
+            return norm
+    return None
+
+
+def sauber_en(t):
+    # {{convert|8|oz|g|…}} → „8 oz“
+    t = re.sub(r'\{\{\s*(?:convert|cvt)\s*\|\s*([^|}]+)\|\s*([^|}]+)(?:\|[^{}]*)?\}\}',
+               lambda m: f'{m.group(1).strip()} {m.group(2).strip()}', t, flags=re.I)
+    t = re.sub(r'\[\[(?:Cookbook|w|wikipedia|Wikipedia):\s*', '[[', t)
+    return sauber(t)
+
+
+def parse_zutat_en(roh, gruppe=None):
+    t = sauber_en(roh)
+    t = re.sub(r'^[-–•·]\s*', '', t).strip()
+    if not t or len(t) > 180:
+        return None
+    hinweise = [f'for {gruppe.lower()}'] if gruppe else []
+    menge = einheit = None
+    rest = t
+    m = EN_MENGE_RE.match(rest)
+    if m and zahl(m.group(1)) is not None:
+        a, b = zahl(m.group(1)), (zahl(m.group(2)) if m.group(2) else None)
+        menge = b or a
+        if b:
+            hinweise.append(f'{m.group(1).strip()}–{m.group(2).strip()}')
+        rest = rest[m.end():]
+    else:
+        w = re.match(r'^(a half|an?|one|two|three|four|five|six|seven|eight|nine|ten|twelve|half)\s+', rest, re.I)
+        if w and not re.match(r'^(few|little|bit|couple|handful of)\b', rest[w.end():], re.I):
+            menge = EN_ZAHLWORT[w.group(1).lower()]
+            rest = rest[w.end():]
+    if menge is not None:
+        # „1 (15 oz) can beans“ → Hinweis
+        pm = re.match(r'^\(([^()]*)\)\s*', rest)
+        if pm:
+            hinweise.append(pm.group(1)); rest = rest[pm.end():]
+        rest = re.sub(r'^(?:ea\.|each)\s+', '', rest, flags=re.I)
+        g = EN_GROESSE.match(rest)
+        if g:
+            hinweise.append(g.group(0).strip()); rest = rest[g.end():]
+        u = EN_EINHEIT_RE.match(rest)
+        if u:
+            einheit = _en_einheit(u.group(1))
+            rest = rest[u.end():].lstrip(' .')
+            rest = re.sub(r'^of\s+', '', rest)
+    rest = rest.strip(' :;-–')
+    extra = [x.strip() for x in re.findall(r'\(([^()]*)\)', rest) if x.strip()]
+    name = re.sub(r'\s*\([^()]*\)', '', rest).strip()
+    if ',' in name:
+        a, b = name.split(',', 1)
+        if a.strip():
+            name, extra = a.strip(), extra + [b.strip()]
+    name = re.sub(r'\s+to taste$', lambda mm: (hinweise.append('to taste') or ''), name, flags=re.I).strip()
+    if not name or len(name) > 70 or not re.search(r'[A-Za-z]', name):
+        return None
+    if menge is not None and menge <= 0:
+        menge = None
+    if menge is None:
+        einheit = None
+    z = {'name': name[0].upper() + name[1:], 'menge': rund(menge), 'einheit': einheit}
+    h = ', '.join(dict.fromkeys([*hinweise, *extra]))
+    if h:
+        z['hinweis'] = h[:120]
+    return z
+
+
+def _en_summary(x):
+    m = re.search(r'\{\{\s*recipe ?summary(.*?)\}\}', x, re.S | re.I)
+    out = {}
+    if m:
+        for k, v in re.findall(r'\|\s*([^=|\n]+?)\s*=\s*([^|\n]*)', m.group(1)):
+            v = re.sub(r'<!--.*?-->', '', v).strip()
+            if v:
+                out[k.strip().lower()] = v
+    return out
+
+
+def _en_minuten(t):
+    if not t:
+        return None
+    t = sauber_en(t).lower().replace('½', '.5').replace('¼', '.25').replace('¾', '.75')
+    total, found = 0, False
+    for a, b, e in re.findall(r'(\d+(?:\.\d+)?|\.\d+)\s*(?:-|–|to)?\s*(\d+(?:\.\d+)?)?\s*(hours?|hrs?|h\b|minutes?|mins?)', t):
+        v = float(b or a)
+        total += v * 60 if e.startswith('h') else v
+        found = True
+    return int(round(total)) if found and 0 < total < 24 * 60 else None
+
+
+def parse_en(p, ids):
+    x = p['x']
+    if re.match(r'^\s*#redirect', x, re.I):
+        return None, 'Weiterleitung'
+    kats = [c.strip() for c in re.findall(r'\[\[Category:([^|\]]+)', x)]
+    summ = _en_summary(x)
+    if summ.get('category'):
+        kats.append(sauber_en(summ['category']))
+    raus = [k for k in kats if EN_AUSSCHLUSS.match(k)]
+    if raus:
+        return None, 'Getränk/Soße/Grundrezept: ' + ', '.join(raus)
+
+    secs = abschnitte(x)
+    bloecke, art = [], None
+    for ebene, h, zeilen in secs:
+        hl = h.lower()
+        if ebene == 0:
+            bloecke.append(('intro', '', zeilen)); continue
+        if hl.startswith('ingredient'):
+            art = 'zutaten'; bloecke.append((art, '', zeilen)); continue
+        if re.match(r'^(procedure|preparation|directions|method|instructions|steps|cooking|assembly)', hl):
+            art = 'zubereitung'; bloecke.append((art, '', zeilen)); continue
+        if re.search(r'note|tip|variation|see also|equipment|warning|link|reference|serving|conversion|nutrition', hl):
+            art = 'sonst'; bloecke.append((art, h, zeilen)); continue
+        if ebene >= 3 and art in ('zutaten', 'zubereitung'):
+            bloecke.append((art, h, zeilen)); continue
+        # „== Filling ==“ auf Ebene 2 zwischen Zutaten und Zubereitung: Zutatenliste mit Gruppe
+        if art == 'zutaten' or (art is None and any(re.match(r'^\*', l) for l in zeilen)):
+            bloecke.append(('zutaten', h, zeilen)); art = 'zutaten'; continue
+        bloecke.append(('sonst', h, zeilen)); art = 'sonst'
+
+    zutaten = []
+    for a, gruppe, zeilen in bloecke:
+        if a != 'zutaten':
+            continue
+        sub = None
+        for line in zeilen:
+            st = line.rstrip()
+            if st.startswith(';'):
+                sub = sauber_en(st[1:]).rstrip(':') or None; continue
+            m = re.match(r'^[*#]+(?![:*#])\s*(.+)$', st)
+            if m:
+                z = parse_zutat_en(m.group(1), sub or gruppe or None)
+                if z:
+                    zutaten.append(z)
+    schritte = [sauber_en(s) for s in schritte_aus([(a, g, [sauber_en(l) if not re.match(r'^[*#:;]', l) else l for l in z]) for a, g, z in bloecke])]
+    schritte = [re.sub(r'\{\{[^}]*\}\}', '', s).strip() for s in schritte if s.strip()]
+
+    titel = p['t'].split(':', 1)[-1].strip()
+    fehler = []
+    if len(zutaten) < 2: fehler.append(f'zu wenige Zutaten erkannt ({len(zutaten)})')
+    if not schritte: fehler.append('keine Zubereitung erkannt')
+    if schritte and sum(len(s.split()) for s in schritte) < 8: fehler.append('Zubereitung zu kurz')
+    if fehler:
+        return None, '; '.join(fehler)
+
+    zeit = _en_minuten(summ.get('time') or summ.get('totaltime') or summ.get('total time'))
+    portionen = None
+    sv = sauber_en(summ.get('servings', '') or summ.get('yield', ''))
+    m = re.match(r'^\D{0,10}?(\d+)(?:\s*(?:-|–|to)\s*(\d+))?', sv)
+    if m and re.search(r'serv|person|people|portion|^\s*\d+\s*(?:-|–|to)?\s*\d*\s*$', sv, re.I):
+        n = int(m.group(2) or m.group(1))
+        portionen = n if 0 < n <= 40 else None
+
+    kl = ' '.join(kats).lower()
+    tl = titel.lower()
+    if re.search(r'soup|stew|chowder|chili', kl + ' ' + tl): typ = 'suppe'
+    elif re.search(r'salad', kl + ' ' + tl): typ = 'salat'
+    elif re.search(r'dessert|cake|cookie|biscuit|candy|confection|pudding|ice cream|sweet|pastr|muffin|brownie', kl): typ = 'dessert'
+    elif re.search(r'breakfast|bread|spread|dip|snack|appetizer|pancake', kl): typ = 'fruehstueck'
+    else: typ = 'hauptgericht'
+    tags = ['vegan', 'vegetarisch'] + (['schnell'] if zeit and zeit <= 30 else [])
+
+    rid = 'wben-' + slug(titel)
+    if rid in ids:
+        rid += '-' + str(p['id'])
+    ids.add(rid)
+    intro = secs[0][2]
+    return {
+        'id': rid,
+        'titel': titel,
+        'emoji': EMOJI[typ],
+        'beschreibung': sauber_en(beschreibung_aus(intro, titel)),
+        'zeit': zeit,
+        'portionen': portionen,
+        'tags': tags,
+        'typ': typ,
+        'zutaten': zutaten,
+        'schritte': schritte,
+        'lizenz': {
+            'name': 'CC BY-SA 4.0',
+            'url': 'https://creativecommons.org/licenses/by-sa/4.0/deed.de',
+            'titel': titel,
+            'urheber': 'den Wikibooks-Autorinnen und -Autoren',
+            'quelle': f'https://en.wikibooks.org/w/index.php?oldid={p["rev"]}',
+            'quelleSeite': 'https://en.wikibooks.org/wiki/' + urllib.parse.quote(p['t'].replace(' ', '_')),
+            'versionen': f'https://en.wikibooks.org/w/index.php?curid={p["id"]}&action=history',
+            'sammlung': 'englischen Wikibooks-Kochbuch',
+            'sammlungUrl': 'https://en.wikibooks.org/wiki/Cookbook:Table_of_Contents',
+            'stand': p['ts'][:10],
+            'sprache': 'en',
+            'aenderungen': 'in Felder gegliedert (Zutaten mit Menge und Einheit, nummerierte Arbeitsschritte), '
+                           'Wiki-Formatierung, Bilder und Zusatzabschnitte entfernt; Text auf Englisch unverändert',
+        },
+    }, None
+
+
 def main():
     if '--offline' in sys.argv and os.path.exists(SRC):
-        D = json.load(open(SRC))
+        ALLES = json.load(open(SRC))
+        if isinstance(ALLES, list):                     # altes Format (nur deutsche Seiten)
+            ALLES = {'de': ALLES, 'en': [], 'vegan_de': [], 'veg_de': []}
     else:
-        print('Lade Rezeptseiten von de.wikibooks.org …')
-        D = lade_seiten()
-        json.dump(D, open(SRC, 'w'), ensure_ascii=False)
-        print(len(D), 'Seiten geladen')
+        ALLES = lade_alles()
+        json.dump(ALLES, open(SRC, 'w'), ensure_ascii=False)
+        print(len(ALLES['de']), 'deutsche und', len(ALLES['en']), 'englische Seiten geladen')
+    D = ALLES['de']
+    VEGAN_DE, VEG_DE = set(ALLES.get('vegan_de') or []), set(ALLES.get('veg_de') or [])
     rezepte, abgelehnt = [], []
     ids = set()
     for p in D:
@@ -520,7 +772,7 @@ def main():
         kats = kategorien(x)
         if not grund and any(k in AUSSCHLUSS_KAT for k in kats):
             grund = 'Getränk/Soße/Grundrezept: ' + ', '.join(k for k in kats if k in AUSSCHLUSS_KAT)
-        if not grund and re.search(r'vorlage|navigationsleiste|projektideen|techniken', p['t'], re.I):
+        if not grund and re.search(r'vorlage|navigationsleiste|projektideen|techniken|ernährung|ersatz ?produkte', p['t'], re.I):
             grund = 'keine Rezeptseite'
         if grund:
             abgelehnt.append({'seite': p['t'], 'grund': grund}); continue
@@ -563,9 +815,9 @@ def main():
         portionen = portionen_aus(box, secs, ' '.join(intro[:20]))
         tags = []
         veg = (box.get('Vegetarisch') or '').lower()
-        if 'Vegane Rezepte' in kats or veg.startswith('vegan'):
+        if 'Vegane Rezepte' in kats or veg.startswith('vegan') or p['id'] in VEGAN_DE:
             tags += ['vegan', 'vegetarisch']
-        elif 'Vegetarische Rezepte' in kats or veg.startswith('ja'):
+        elif 'Vegetarische Rezepte' in kats or veg.startswith('ja') or p['id'] in VEG_DE:
             tags.append('vegetarisch')
         if zeit and zeit <= 30:
             tags.append('schnell')
@@ -605,10 +857,30 @@ def main():
         }
         rezepte.append(r)
 
+    # ── englische vegane Rezepte ──
+    for p in ALLES.get('en') or []:
+        r, grund = parse_en(p, ids)
+        if r:
+            rezepte.append(r)
+        else:
+            abgelehnt.append({'seite': p['t'], 'grund': grund})
+
+    # Rezeptart am Titel nachschärfen: Suppen/Eintöpfe und Salate erkennt man am Namen am sichersten
+    for r in rezepte:
+        t = r['titel'].lower()
+        if r['typ'] != 'dessert' and re.search(r'suppe|eintopf|soup|chowder|\bstew\b|brühe', t):
+            r['typ'], r['emoji'] = 'suppe', EMOJI['suppe']
+        elif r['typ'] not in ('dessert', 'suppe') and re.search(r'salat$|^salat|salad$|^salad', t):
+            r['typ'], r['emoji'] = 'salat', EMOJI['salat']
+        elif r['typ'] == 'dessert' and re.search(r'schinken|speck|wurst|zwiebel(?!.*kuchen)|\bham\b|bacon', t):
+            r['typ'] = 'fruehstueck' if re.search(r'creme|aufstrich|spread|dip', t) else 'hauptgericht'
+            r['emoji'] = EMOJI[r['typ']]
+
     rezepte.sort(key=lambda r: r['titel'].lower())
     json.dump({
-        '_hinweis': 'Rezepte aus dem deutschsprachigen Wikibooks-Kochbuch (de.wikibooks.org/wiki/Kochbuch). '
-                    'Erzeugt aus den Seiten der Kategorie „Kochbuch/ Alle Rezepte“.',
+        '_hinweis': 'Rezepte aus dem deutschen Wikibooks-Kochbuch (de.wikibooks.org/wiki/Kochbuch, Kategorien '
+                    '„Kochbuch/ Alle Rezepte“ und „Kochbuch/ Vegane Rezepte“) sowie vegane Rezepte aus dem englischen '
+                    'Wikibooks Cookbook (en.wikibooks.org, „Category:Vegan recipes“, Text auf Englisch).',
         '_lizenz': {
             'text': 'Die Rezepte stammen aus dem Wikibooks-Kochbuch und stehen unter der Lizenz Creative Commons '
                     'Namensnennung – Weitergabe unter gleichen Bedingungen 4.0 International (CC BY-SA 4.0). '

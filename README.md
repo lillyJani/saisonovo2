@@ -284,8 +284,12 @@ npm start
 
 ## Rezepte aus dem Wikibooks-Kochbuch (CC BY-SA 4.0)
 
-Zusätzlich zu `rezepte.json` lädt das Kochbuch `rezepte-wikibooks.json`: 547 deutsche Rezepte aus
-dem [Wikibooks-Kochbuch](https://de.wikibooks.org/wiki/Kochbuch).
+Zusätzlich zu `rezepte.json` lädt das Kochbuch `rezepte-wikibooks.json` mit 791 Rezepten:
+
+- 562 deutsche Rezepte aus dem [Wikibooks-Kochbuch](https://de.wikibooks.org/wiki/Kochbuch)
+- 229 vegane Rezepte aus dem englischen [Wikibooks Cookbook](https://en.wikibooks.org/wiki/Category:Vegan_recipes).
+  Sie sind auf Englisch und mit „EN“ gekennzeichnet. Saison-Ampel und CO₂-Wert zeigen bei ihnen
+  „nicht erkannt“ statt falscher Werte.
 
 - Sie erscheinen im Kochbuch, in den Kategorien und in der eigenen Kategorie „Wikibooks-Kochbuch“.
 - Jedes Rezept zeigt den Kasten „Quelle & Lizenz“: Originalseite, Versionsgeschichte mit den
@@ -293,4 +297,37 @@ dem [Wikibooks-Kochbuch](https://de.wikibooks.org/wiki/Kochbuch).
 - Saison-Ampel und CO₂-Wert werden wie bei den eigenen Rezepten live berechnet. Ein Zwischenspeicher
   pro Zutat hält die Sortierung trotz der vielen Rezepte schnell.
 - Aktualisieren: `python3 tools/wikibooks-kochbuch/import.py` (siehe Anleitung dort).
+
+## Nährwerte pro Portion & Ernährungs-Kategorien
+
+Jedes Rezept zeigt ungefähre **Nährwerte pro Portion**: Kalorien, Eiweiß, Kohlenhydrate (davon
+Zucker), Fett, Ballaststoffe und Salz. Die App berechnet sie aus `naehrwerte.json`, das auf den
+offenen Ciqual-Daten der ANSES beruht.
+
+- Neue Kategorien: High Protein, Low Carb, Kalorienarm, Ballaststoffreich und Fettarm.
+- Rezepte ohne genug erkannte Zutaten zeigen keine Werte.
+- Fehlende Portionsangaben werden aus den Kalorien geschätzt und mit „≈“ gekennzeichnet.
+
+Details: [`tools/naehrwerte/README.md`](tools/naehrwerte/README.md).
+
+## Gesamtes Kochbuch & farbige Markierungen
+
+- In den Kategorien steht ganz vorne **„Gesamtes Kochbuch“** mit allen Rezepten von A bis Z.
+- Jede Rezeptkarte zeigt unter dem Namen kleine farbige Markierungen: vegan bzw. vegetarisch,
+  laktosefrei, glutenfrei, High Protein, Low Carb, kalorienarm, ballaststoffreich, fettarm,
+  schnell, EN. Sie folgen denselben Regeln wie die Kategorien (`_kbBadges` in `features.js`).
+- Laktose und Gluten werden auch bei englischen Zutaten erkannt. Glutenfreie Mehle wie Reis-,
+  Mais- oder Kichererbsenmehl sind ausgenommen.
+- Rezeptkarten zeigen nur Saison-Punkt, Name und Markierungen. Der farbige Punkt links vom Namen
+  bedeutet: grün = in Saison, gelb = teilweise, rot = außerhalb, grau = saisonunabhängig.
+  Zeit, kcal und Portionen stehen erst im geöffneten Rezept.
+
+## Einkaufsliste: Menge & Wischen zum Löschen
+
+- Die Menge steht als Zahl mit − und + daneben. Bei Mengenangaben steht die Einheit klein dabei
+  (z. B. − 250 ml +). Plus und Minus ändern die Anzahl, mindestens 1.
+- Es gibt keinen Mülleimer-Knopf mehr. Zum Löschen den Artikel nach links ziehen: Ein kurzer Zug
+  zeigt den roten Löschknopf, ein weiter Zug löscht direkt (`listSwipe` in `features.js`).
+- Lange Namen brechen um, die Zeile wird höher, nichts wird abgeschnitten. Die Saison-Angabe steht
+  unter dem Namen.
 
