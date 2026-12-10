@@ -521,6 +521,8 @@ function renderList() {
   if (!container || !empty || !sub) return;
 
   const countBadge = document.getElementById('list-count');
+  const clearBtn = document.getElementById('list-clear-btn');
+  if (clearBtn) clearBtn.hidden = listItems.length === 0;
 
   if (listItems.length === 0) {
     container.style.display = 'none';
@@ -547,12 +549,15 @@ function renderList() {
       ? (_getProduktEmoji(produkt))
       : (ernProdukt?.emoji || item.scan?.emoji || (typeof listKategorieIcon === 'function' ? listKategorieIcon(item) : '🛒'));
 
+    // Saison-Ampel: farbiger Punkt vor dem Namen (wie im Kochbuch) + kurzer Text darunter
     let badge = '';
+    let dot = '';
     const a = item.ampel;
-    if (a === 'gruen')      badge = '<span class="ampel-badge ampel-badge-gruen">In Saison</span>';
-    else if (a === 'gelb')  badge = '<span class="ampel-badge ampel-badge-gelb">Bedingt</span>';
-    else if (a === 'rot')   badge = '<span class="ampel-badge ampel-badge-rot">Außer Saison</span>';
+    if (a === 'gruen')      { badge = '<span class="ampel-text ampel-text-gruen">In Saison</span>'; dot = 'saison'; }
+    else if (a === 'gelb')  { badge = '<span class="ampel-text ampel-text-gelb">Bedingt in Saison</span>'; dot = 'teils'; }
+    else if (a === 'rot')   { badge = '<span class="ampel-text ampel-text-rot">Außer Saison</span>'; dot = 'aus'; }
     else if (item.warn)     badge = '<span class="warn-badge">nicht saisonal</span>';
+    const dotHtml = dot && !item.done ? `<span class="kb-dot kb-dot--${dot} list-dot" aria-hidden="true"></span>` : '';
 
     // Menge: nur Zahl (bei Mengenangaben mit kleiner Einheit) mit − und + daneben
     const qty = item.qty || 1;
@@ -580,7 +585,7 @@ function renderList() {
         <button class="list-checkbox${item.done ? ' completed' : ''}" onclick="event.stopPropagation(); toggleDone(${item.id})" aria-label="${item.done ? 'Doch nicht eingekauft' : 'Als eingekauft abhaken'}"></button>
         <span class="list-item-emoji">${emoji}</span>
         <div class="list-item-main">
-          <span class="list-item-text${item.done ? ' done' : ''}">${swapBadge}${escapeHtml(item.text)}${rezeptIcon}</span>
+          <span class="list-item-text${item.done ? ' done' : ''}">${dotHtml}${swapBadge}${escapeHtml(item.text)}${rezeptIcon}</span>
           ${!item.done && badge ? `<div class="list-item-sub">${badge}</div>` : ''}
         </div>
         ${item.done ? '' : qtyDisplay}

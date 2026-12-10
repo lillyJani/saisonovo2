@@ -8,7 +8,7 @@ Mobile Web-App für nachhaltiges Einkaufen und Kochen — mit Saisonkalender, Ba
 
 Die App läuft direkt im Browser, kein Download nötig:
 
-👉 **[lillyjani.github.io/saisonovo](https://lillyjani.github.io/saisonovo2/)**
+👉 **[lillyjani.github.io/saisonovo](https://lillyjani.github.io/saisonovo/)**
 
 ### Als App zum Homescreen hinzufügen
 
@@ -368,4 +368,32 @@ automatisch als „außerhalb der Saison“, auch wenn es sie als Lager- oder Im
     und sind korrigiert.
   - 7 englische Rezepte mit Fleisch sind entfernt.
 - **Quellen in der Obst-/Gemüse-Detailansicht:** ganz unten in kleiner Schrift.
+
+## Überarbeitung nach Feedback-Board (12/2026)
+
+- **Saisonküche öffnet im Kochbuch.** Oben rechts steht das Datum als Text („10. Dezember“) statt
+  eines Knopfes.
+- **Kochbuch-Kopfzeile mit Symbol-Knöpfen:** Scannen · Suche · Gespeichert · Import. Die Knöpfe
+  sehen aus wie in der Einkaufsliste und im Saisonkalender.
+- **Rezept des Tages** steht direkt oben im Kochbuch, als dieselbe Karte wie auf der Startseite.
+- **Filter statt Kategorien:** wischbare Chips über der Liste.
+  - Die Chips sind kombinierbar: „Vegan“ und „Schnell“ zählen zusammen (UND), Gerichtsarten wie
+    „Suppen“ oder „Salate“ wahlweise (ODER).
+  - Was das Profil schon vorgibt, z. B. „Vegan“ bei veganem Profil, bekommt keinen eigenen Chip.
+- **Einkaufsliste:**
+  - farbiger Saisonpunkt vor jedem Lebensmittel, darunter kurz „In Saison“, „Bedingt in Saison“
+    oder „Außer Saison“
+  - Rezept-Import als kleiner Symbol-Knopf statt großem Balken
+  - „Alle löschen“ oben rechts, mit Rückfrage
+- **Startseite:**
+  - Begrüßung als Überschrift, ohne Spruch
+  - Mythos-Karte hellgrün und so breit wie die übrigen Karten
+  - Food-Profil größer
+  - „Alle Rezepte ›“ als kleiner Knopf neben der Überschrift „Rezept des Tages“
+- **Rezepte passen immer zum Profil** (`kbProfilFilter()` in features.js).
+  - Ausgeblendet wird je nach Profil: vegan, vegetarisch, Pescetarier (ohne Fleisch), kein
+    Rindfleisch, kein Schwein, kein Fisch, laktosefrei, glutenfrei.
+  - Low-Carb/Keto blendet nichts aus; solche Rezepte werden beim Rezept des Tages bevorzugt.
+  - Die Glutenprüfung erkennt jetzt auch Tagliatelle, Penne, Maultaschen, Sojasauce u. a.
+    Glasnudeln gelten als glutenfrei.
 

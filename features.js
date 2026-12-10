@@ -976,7 +976,8 @@ const KB = {
   filter: new Set(),
   suche: '',
   returnTab: 'season',
-  view: 'saison',      // Saisonküche: 'saison' | 'kochbuch'
+  view: 'kochbuch',    // Saisonküche: 'saison' | 'kochbuch' (startet im Kochbuch)
+  filter: [],          // aktive Filter-Chips im Kochbuch (Schlüssel aus KB_KATEGORIEN)
   detailId: null,
   detailPortionen: null,
   _matchCache: {},
@@ -1180,25 +1181,52 @@ function kbSaveStore(st) {
   localStorage.setItem(KB_KEY, JSON.stringify(st));
 }
 
-// Wer sich als vegetarisch oder vegan registriert hat, bekommt nirgends Rezepte mit Fleisch oder
-// Fisch vorgeschlagen (Liste, Kategorien, Rezept des Tages, Scan, Detailansicht). Grundlage sind die
-// Tags „vegetarisch“/„vegan“, die beim Import an den Zutaten geprüft werden. Rezepte ohne Tag gelten
-// vorsichtshalber als nicht vegetarisch. Gemerkte und eigene Rezepte bleiben sichtbar.
-function kbStrengeDiaet() {
-  let diet = [];
-  try { diet = JSON.parse(localStorage.getItem('gruenkorb-profile') || '{}').diet || []; } catch (e) { diet = []; }
-  if (diet.includes('Veganer') || diet.includes('Frutarier')) return 'vegan';
-  if (diet.includes('Vegetarier')) return 'vegetarisch';
-  return null;
+// Rezeptvorschläge richten sich nach der Ernährungsform im Profil – überall: Kochbuch, Filter,
+// Suche, Rezept des Tages, Scan und Saisonkalender. Gemerkte und eigene Rezepte bleiben sichtbar.
+//  · vegan / vegetarisch: nur Rezepte mit dem passenden Tag (beim Import an den Zutaten geprüft)
+//  · Pescetarier: vegetarisch oder ohne Fleisch (Fisch erlaubt)
+//  · Kein Rindfleisch / Kein Schwein / Kein Fisch, Laktosefrei, Glutenfrei: Zutaten und Titel werden geprüft
+//  · Low-Carb/Keto blendet nichts aus, sondern wird beim Rezept des Tages bevorzugt
+// Eine Zutat zählt nur, wenn jede ihrer Alternativen betroffen ist („Butter oder Öl“ ist laktosefrei möglich).
+const _KB_FLEISCH_RE = /(fleisch(?!tomate)|speck|schinken|wurst|würstchen|\bhack\b|hähnchen|hühn|\bhuhn\b|\bpute|truthahn|\brind|schwein|\bkalb|lamm(?!salat)|hirsch(?!hornsalz)|\breh\b|\bente\b|entenbrust|\bgans\b|\bleber|kassler|salami|chorizo|knochen|(?<!butter)schmalz|bacon|chicken|beef|pork|\blamb\b|mutton|\bham\b|sausage|pancetta|prosciutto|turkey|\bduck|\bveal|venison|\blard\b|\bsuet|\bmeat|gelatine|gelatin|aspik)/i;
+const _KB_FISCH_RE = /(fisch|lachs|forelle|hering|matjes|garnele|krabbe|scampi|sardelle|sardine|anchovis|muschel|kabeljau|seelachs|zander|karpfen|makrele|scholle|dorsch|shrimp|prawn|\bfish|salmon|\btuna|anchov|\bcrab|lobster|oyster|bonito|dashi|worcester)/i;
+const _KB_RIND_RE = /(\brind|rinder|\bkalb|ochse|beef|\bveal|corned)/i;
+const _KB_SCHWEIN_RE = /(schwein|speck|schinken|bacon|kassler|salami|chorizo|pancetta|prosciutto|\bham\b|pork|\bmett|(?<!butter)schmalz|wurst|würstchen|sausage|\blard\b|spare ?ribs)/i;
+const _KB_PFLANZ_ALT_RE = /(vegetari|vegan|pflanzlich|veggie|ersatz|substitute|soja|seitan|tofu|tempeh|gemüsebrühe|vegetable (?:stock|broth)|fleischtomate|pilz|mushroom)/i;
+const _KB_ALTERNATIVEN_RE = /\s+(?:oder|or|bzw\.?)\s+|\s*\/\s*/i;
+
+function _kbEnthaelt(r, re) {
+  if (re.test(r.titel || '') && !_KB_PFLANZ_ALT_RE.test(r.titel || '')) return true;
+  return (r.zutaten || []).some(z => {
+    const teile = String(z.name || '').split(_KB_ALTERNATIVEN_RE).filter(t => t.trim());
+    return teile.length > 0 && teile.every(t => re.test(t) && !_KB_PFLANZ_ALT_RE.test(t));
+  });
 }
-function kbPasstStreng(r, d = kbStrengeDiaet()) {
-  if (!d) return true;
-  const t = r.tags || [];
-  return d === 'vegan' ? t.includes('vegan') : (t.includes('vegetarisch') || t.includes('vegan'));
+
+function _kbProfilDiaet() {
+  try { return JSON.parse(localStorage.getItem('gruenkorb-profile') || '{}').diet || []; } catch (e) { return []; }
 }
+
+function kbProfilFilter() {
+  const diet = _kbProfilDiaet();
+  const regeln = [];
+  const tags = r => r.tags || [];
+  if (diet.includes('Veganer') || diet.includes('Frutarier')) regeln.push({ label: 'vegan', test: r => tags(r).includes('vegan') });
+  else if (diet.includes('Vegetarier')) regeln.push({ label: 'vegetarisch', test: r => tags(r).includes('vegetarisch') || tags(r).includes('vegan') });
+  else if (diet.includes('Pescetarier')) regeln.push({ label: 'ohne Fleisch', test: r => tags(r).includes('vegetarisch') || tags(r).includes('vegan') || !_kbEnthaelt(r, _KB_FLEISCH_RE) });
+  if (diet.includes('Kein Rindfleisch')) regeln.push({ label: 'ohne Rind', test: r => !_kbEnthaelt(r, _KB_RIND_RE) });
+  if (diet.includes('Kein Schwein')) regeln.push({ label: 'ohne Schwein', test: r => !_kbEnthaelt(r, _KB_SCHWEIN_RE) });
+  if (diet.includes('Kein Fisch')) regeln.push({ label: 'ohne Fisch', test: r => !_kbEnthaelt(r, _KB_FISCH_RE) });
+  if (diet.includes('Laktosefrei')) regeln.push({ label: 'laktosefrei', test: r => !_kbHatMilch(r) });
+  if (diet.includes('Glutenfrei')) regeln.push({ label: 'glutenfrei', test: r => !_kbHatGluten(r) });
+  return { labels: regeln.map(x => x.label), passt: r => regeln.every(x => x.test(r)) };
+}
+// Ältere Aufrufer
+function kbStrengeDiaet() { const l = kbProfilFilter().labels; return l.length ? l.join(', ') : null; }
+function kbPasstStreng(r) { return kbProfilFilter().passt(r); }
 function kbRezepteFuerMich() {
-  const d = kbStrengeDiaet();
-  return (KB.rezepte || []).filter(r => kbPasstStreng(r, d));
+  const f = kbProfilFilter();
+  return (KB.rezepte || []).filter(f.passt);
 }
 
 function kbAllRecipes() {
@@ -1332,7 +1360,8 @@ async function openKochbuch(overlay) {
 
 function skInitTab() {
   const pill = document.getElementById('kb-month-pill');
-  if (pill) pill.textContent = `📅 ${_GM_MONATE[new Date().getMonth()]}`;
+  const heute = new Date();
+  if (pill) pill.textContent = `${heute.getDate()}. ${_GM_MONATE[heute.getMonth()]}`;
   skSetView(KB.view, true);
 }
 
@@ -1369,8 +1398,96 @@ function kbRenderKochbuch() {
   const search = document.getElementById('kb-search');
   if (search && search.value !== KB.suche) search.value = KB.suche;
   kbRenderSavedButton();
-  kbRenderTiles();
+  kbRenderToday();
+  kbRenderFilters();
   kbRenderList();
+}
+
+// Filter-Chips über der Rezeptliste (ersetzen die frühere Kachel „Kategorien“).
+// Innerhalb „Gericht“ gilt ODER (Suppe oder Salat), sonst UND (vegan und schnell).
+const KB_FILTER = [
+  { key: 'saison', label: 'In Saison' },
+  { key: 'schnell', label: 'Schnell' },
+  { key: 'vegan', label: 'Vegan' },
+  { key: 'vegetarisch', label: 'Vegetarisch' },
+  { key: 'laktosefrei', label: 'Laktosefrei' },
+  { key: 'glutenfrei', label: 'Ohne Gluten' },
+  { key: 'highprotein', label: 'High Protein' },
+  { key: 'lowcarb', label: 'Low Carb' },
+  { key: 'kalorienarm', label: 'Kalorienarm' },
+  { key: 'ballaststoffe', label: 'Ballaststoffreich' },
+  { key: 'fettarm', label: 'Fettarm' },
+  { key: 'hauptgericht', label: 'Hauptgerichte', gruppe: 'typ' },
+  { key: 'suppe', label: 'Suppen', gruppe: 'typ' },
+  { key: 'salat', label: 'Salate', gruppe: 'typ' },
+  { key: 'fruehstueck', label: 'Frühstück', gruppe: 'typ' },
+  { key: 'dessert', label: 'Süßes', gruppe: 'typ' },
+];
+
+function _kbFilterSichtbar() {
+  // Was das Profil ohnehin vorgibt, braucht keinen eigenen Chip
+  const l = kbProfilFilter().labels;
+  return KB_FILTER.filter(f =>
+    !(l.includes('vegan') && (f.key === 'vegan' || f.key === 'vegetarisch')) &&
+    !(l.includes('vegetarisch') && f.key === 'vegetarisch') &&
+    !(l.includes('laktosefrei') && f.key === 'laktosefrei') &&
+    !(l.includes('glutenfrei') && f.key === 'glutenfrei'));
+}
+
+function kbRenderFilters() {
+  const el = document.getElementById('kb-filters');
+  if (!el) return;
+  const aktiv = KB.filter;
+  const chips = _kbFilterSichtbar().map(f =>
+    `<button class="kb-fchip${aktiv.includes(f.key) ? ' is-on' : ''}" onclick="kbToggleFilter('${f.key}')" aria-pressed="${aktiv.includes(f.key)}">${f.label}</button>`).join('');
+  el.innerHTML = (aktiv.length
+    ? `<button class="kb-fchip kb-fchip--reset" onclick="kbResetFilter()" aria-label="Filter zurücksetzen">✕ Zurücksetzen</button>` : '') + chips;
+}
+
+function kbToggleFilter(key) {
+  const i = KB.filter.indexOf(key);
+  if (i > -1) KB.filter.splice(i, 1); else KB.filter.push(key);
+  kbRenderFilters();
+  kbRenderList();
+}
+function kbResetFilter() { KB.filter = []; kbRenderFilters(); kbRenderList(); }
+
+function _kbFilterPasst(r) {
+  if (!KB.filter.length) return true;
+  const test = key => { const k = KB_KATEGORIEN.find(x => x.key === key); try { return !!k && k.test(r); } catch (e) { return false; } };
+  const typ = KB.filter.filter(k => KB_FILTER.find(f => f.key === k)?.gruppe === 'typ');
+  const rest = KB.filter.filter(k => !typ.includes(k));
+  return rest.every(test) && (!typ.length || typ.some(test));
+}
+
+// Rezept des Tages: dieselbe Karte auf der Startseite und oben im Kochbuch
+function _kbTodayCardHtml(r) {
+  const info = r._info;
+  return `
+    <div class="recipe-card kb-home-card">
+      <div class="recipe-thumb kb-home-thumb kb-thumb--${info.status.key}" onclick="kbOpenToday()" style="cursor:pointer"><span>${r.emoji || '🍽️'}</span></div>
+      <div class="recipe-body">
+        <div class="recipe-header">
+          <div class="recipe-title">${_gmEsc(r.titel)}</div>
+          <span class="tag">${info.status.dot} ${info.status.label}</span>
+        </div>
+        <div class="recipe-meta">${r.zeit ? `${r.zeit} min · ` : ''}${info.gruen} von ${info.saisonZutaten} frischen Zutaten in Saison</div>
+        ${r.beschreibung ? `<div class="recipe-note">✦ ${_gmEsc(r.beschreibung)}</div>` : ''}
+        <div class="kb-home-actions">
+          <button class="recipe-button kb-home-secondary" onclick="kbOpenToday()">Rezept ansehen</button>
+          <button class="recipe-button" onclick="KB.detailId='${r.id}';KB.detailPortionen=null;kbAddToList()">+ Einkaufsliste</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function kbRenderToday() {
+  const el = document.getElementById('kb-today');
+  if (!el) return;
+  const r = kbRecipeOfDay();
+  const wrap = document.getElementById('kb-today-wrap');
+  if (wrap) wrap.hidden = !r;
+  el.innerHTML = r ? _kbTodayCardHtml(r) : '';
 }
 
 function kbRenderSavedButton() {
@@ -1461,6 +1578,7 @@ function kbRenderList() {
   const favs = kbStore().favoriten;
   const q = KB.suche.trim().toLowerCase();
   const rezepte = _kbRanked(kbAllRecipes()).filter(r => {
+    if (!_kbFilterPasst(r)) return false;
     if (!q) return true;
     const hay = [r.titel, r.beschreibung, ...(r.zutaten || []).map(z => z.name)].join(' ').toLowerCase();
     return hay.includes(q);
@@ -1468,10 +1586,10 @@ function kbRenderList() {
   const label = document.getElementById('kb-list-label');
   if (label) label.textContent = q
     ? `${rezepte.length} Treffer für „${KB.suche.trim()}“`
-    : 'Alle Rezepte · nach Saison sortiert';
+    : KB.filter.length ? `${rezepte.length} Rezepte · nach Saison sortiert` : `Alle ${rezepte.length} Rezepte · nach Saison sortiert`;
   listEl.innerHTML = rezepte.length
     ? rezepte.map(r => _kbCardHtml(r, r._info, favs)).join('')
-    : `<div class="card kb-empty">Kein Rezept gefunden.<br><button class="gm-link-btn" onclick="KB.suche='';kbRenderKochbuch()">Suche zurücksetzen</button></div>`;
+    : `<div class="card kb-empty">Kein Rezept gefunden.<br><button class="gm-link-btn" onclick="KB.suche='';KB.filter=[];kbRenderKochbuch()">Suche und Filter zurücksetzen</button></div>`;
 }
 
 function _kbDayOfYear() {
@@ -1479,8 +1597,8 @@ function _kbDayOfYear() {
   return Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
 }
 
-// Ernährungsart aus dem Profil → passende Rezepte. Unsere Rezepte enthalten kein Fleisch und
-// keinen Fisch, daher schränken "Pescetarier", "Kein Schwein" usw. nichts weiter ein.
+// Ernährungsart aus dem Profil → Vorlieben fürs Rezept des Tages. Ausgeblendet wird schon vorher
+// über kbProfilFilter(); hier kommt vor allem Low-Carb/Keto als Bevorzugung dazu.
 const _KB_LOWCARB_RE = /(kartoffel|reis|mehl|hafer|brot|brötchen|brösel|zucker|sirup|nudel|linsen|kichererbsen|bohnen \(dose\))/i;
 
 function kbDietInfo() {
@@ -1518,7 +1636,7 @@ function kbOpenToday() {
 
 /* ───────────── Kategorien ───────────── */
 
-const _KB_GLUTEN_RE = /(mehl|brot|brötchen|semmel|brösel|hafer|nudel|pasta|spaghetti|weizen|dinkel|gerste|graupen|roggen|couscous|bulgur|grieß|seitan|teig|zwieback|keks|bier\b|lasagne|spätzle|knödel|gnocchi|cannelloni|ravioli|tortelli|toast|baguette|ciabatta|pumpernickel)/i;
+const _KB_GLUTEN_RE = /(mehl|brot|brötchen|semmel|brösel|hafer|nudel|pasta|spaghetti|weizen|dinkel|gerste|graupen|roggen|couscous|bulgur|grieß|seitan|teig|zwieback|keks|bier\b|lasagne|spätzle|knödel|gnocchi|cannelloni|ravioli|tortelli|toast|baguette|ciabatta|pumpernickel|tagliatelle|penne|fusilli|farfalle|makkaroni|maccheroni|rigatoni|linguine|tagliolini|pappardelle|orecchiette|maultasche|croissant|tortilla|wrap|pizza|panko|udon|ramen|grünkern|sojasauce|sojasoße|semola|crouton|kuchen|waffel|pfannkuchen|crêpe|crepe)/i;
 
 // Milchprodukte: über ernaehrung.json und die Nährwert-Zuordnung (erkennt auch englische Zutaten).
 // Pflanzliche Varianten (Kokosmilch, Sojamilch, Erdnussbutter …) zählen nicht.
@@ -1537,7 +1655,7 @@ function _kbHatMilch(r) {
 // Gluten: Weizen, Dinkel, Roggen, Gerste, Hafer & Co. – deutsch und englisch.
 // Glutenfreie Mehle (Reis-, Mais-, Kichererbsen-, Buchweizenmehl …) sind ausgenommen.
 const _KB_GLUTEN_EN_RE = /\b(flour|bread|breadcrumbs?|pasta|noodles?|wheat|barley|rye|oats?|oatmeal|couscous|bulgur|semolina|seitan|spelt|panko|crackers?|pita|naan|chapati|roti|puris?|pastry|spaghetti|macaroni|vermicelli|beer)\b/i;
-const _KB_GLUTENFREI_MEHL_RE = /(reis|rice|kichererbsen|chickpea|gram|besan|mandel|almond|kokos|coconut|mais|corn|maize|buchweizen|buckwheat|teff|kartoffel|potato|tapioka|tapioca|soja|soy|hirse|millet|quinoa|amaranth|glutenfrei|gluten-?free)[- ]?(mehl|flour|stärke|starch|nudeln|noodles|pasta|bread|brot)/i;
+const _KB_GLUTENFREI_MEHL_RE = /(glas|reis|rice|kichererbsen|chickpea|gram|besan|mandel|almond|kokos|coconut|mais|corn|maize|buchweizen|buckwheat|teff|kartoffel|potato|tapioka|tapioca|soja|soy|hirse|millet|quinoa|amaranth|glutenfrei|gluten-?free)[- ]?(mehl|flour|stärke|starch|nudeln|noodles|pasta|bread|brot)/i;
 function _kbHatGluten(r) {
   // „Mehl oder Reismehl“: enthält gluten, sobald eine der Möglichkeiten Gluten hat
   return (r.zutaten || []).some(z => z.name.split(/\s+(?:oder|or|bzw\.?)\s+|\s*\/\s*/i).some(n => {
@@ -1678,7 +1796,7 @@ function kbOvRender(keepScroll) {
     body.innerHTML = `
       <h2 class="kb-ov-title">${k.icon} ${k.titel}</h2>
       ${k.hinweis ? `<p class="kb-ov-hint">${k.hinweis}</p>` : ''}
-      ${kbStrengeDiaet() ? `<p class="kb-ov-hint">Passend zu deinem Profil (${kbStrengeDiaet()}) siehst du nur ${kbStrengeDiaet() === 'vegan' ? 'vegane' : 'vegetarische und vegane'} Rezepte.</p>` : ''}
+      ${kbStrengeDiaet() ? `<p class="kb-ov-hint">Passend zu deinem Profil siehst du nur Rezepte: ${kbStrengeDiaet()}.</p>` : ''}
       <div class="kb-list">${list.map(r => _kbCardHtml(r, r._info, favs, true)).join('') || '<div class="card kb-empty">Keine Rezepte in dieser Kategorie.</div>'}</div>`;
   } else if (top.view === 'gespeichert') {
     const st = kbStore();
@@ -2004,23 +2122,7 @@ function kbRenderHomeSuggestion() {
       ? `Saisonal und passend zu deiner Ernährung: ${r._dietLabels.join(' · ')}`
       : 'Saisonal ausgewählt – wechselt jeden Tag';
   }
-  el.innerHTML = `
-    <div class="recipe-card kb-home-card">
-      <div class="recipe-thumb kb-home-thumb kb-thumb--${info.status.key}" onclick="kbOpenToday()" style="cursor:pointer"><span>${r.emoji || '🍽️'}</span></div>
-      <div class="recipe-body">
-        <div class="recipe-header">
-          <div class="recipe-title">${_gmEsc(r.titel)}</div>
-          <span class="tag">${info.status.dot} ${info.status.label}</span>
-        </div>
-        <div class="recipe-meta">${r.zeit} min · ${info.gruen} von ${info.saisonZutaten} frischen Zutaten in Saison</div>
-        <div class="recipe-note">✦ ${_gmEsc(r.beschreibung || '')}</div>
-        <div class="kb-home-actions">
-          <button class="recipe-button kb-home-secondary" onclick="kbOpenToday()">Rezept ansehen</button>
-          <button class="recipe-button" onclick="KB.detailId='${r.id}';KB.detailPortionen=null;kbAddToList()">+ Einkaufsliste</button>
-        </div>
-      </div>
-    </div>
-    <button class="gm-link-btn kb-home-more" onclick="openKochbuch()">Alle Saisonrezepte im Kochbuch ›</button>`;
+  el.innerHTML = _kbTodayCardHtml(r);
 }
 
 /* ───────────── Tab-Hook ───────────── */
@@ -3476,6 +3578,41 @@ function listSwipeWasDrag() {
 }
 
 // Löschen mit kurzer Animation: Artikel fährt nach links raus, Zeile klappt zu
+// „Alle löschen“ oben in der Einkaufsliste – mit Rückfrage. Bereits abgehakte Artikel sind
+// schon gewertet und bleiben in der Einkaufs-Historie; offene Artikel verschwinden einfach.
+function listClearAllAsk() {
+  if (typeof listItems === 'undefined' || !listItems.length) return;
+  document.getElementById('list-clear-ask')?.remove();
+  const ov = document.createElement('div');
+  ov.className = 'center-modal';
+  ov.id = 'list-clear-ask';
+  const n = listItems.length;
+  ov.innerHTML = `
+    <div class="center-modal-card" role="dialog" aria-modal="true" aria-labelledby="list-clear-title" onclick="event.stopPropagation()">
+      <h2 class="center-modal-title" id="list-clear-title">Ganze Liste löschen?</h2>
+      <p class="kb-info-text">${n === 1 ? 'Der Artikel wird' : `Alle ${n} Artikel werden`} von der Einkaufsliste entfernt. Schon abgehakte Einkäufe bleiben in deiner Bilanz.</p>
+      <div class="list-clear-actions">
+        <button class="btn-secondary" onclick="listClearAllClose()">Abbrechen</button>
+        <button class="btn-danger" onclick="listClearAll()">Alle löschen</button>
+      </div>
+    </div>`;
+  ov.addEventListener('click', listClearAllClose);
+  document.body.appendChild(ov);
+  requestAnimationFrame(() => ov.classList.add('open'));
+}
+function listClearAllClose() {
+  const ov = document.getElementById('list-clear-ask');
+  if (!ov) return;
+  ov.classList.remove('open');
+  setTimeout(() => ov.remove(), 180);
+}
+function listClearAll() {
+  listItems.splice(0, listItems.length);
+  saveList();
+  renderList();
+  listClearAllClose();
+}
+
 function listSwipeDelete(id) {
   const row = document.querySelector(`#list-items .swipe-row[data-id="${id}"]`);
   if (!row) { removeItem(id); return; }

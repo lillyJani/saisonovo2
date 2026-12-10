@@ -1,7 +1,5 @@
 <div class="scroll-area">
-      <p id="greeting" class="greeting">Guten Morgen</p>
-      <h1 style="margin-bottom:4px">Kleine Schritte,</h1>
-      <h1 class="title-highlight">großer Wandel.</h1>
+      <h1 id="greeting" class="greeting-title">Guten Morgen</h1>
       <div class="gm-strip" id="gm-home-strip"></div>
       <div class="profil-hero-card fp-compact">
         <div class="profil-hero-header">
@@ -9,7 +7,7 @@
           <span class="profil-hero-period">Letzte 7 Tage</span>
         </div>
         <div class="g9 fp-row">
-        <div class="profil-hero-body profil-hero-body--centered span-3">
+        <div class="profil-hero-body profil-hero-body--centered span-4">
           <div class="profil-hero-star" id="daily-star-badge" style="display:none" onclick="showStarPopup()">⭐</div>
           <div class="profil-ring-wrap">
             <svg class="profil-ring-svg" viewBox="0 0 120 120">
@@ -20,7 +18,7 @@
             </svg >
           </div>
         </div>
-        <div class="profil-metrics-grid span-6">
+        <div class="profil-metrics-grid span-5">
           <div class="profil-metric-cell">
             <div class="profil-metric-cell-icon-bg profil-metric-cell-icon-bg--co2">
               <svg class="profil-metric-cell-icon profil-metric-cell-icon--co2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 0 0 4.5 4.5H18a3.75 3.75 0 0 0 1.332-7.257 3 3 0 0 0-3.758-3.848 5.25 5.25 0 0 0-10.233 2.33A4.502 4.502 0 0 0 2.25 15Z" /></svg >
@@ -52,7 +50,7 @@
         </div>
         </div>
       </div>
-      <div class="challenge-hero" onclick="openMythCards()" style="cursor:pointer">
+      <div class="challenge-hero myth-hero" onclick="openMythCards()" style="cursor:pointer">
         <div class="myth-badge">✦ Mythos vs. Fakten</div>
         <h3 id="weekly-myth-title">Regionale Vielfalt</h3>
         <p id="weekly-myth-text">Entdecke 3 neue Gemüsesorten aus deiner Region</p>
@@ -93,7 +91,10 @@
         </div>
       </div>
 
-      <h2>Rezept des Tages</h2>
+      <div class="home-section-head">
+        <h2>Rezept des Tages</h2>
+        <button class="home-more-btn" onclick="openKochbuch()">Alle Rezepte ›</button>
+      </div>
       <p class="sub" id="kb-home-diet-note">Saisonal und passend zu deiner Ernährung</p>
       <div id="kb-home-suggestion">
       <div class="recipe-card">

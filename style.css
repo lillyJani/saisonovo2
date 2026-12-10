@@ -64,7 +64,7 @@ body {
 :root {
 	--font-sans: 'Jost', system-ui, sans-serif;
 	--font-serif: 'Playfair Display', Georgia, serif;
-	--green-dark:  #0e2907;
+	--green-dark:  #2f5b23;   /* vorher #0e2907 – etwas heller */
 	--green-mid:   #3a7711;
 	--green-light: #c5debf;
 	--cream: #fffaeb;

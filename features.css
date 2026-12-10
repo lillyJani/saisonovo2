@@ -1658,7 +1658,7 @@
 .kb-nw-head h2 { margin: 0; font-size: 1.15rem; }
 .kb-nw-head h2 small { display: block; font-family: inherit; font-size: 12px; font-weight: 500; color: var(--muted); margin-top: 2px; }
 .kb-nw-kcal { text-align: right; line-height: 1; }
-.kb-nw-kcal strong { font-size: 26px; color: var(--green-dark, #15300f); }
+.kb-nw-kcal strong { font-size: 26px; color: var(--green-dark, #2f5b23); }
 .kb-nw-kcal span { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
 .kb-nw-bar { display: flex; height: 8px; border-radius: 99px; overflow: hidden; gap: 2px; margin-bottom: 12px; }
 .kb-nw-p { background: #4f8a5b; }
@@ -1730,3 +1730,107 @@
 
 /* Quellenangabe unten in der Obst-/Gemüse-Detailansicht */
 .detail-quellen { margin: 14px 2px 0; font-size: 11px; line-height: 1.45; color: var(--muted); }
+
+/* ══════════════════════════════════════════════════════════════════
+   Überarbeitung 12/2026 (Feedback-Board)
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Kopfzeile mit Symbol-Knöpfen: Scannen · Suche · Gespeichert · Import (Kochbuch, Liste, Kalender) */
+.tb-row { display: flex; align-items: stretch; gap: 8px; margin-bottom: var(--s-md); }
+.tb-row .tb-btn { flex: 0 0 56px; position: relative; }
+.tb-row .tb-search { flex: 1 1 auto; min-width: 0; margin-bottom: 0 !important; }
+.tb-row .search-box.tb-search { padding: 11px 14px; }
+.tb-row .list-add.tb-search { margin-bottom: 0; }
+.tb-row .list-add .list-input-wrap { flex: 1; min-width: 0; }
+.kb-saved-btn2 { color: #d64545; }
+:root[data-theme="dark"] .kb-saved-btn2 { color: #f07a7a; }
+
+/* Monat/Datum als normaler Text statt Knopf */
+.kb-month-text { font-size: var(--t-sm); color: var(--muted); white-space: nowrap; }
+.kb-month-text[hidden] { display: none; }
+
+/* Rezept des Tages oben im Kochbuch (etwas flacher als auf der Startseite) */
+#kb-today-wrap[hidden] { display: none; }
+#kb-today .recipe-card { margin-bottom: var(--s-md); }
+#kb-today .kb-home-thumb { height: 84px; }
+#kb-today .kb-home-thumb span { font-size: 38px; }
+
+/* Mythos-Karte so breit wie die übrigen Karten */
+.challenge-hero.myth-hero { margin-left: 0; margin-right: 0; }
+
+/* Filter-Chips */
+.kb-filter-row {
+	display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+	margin: 0 -20px var(--s-md); padding: 2px 20px 4px;
+	-webkit-overflow-scrolling: touch;
+}
+.kb-filter-row::-webkit-scrollbar { display: none; }
+.kb-fchip {
+	flex: 0 0 auto; border: 0.5px solid var(--border); background: var(--surface); color: var(--text);
+	border-radius: 50px; padding: 7px 13px; font: inherit; font-size: var(--t-sm); white-space: nowrap;
+	cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.kb-fchip.is-on { background: var(--green-dark); border-color: var(--green-dark); color: var(--cream); }
+:root[data-theme="dark"] .kb-fchip.is-on { background: var(--green-light); border-color: var(--green-light); color: #2f5b23; }
+.kb-fchip--reset { background: transparent; color: var(--muted); }
+
+/* Einkaufsliste: Ampelpunkt vor dem Namen + kurzer farbiger Text */
+.list-dot { display: inline-block; width: 10px; height: 10px; margin: 0 7px 1px 0; vertical-align: middle; }
+.ampel-text { font-size: var(--t-xs); font-weight: 500; }
+.ampel-text-gruen { color: #2e7d32; }
+.ampel-text-gelb  { color: #b26a00; }
+.ampel-text-rot   { color: #c0392b; }
+:root[data-theme="dark"] .ampel-text-gruen { color: #7bd17f; }
+:root[data-theme="dark"] .ampel-text-gelb  { color: #f0c065; }
+:root[data-theme="dark"] .ampel-text-rot   { color: #f08a7e; }
+
+/* Einkaufsliste: Alle löschen */
+.list-clear-btn {
+	display: inline-flex; align-items: center; gap: 5px; background: none; border: 0; padding: 6px 2px;
+	font: inherit; font-size: var(--t-sm); color: var(--muted); cursor: pointer;
+}
+.list-clear-btn[hidden] { display: none; }
+.list-clear-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: var(--s-md); }
+.btn-secondary, .btn-danger {
+	border: none; border-radius: 50px; padding: var(--s-md) var(--s-sm); font: inherit;
+	font-size: var(--t-md); font-weight: 500; cursor: pointer;
+}
+.btn-secondary { background: var(--green-light); color: var(--green-dark); }
+.btn-danger { background: #c0392b; color: #fff; }
+
+/* Startseite: Begrüßung als Überschrift, ohne Spruch */
+.greeting-title { margin-bottom: var(--s-md); }
+
+/* Startseite: Mythos-Karte hell statt dunkelgrün */
+.challenge-hero.myth-hero { background: var(--green-light); }
+.myth-hero::before { background: rgba(255, 255, 255, 0.35); }
+.myth-hero h3 { color: var(--green-dark); }
+.myth-hero p { color: #24401b; }
+.myth-hero .myth-badge { background: rgba(47, 91, 35, 0.12); color: var(--green-dark); }
+.myth-hero .myth-read-hint { color: var(--green-dark); opacity: 0.75; }
+:root[data-theme="dark"] .challenge-hero.myth-hero { background: #24361f; }
+:root[data-theme="dark"] .myth-hero h3 { color: var(--text); }
+:root[data-theme="dark"] .myth-hero p { color: #c5debf; }
+:root[data-theme="dark"] .myth-hero .myth-badge { background: rgba(255,255,255,0.12); color: var(--text); }
+:root[data-theme="dark"] .myth-hero .myth-read-hint { color: var(--green-light); }
+
+/* Startseite: Food-Profil etwas größer */
+.fp-compact .profil-ring-wrap { max-width: 132px; }
+.fp-compact .profil-ring-pct { font-size: 25px; }
+.fp-compact .profil-ring-sub { font-size: 10.5px; }
+.fp-compact .profil-metrics-grid { gap: 10px 6px; }
+.fp-compact .profil-metric-cell-icon-bg { width: 34px; height: 34px; }
+.fp-compact .profil-metric-cell-icon { width: 18px; height: 18px; }
+.fp-compact .profil-metric-cell-val { font-size: 18px; }
+.fp-compact .profil-metric-cell-lbl { font-size: 11.5px; }
+.profil-hero-card.fp-compact { padding: var(--s-lg) var(--s-md); }
+
+/* Startseite: Überschrift mit kleinem Knopf rechts (statt unterstrichenem Link) */
+.home-section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.home-section-head h2 { margin-bottom: 4px; }
+.home-more-btn {
+	background: var(--green-light); color: var(--green-dark); border: none; border-radius: 50px;
+	padding: 6px 12px; font: inherit; font-size: var(--t-sm); font-weight: 500; cursor: pointer; white-space: nowrap;
+}
+:root[data-theme="dark"] .myth-hero::before { background: rgba(255, 255, 255, 0.05); }
+.myth-hero > * { position: relative; }
