@@ -56,11 +56,15 @@ def _():
 
 @icon('salat', 'Salat')
 def _():
-    out = ''
-    for x, y, w in [(18, 28, -50), (26, 24, -20), (36, 23, 15), (46, 27, 45), (32, 26, 0)]:
-        out += blatt(x, y + 6, 14, 6, w, '#6ab84a', '#4f9a36')
-    out += '<circle cx="24" cy="26" r="4.4" fill="#e8402e"/><circle cx="41" cy="25" r="4" fill="#e8402e"/><ellipse cx="33" cy="22" rx="4" ry="2.6" fill="#f2e070"/>'
-    out += schuessel()
+    out = schuessel()
+    # Inhalt liegt sichtbar in der Schüssel und ragt über den Rand
+    innen = ''
+    for x, y, w in [(16, 33, -55), (24, 31, -25), (33, 30, 5), (42, 31, 30), (49, 33, 55)]:
+        innen += blatt(x, y, 14, 6.5, w, '#6ab84a', '#4f9a36')
+    innen += '<circle cx="24" cy="25" r="4.6" fill="#e8402e"/><circle cx="41" cy="24" r="4.2" fill="#e8402e"/><circle cx="40" cy="22.6" r="1.2" fill="#ff9a8a"/>'
+    innen += '<ellipse cx="32" cy="22" rx="4.4" ry="2.8" fill="#f2e070"/><ellipse cx="30" cy="27" rx="3" ry="2" fill="#ffffff"/><circle cx="30" cy="27" r="1.2" fill="#f2c02a"/>'
+    out += innen
+    out += '<path d="M6 30 L58 30 C58 33 57.6 35 57 37 L7 37 C6.4 35 6 33 6 30Z" fill="#ffffff"/>'
     return out
 
 
@@ -100,12 +104,12 @@ def _():
 
 @icon('reis', 'Reisgericht')
 def _():
-    out = ''
-    for x, y in [(18, 26), (24, 22), (30, 20), (36, 20), (42, 22), (47, 26), (22, 28), (28, 25), (34, 24), (40, 26), (32, 28), (26, 29), (38, 29)]:
-        out += f'<ellipse cx="{x}" cy="{y}" rx="4.6" ry="3.2" fill="#ffffff" stroke="#e8e2d6" stroke-width="0.8"/>'
+    out = line("M44 4 L36 26", '#a87a4a', 2.4) + line("M52 6 L40 26", '#a87a4a', 2.4)
     out += schuessel('#e8553a', '#c8402a', '#f06a4e')
     out += '<path d="M8 40 L56 40" stroke="#f8b860" stroke-width="2.4"/>'
-    out += line("M44 6 L36 28", '#a87a4a', 2.4) + line("M52 8 L40 28", '#a87a4a', 2.4)
+    out += '<path d="M10 30 C12 20 22 15 32 15 C42 15 52 20 54 30Z" fill="#ffffff"/>'
+    for x, y in [(18, 26), (24, 21), (31, 19), (38, 20), (45, 24), (22, 28), (29, 25), (36, 25), (42, 28), (32, 29)]:
+        out += f'<ellipse cx="{x}" cy="{y}" rx="2.6" ry="1.4" fill="#e8e2d6" transform="rotate({(x * 7) % 50 - 25} {x} {y})"/>'
     return out
 
 
@@ -215,12 +219,12 @@ def _():
 
 @icon('muesli', 'Müsli & Porridge')
 def _():
-    out = ''
-    for x, y, f_ in [(18, 27, '#d8a45a'), (24, 24, '#e8b86a'), (30, 25, '#c89040'), (38, 24, '#e8b86a'), (45, 27, '#d8a45a'), (34, 27, '#f0c87a')]:
-        out += f'<ellipse cx="{x}" cy="{y}" rx="4" ry="2.6" fill="{f_}"/>'
-    out += '<circle cx="26" cy="22" r="3.4" fill="#d8283e"/><circle cx="40" cy="21" r="3.4" fill="#4a64c0"/><circle cx="33" cy="20" r="3" fill="#4a64c0"/>'
-    out += schuessel('#f2d8a8', '#dcbc84', '#fbf6ea')
-    out += '<ellipse cx="32" cy="30" rx="22" ry="3.6" fill="#ffffff"/>'
+    out = schuessel('#f2d8a8', '#dcbc84', '#fbf6ea')
+    out += '<ellipse cx="32" cy="30" rx="23" ry="4.8" fill="#ffffff"/>'
+    for x, y, f_ in [(18, 29, '#d8a45a'), (24, 27, '#e8b86a'), (31, 28, '#c89040'), (38, 27, '#e8b86a'), (45, 29, '#d8a45a'), (28, 31, '#f0c87a'), (36, 31, '#d8a45a')]:
+        out += f'<ellipse cx="{x}" cy="{y}" rx="3.6" ry="2.2" fill="{f_}"/>'
+    out += '<circle cx="24" cy="25" r="3.4" fill="#d8283e"/><circle cx="34" cy="24" r="3" fill="#4a64c0"/><circle cx="40" cy="26" r="3.2" fill="#4a64c0"/>'
+    out += '<circle cx="23" cy="24" r="1" fill="#ff8a9a"/>'
     return out
 
 
