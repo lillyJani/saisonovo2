@@ -656,7 +656,7 @@ function showListItemDetails(itemId) {
       <div class="scroll-area">
         <button onclick="showScreen('list')" aria-label="Zurück" style="background:none;border:none;cursor:pointer;margin-bottom:16px;display:flex;align-items:center"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" width="24" height="24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" /></svg></button>
         <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px">
-          <div style="font-size:56px">${emoji}</div>
+          <div style="font-size:68px;line-height:1">${emoji}</div>
           <div>
             <h1 style="margin-bottom:4px">${escapeHtml(item.text)}</h1>
             <div style="font-size:13px;color:var(--muted)">${ernProdukt ? ernProdukt.name : (typeof scanItemSubtitle === 'function' && scanItemSubtitle(item)) || 'Kein Saisonbezug'}</div>
@@ -702,13 +702,14 @@ function showListItemDetails(itemId) {
     <div class="scroll-area">
       <button onclick="showScreen('list')" aria-label="Zurück" style="background:none;border:none;cursor:pointer;margin-bottom:16px;display:flex;align-items:center"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" width="24" height="24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" /></svg></button>
       <div style="display:flex;align-items:center;gap:16px;margin-bottom:var(--s-md)">
-        <div style="font-size:56px">${emoji}</div>
+        <div style="font-size:68px;line-height:1">${emoji}</div>
         <div>
           <h1 style="margin-bottom:4px">${produkt.name}</h1>
           <div style="font-size:var(--t-sm);color:var(--muted)">${_katName(produkt.kategorie)}</div>
           ${hasAmount ? `<div style="font-size:12px;color:var(--green-mid);margin-top:3px">Rezeptmenge: ${_fmtAmount(item.amount)} ${item.unit || ''}</div>` : ''}
         </div>
       </div>
+      ${_geschmackHtml(produkt)}
 
       <div class="detail-qty-row">
         <span class="detail-qty-label">${qtyLabel}</span>
@@ -913,6 +914,11 @@ function filterSeason(q) {
   });
 }
 
+// Kurze Geschmacksbeschreibung (Feld „geschmack“ in saisondaten3.json, nur bei weniger bekannten Lebensmitteln)
+function _geschmackHtml(produkt) {
+  return produkt?.geschmack ? `<div class="card detail-geschmack"><span class="detail-geschmack-label">So schmeckt's</span>${escapeHtml(produkt.geschmack)}</div>` : '';
+}
+
 // Kategorienamen lesbar machen (Kohlgemuese → Kohlgemüse, Exotische_Fruechte → Exotische Früchte)
 function _katName(k) {
   return String(k || '').replace(/_/g, ' ').replace(/ue/g, 'ü').replace(/ae/g, 'ä').replace(/oe/g, 'ö').replace(/Ue/g, 'Ü');
@@ -973,12 +979,13 @@ function showFoodDetails(produktId) {
     <div class="scroll-area">
       <button onclick="closeFoodDetails()" aria-label="Zurück" style="background:none;border:none;cursor:pointer;margin-bottom:16px;display:flex;align-items:center"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" width="24" height="24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" /></svg></button>
       <div style="display:flex;align-items:center;gap:16px;margin-bottom:var(--s-md)">
-        <div style="font-size:56px">${emoji}</div>
+        <div style="font-size:68px;line-height:1">${emoji}</div>
         <div>
           <h1 style="margin-bottom:4px">${produkt.name}</h1>
           <div style="font-size:var(--t-sm);color:var(--muted)">${_katName(produkt.kategorie)}</div>
         </div>
       </div>
+      ${_geschmackHtml(produkt)}
 
       ${produkt.kein_angebot?.monate?.includes(monat) ? `
       <div class="card" style="font-size:var(--t-sm);color:var(--muted)">

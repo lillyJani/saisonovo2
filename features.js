@@ -1882,7 +1882,7 @@ function kbRenderWoche() {
 function kbWochePlanen(id) {
   const w = kbWoche();
   const i = w.geplant.indexOf(id);
-  if (i > -1) w.geplant.splice(i, 1); else w.geplant.push(id);
+  if (i > -1) w.geplant.splice(i, 1); else { w.geplant.push(id); gsRezeptVormerken(id); }
   localStorage.setItem(KB_WOCHE_KEY, JSON.stringify(w));
   kbRenderWoche();
 }
@@ -1937,7 +1937,7 @@ const GS_KEY = 'gruenkorb-geschmack';
 const GS_RUNDE = 5;
 
 function gsLoad() {
-  const leer = { produkte: {}, gelernt: {}, bewertet: {}, runden: [] };
+  const leer = { produkte: {}, gelernt: {}, bewertet: {}, runden: [], offen: {} };
   try { return { ...leer, ...(JSON.parse(localStorage.getItem(GS_KEY) || 'null') || {}) }; } catch (e) { return leer; }
 }
 function gsSave(g) { localStorage.setItem(GS_KEY, JSON.stringify(g)); }
@@ -2043,6 +2043,7 @@ function _gsRender() {
     <div class="gs-karte" id="gs-karte">
       <div class="gs-icon">${produktIcon(p.id, 'gs-pi') || _getProduktEmoji(p)}</div>
       <div class="gs-name">${_gmEsc(p.name)}</div>
+      ${p.geschmack ? `<div class="gs-geschmack">${_gmEsc(p.geschmack)}</div>` : ''}
     </div>
     <div class="gs-buttons">
       <button class="gs-btn gs-btn--nein" onclick="gsAntwort(-1)">👎 Mag ich nicht</button>
@@ -2108,32 +2109,67 @@ function gsRenderHinweis() {
     </div>` : '';
 }
 
-/* ── 👍/👎 nach dem Kochen ── */
-function gsFrageNachKochen(r) {
+/* ── Nach jedem Rezept nach dem Geschmack fragen ──
+   • direkt nach „Gekocht“
+   • bei Rezepten, die man für die Woche vorgemerkt oder auf die Einkaufsliste gesetzt hat, aber
+     nicht als gekocht markiert: ab dem nächsten Tag beim Öffnen der App (höchstens eine Frage pro Start) */
+function gsRezeptVormerken(id) {
+  if (!id) return;
+  const g = gsLoad();
+  if (g.bewertet[id] != null || g.offen[id]) return;
+  g.offen[id] = _gmToday();
+  gsSave(g);
+}
+function gsFrageNachKochen(r, nachfrage) {
   document.getElementById('gs-rate')?.remove();
+  if (!nachfrage) { const g = gsLoad(); if (g.offen[r.id]) { delete g.offen[r.id]; gsSave(g); } }
   const ov = document.createElement('div');
   ov.className = 'center-modal';
   ov.id = 'gs-rate';
   ov.innerHTML = `
     <div class="center-modal-card" role="dialog" aria-modal="true" aria-labelledby="gs-rate-h" onclick="event.stopPropagation()">
-      <h2 class="center-modal-title" id="gs-rate-h">Wie hat's geschmeckt?</h2>
-      <p class="kb-info-text">${_gmEsc(r.titel)}</p>
-      <div class="gs-buttons gs-buttons--2">
+      <div class="gs-rate-icon">${kbRezeptIcon(r)}</div>
+      <h2 class="center-modal-title" id="gs-rate-h">${nachfrage ? 'Hast du das gekocht?' : 'Wie hat\'s geschmeckt?'}</h2>
+      <p class="kb-info-text">${_gmEsc(r.titel)}${nachfrage ? '<br>Wie hat es dir geschmeckt?' : ''}</p>
+      <div class="gs-buttons gs-buttons--3">
         <button class="gs-btn gs-btn--nein" onclick="gsRezeptBewerten('${r.id}', -1)">👎 Nicht so</button>
-        <button class="gs-btn gs-btn--ja" onclick="gsRezeptBewerten('${r.id}', 1)">👍 Lecker</button>
+        <button class="gs-btn gs-btn--egal" onclick="gsRezeptBewerten('${r.id}', 0)">😐 Ging so</button>
+        <button class="gs-btn gs-btn--ja" onclick="gsRezeptBewerten('${r.id}', 1)">😋 Lecker</button>
       </div>
-      <button class="gm-link-btn gs-skip" onclick="gsRezeptBewerten(null, 0)">Überspringen</button>
+      <button class="gm-link-btn gs-skip" onclick="gsRezeptBewerten('${r.id}', null)">${nachfrage ? 'Nicht gekocht' : 'Überspringen'}</button>
     </div>`;
-  ov.addEventListener('click', () => gsRezeptBewerten(null, 0));
+  ov.addEventListener('click', () => gsRezeptBewerten(null, null));
   document.body.appendChild(ov);
   requestAnimationFrame(() => ov.classList.add('open'));
 }
 function gsRezeptBewerten(id, wert) {
   const r = id && kbFind(id);
-  if (r && wert) { gsLernen(r, wert * 0.5); _showToast(wert > 0 ? 'Gemerkt – davon gibt es mehr 👍' : 'Gemerkt – kommt seltener 👎'); }
+  if (r) {
+    if (wert) { gsLernen(r, wert * 0.5); _showToast(wert > 0 ? 'Gemerkt – davon gibt es mehr 😋' : 'Gemerkt – kommt seltener 👎'); }
+    const g = gsLoad();
+    if (wert === 0) { g.bewertet[id] = 0; _showToast('Danke – gemerkt'); }
+    delete g.offen[id];
+    gsSave(g);
+  }
   const ov = document.getElementById('gs-rate');
   if (ov) { ov.classList.remove('open'); setTimeout(() => ov.remove(), 180); }
 }
+let _gsNachfrageGezeigt = false;
+function gsNachfragen() {
+  if (_gsNachfrageGezeigt || document.getElementById('gs-rate') || document.querySelector('.center-modal.open, #gs-modal') || !_kbDataReady()) return;
+  const g = gsLoad();
+  const heute = _gmToday();
+  const id = Object.keys(g.offen || {}).find(id => g.offen[id] < heute && g.bewertet[id] == null && kbFind(id));
+  // Vormerkungen, die älter als drei Wochen sind, fallen still weg
+  const alt = Object.keys(g.offen || {}).filter(k => (Date.parse(heute) - Date.parse(g.offen[k])) > 21 * 864e5);
+  if (alt.length) { alt.forEach(k => delete g.offen[k]); gsSave(g); }
+  if (!id) return;
+  _gsNachfrageGezeigt = true;
+  gsFrageNachKochen(kbFind(id), true);
+}
+setTimeout(function gsNachfrageWarten() {
+  if (typeof _kbDataReady === 'function' && _kbDataReady()) gsNachfragen(); else setTimeout(gsNachfrageWarten, 1000);
+}, 4000);
 
 /* ── Geschmacksprofil in den Einstellungen ── */
 function gsRenderEinstellungen() {
@@ -2609,6 +2645,7 @@ function kbRenderDetail(keepScroll) {
 function kbAddToList() {
   const r = kbFind(KB.detailId);
   if (!r || typeof showRecipeImport !== 'function') return;
+  gsRezeptVormerken(r.id);
   const info = kbRecipeInfo(r, KB.detailPortionen);
   showRecipeImport({
     title: r.titel,

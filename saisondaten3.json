@@ -373,7 +373,8 @@
           8
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Roh hart und herb. Gekocht duftet sie blumig und schmeckt süß-säuerlich, ähnlich wie Apfel und Birne zusammen – ideal für Gelee und Kompott."
     },
     {
       "id": "aprikose",
@@ -553,7 +554,8 @@
           12
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Kleine gelbe Pflaume: sehr süß, honigartig und saftig, mit wenig Säure."
     },
     {
       "id": "pfirsich",
@@ -811,7 +813,8 @@
           5
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Reif süß und saftig mit leicht herber, waldiger Note; unreif deutlich sauer."
     },
     {
       "id": "erdbeere",
@@ -1044,7 +1047,8 @@
           ]
         }
       ],
-      "hinweis": "Quelle: lebensmittellexikon.de/saisonkalender/obst - Transportart ist eine plausible Einordnung (Europa=lkw, robuste Ware uebersee=schiff, empfindliche Ware uebersee=flug), da die Quelle selbst keine Transportart angibt. regional-saisonal.de (Obst-/Salat-Saisonkalender): zeigt für Deutschland ein breiteres Fenster Jun-Sep statt nur Jul-Aug (NABU-Wert). Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet): bestaetigt Jul-Aug exakt wie der urspruengliche NABU-Wert - stuetzt zusammen mit BZfE die engere Spanne gegenueber RS. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [7, 8]."
+      "hinweis": "Quelle: lebensmittellexikon.de/saisonkalender/obst - Transportart ist eine plausible Einordnung (Europa=lkw, robuste Ware uebersee=schiff, empfindliche Ware uebersee=flug), da die Quelle selbst keine Transportart angibt. regional-saisonal.de (Obst-/Salat-Saisonkalender): zeigt für Deutschland ein breiteres Fenster Jun-Sep statt nur Jul-Aug (NABU-Wert). Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet): bestaetigt Jul-Aug exakt wie der urspruengliche NABU-Wert - stuetzt zusammen mit BZfE die engere Spanne gegenueber RS. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [7, 8].",
+      "geschmack": "Mild-süß mit leichter Säure; wilde Heidelbeeren schmecken intensiver und färben die Zunge blau."
     },
     {
       "id": "himbeere",
@@ -1179,7 +1183,8 @@
           12
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Rote: kräftig säuerlich und fruchtig. Schwarze: herber, sehr aromatisch, leicht würzig."
     },
     {
       "id": "stachelbeere",
@@ -1236,7 +1241,8 @@
           12
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Grün eher sauer und erfrischend, reif (gelb oder rot) süß-säuerlich wie eine Mischung aus Traube und Kiwi."
     },
     {
       "id": "tafeltraube",
@@ -1416,7 +1422,8 @@
           ]
         }
       ],
-      "hinweis": "regional-saisonal.de (Obst-/Salat-Saisonkalender): zeigt Mai-Dez, ein Monat breiter als der aktuelle Wert Mai-Nov. Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet): bestaetigt Mai-Nov ohne Dezember - stuetzt weiterhin die Randsaison-Einordnung von Dezember (nur RS dafuer). Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [5, 6, 7, 8, 9, 10, 11]."
+      "hinweis": "regional-saisonal.de (Obst-/Salat-Saisonkalender): zeigt Mai-Dez, ein Monat breiter als der aktuelle Wert Mai-Nov. Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet): bestaetigt Mai-Nov ohne Dezember - stuetzt weiterhin die Randsaison-Einordnung von Dezember (nur RS dafuer). Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [5, 6, 7, 8, 9, 10, 11].",
+      "geschmack": "Herb und leicht bitter, mit knackigen Blättern."
     },
     {
       "id": "feldsalat",
@@ -1448,7 +1455,8 @@
           ]
         }
       ],
-      "hinweis": "WICHTIGER GEGENCHECK: Sowohl lebensmittellexikon.de als auch regional-saisonal.de zeigen UNABHÄNGIG VONEINANDER, dass Feldsalat in Deutschland ein klassisches WINTER-Gemüse ist (nur Jan-Apr + Okt-Dez, explizit NICHT Mai-Sep) - nicht ganzjährig, wie aktuell in dieser Datei eingetragen. Das ist ein deutlicher Widerspruch zum aktuellen Jahres-Wert und sieht nach einem echten Fehler aus (nicht nur nach kleiner Quellen-Varianz), da hier (anders als bei Apfel etc.) kein spezifischer NABU-Screenshot-Beleg für die Sommermonate vorliegt. Empfehlung: beim Original-NABU-Kalender gegenchecken bzw. auf Jan-Apr+Okt-Dez verengen. Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Nach Konsens-Regel jetzt als Wintersalat mit Kernsaison Jan-Apr+Okt-Dez eingeordnet (vorher fälschlich ganzjährig). Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet) zeigt Feldsalat ebenfalls als ganzjaehrig verfuegbar (in allen 12 Monatslisten erwaehnt) - stuetzt damit tendenziell die urspruengliche Jahres-Angabe. Die Frage bleibt aber eine echte fachliche Streitfrage: LLX und regional-saisonal.de (2 Quellen) widersprechen explizit fuer Mai-Sep, waehrend VZ (1 Quelle, dafuer sehr reputabel) und der bisherige unverifizierte Wert dagegenstehen. Kernsaison bleibt bei Jan-Apr+Okt-Dez (dort sind sich ausnahmslos alle Quellen einig), Mai-Sep bleibt explizit als Randsaison / ungeklaerte Streitfrage markiert. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]."
+      "hinweis": "WICHTIGER GEGENCHECK: Sowohl lebensmittellexikon.de als auch regional-saisonal.de zeigen UNABHÄNGIG VONEINANDER, dass Feldsalat in Deutschland ein klassisches WINTER-Gemüse ist (nur Jan-Apr + Okt-Dez, explizit NICHT Mai-Sep) - nicht ganzjährig, wie aktuell in dieser Datei eingetragen. Das ist ein deutlicher Widerspruch zum aktuellen Jahres-Wert und sieht nach einem echten Fehler aus (nicht nur nach kleiner Quellen-Varianz), da hier (anders als bei Apfel etc.) kein spezifischer NABU-Screenshot-Beleg für die Sommermonate vorliegt. Empfehlung: beim Original-NABU-Kalender gegenchecken bzw. auf Jan-Apr+Okt-Dez verengen. Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Nach Konsens-Regel jetzt als Wintersalat mit Kernsaison Jan-Apr+Okt-Dez eingeordnet (vorher fälschlich ganzjährig). Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet) zeigt Feldsalat ebenfalls als ganzjaehrig verfuegbar (in allen 12 Monatslisten erwaehnt) - stuetzt damit tendenziell die urspruengliche Jahres-Angabe. Die Frage bleibt aber eine echte fachliche Streitfrage: LLX und regional-saisonal.de (2 Quellen) widersprechen explizit fuer Mai-Sep, waehrend VZ (1 Quelle, dafuer sehr reputabel) und der bisherige unverifizierte Wert dagegenstehen. Kernsaison bleibt bei Jan-Apr+Okt-Dez (dort sind sich ausnahmslos alle Quellen einig), Mai-Sep bleibt explizit als Randsaison / ungeklaerte Streitfrage markiert. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].",
+      "geschmack": "Zart, mild und leicht nussig."
     },
     {
       "id": "kopfsalat",
@@ -1551,7 +1559,8 @@
           ]
         }
       ],
-      "hinweis": "regional-saisonal.de (Obst-/Salat-Saisonkalender): zeigt ein engeres Frischefenster Aug-Nov (statt Jun-Nov, NABU-Wert) sowie zusätzlich eine Lagerware-Phase Jan/Feb/Dez, die in dieser Datei bisher komplett fehlt. Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet): bestaetigt Jun-Nov (deckungsgleich mit dem urspruenglichen NABU-Wert) - Juni und Juli damit von 2 Quellen gestuetzt und auf Kernsaison zurueck-hochgestuft (waren durch RS allein auf Randsaison herabgestuft). Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [6, 7, 8, 9, 10, 11]."
+      "hinweis": "regional-saisonal.de (Obst-/Salat-Saisonkalender): zeigt ein engeres Frischefenster Aug-Nov (statt Jun-Nov, NABU-Wert) sowie zusätzlich eine Lagerware-Phase Jan/Feb/Dez, die in dieser Datei bisher komplett fehlt. Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet): bestaetigt Jun-Nov (deckungsgleich mit dem urspruenglichen NABU-Wert) - Juni und Juli damit von 2 Quellen gestuetzt und auf Kernsaison zurueck-hochgestuft (waren durch RS allein auf Randsaison herabgestuft). Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [6, 7, 8, 9, 10, 11].",
+      "geschmack": "Deutlich bitter und herb, angebraten milder und leicht süßlich."
     },
     {
       "id": "romanasalat",
@@ -1631,7 +1640,8 @@
           ]
         }
       ],
-      "hinweis": "regional-saisonal.de (Obst-/Salat-Saisonkalender): zeigt Apr-Sep, enger als der aktuelle Wert Apr-Nov. Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet) zeigt ueberraschend Rucola als ganzjaehrig verfuegbar (Jan-Dez in allen 12 Monatslisten erwaehnt) - deutlich breiter als alle anderen Quellen. Okt/Nov dadurch von Rand- auf Kernsaison hochgestuft (jetzt 2 Quellen), Jan-Mrz/Dez neu als Randsaison ergaenzt (nur VZ, wahrscheinlich ganzjaehriger Gewaechshaus-/Substrat-Anbau, nicht weiter verifiziert). Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]."
+      "hinweis": "regional-saisonal.de (Obst-/Salat-Saisonkalender): zeigt Apr-Sep, enger als der aktuelle Wert Apr-Nov. Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet) zeigt ueberraschend Rucola als ganzjaehrig verfuegbar (Jan-Dez in allen 12 Monatslisten erwaehnt) - deutlich breiter als alle anderen Quellen. Okt/Nov dadurch von Rand- auf Kernsaison hochgestuft (jetzt 2 Quellen), Jan-Mrz/Dez neu als Randsaison ergaenzt (nur VZ, wahrscheinlich ganzjaehriger Gewaechshaus-/Substrat-Anbau, nicht weiter verifiziert). Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].",
+      "geschmack": "Würzig, nussig und pfeffrig-scharf."
     },
     {
       "id": "blumenkohl",
@@ -1803,7 +1813,8 @@
           ]
         }
       ],
-      "hinweis": "Gegencheck: LLX zeigt für Deutschland eine andere Struktur - Freiland Jun-Dez (statt Mai-Okt) und ein separates Gewächshausfenster Mär-Mai (bei uns Teil der Lagerware Jan-Apr). NABU bleibt Primärquelle, Struktur-Abweichung zur Kenntnisnahme. BZfE-Saisonkalender (Bundeszentrum für Ernährung/BLE, vom Nutzer als Bild bereitgestellt, ungefähr abgelesen): heimisches Angebot Jun-Nov, stützt die breitere LLX-Angabe gegenüber dem NABU-Wert. Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet): bestaetigt Mai-Nov, November damit jetzt von 3 Quellen gestuetzt und auf Kernsaison hochgestuft. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [5, 6, 7, 8, 9, 10, 11]."
+      "hinweis": "Gegencheck: LLX zeigt für Deutschland eine andere Struktur - Freiland Jun-Dez (statt Mai-Okt) und ein separates Gewächshausfenster Mär-Mai (bei uns Teil der Lagerware Jan-Apr). NABU bleibt Primärquelle, Struktur-Abweichung zur Kenntnisnahme. BZfE-Saisonkalender (Bundeszentrum für Ernährung/BLE, vom Nutzer als Bild bereitgestellt, ungefähr abgelesen): heimisches Angebot Jun-Nov, stützt die breitere LLX-Angabe gegenüber dem NABU-Wert. Kernsaison (hohe Konfidenz, von Mehrheit der Quellen bestätigt) vs. Randsaison (niedrige Konfidenz, nur 1 Quelle) getrennt gemäß Nutzer-Entscheidung, statt reinem NABU-Vorrang. Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet): bestaetigt Mai-Nov, November damit jetzt von 3 Quellen gestuetzt und auf Kernsaison hochgestuft. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [5, 6, 7, 8, 9, 10, 11].",
+      "geschmack": "Mild, zart und leicht süßlich, kaum kohlig."
     },
     {
       "id": "gruenkohl",
@@ -1854,7 +1865,8 @@
           8
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Kräftig, herb und leicht süßlich – nach Frost milder."
     },
     {
       "id": "rosenkohl",
@@ -1905,7 +1917,8 @@
           7
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Nussig mit leichter Bitterkeit; angebraten süßlicher."
     },
     {
       "id": "rotkohl",
@@ -1985,7 +1998,8 @@
           4
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Zart, mild und leicht süßlich – der feinste Weißkohl."
     },
     {
       "id": "weisskohl",
@@ -2073,7 +2087,8 @@
           ]
         }
       ],
-      "hinweis": "Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [6, 7, 8, 9, 10, 11]."
+      "hinweis": "Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [6, 7, 8, 9, 10, 11].",
+      "geschmack": "Mild-würzig und zarter als Weißkohl."
     },
     {
       "id": "kohlrabi",
@@ -2113,7 +2128,8 @@
           "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland)"
         }
       ],
-      "hinweis": "Mai ergänzt (Ernte), bestätigt durch regional-saisonal.de (Gemüse-Saisonkalender). NEUER HINWEIS (noch nicht ausgewertet): Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet) zeigt Kohlrabi ueberraschend breit von Apr bis Dez (9 Monate) - deutlich mehr als die aktuellen Mai-Okt. Noch nicht in Kern-/Randsaison umgesetzt, da erst durch diesen einen Gegencheck aufgefallen - bei Bedarf naeher pruefen. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [4, 5, 6, 7, 8, 9, 10, 11, 12]."
+      "hinweis": "Mai ergänzt (Ernte), bestätigt durch regional-saisonal.de (Gemüse-Saisonkalender). NEUER HINWEIS (noch nicht ausgewertet): Verbraucherzentrale-Saisonkalender (fachlich betreut von Leibniz-Institut fuer Gemuese- und Zierpflanzenbau/IGZ und Uni Bonn, Stand 2025/26, aus den 12 Monats-Unterseiten ausgewertet) zeigt Kohlrabi ueberraschend breit von Apr bis Dez (9 Monate) - deutlich mehr als die aktuellen Mai-Okt. Noch nicht in Kern-/Randsaison umgesetzt, da erst durch diesen einen Gegencheck aufgefallen - bei Bedarf naeher pruefen. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [4, 5, 6, 7, 8, 9, 10, 11, 12].",
+      "geschmack": "Mild, saftig und leicht süßlich, wie ein zarter Kohl ohne Bitterkeit."
     },
     {
       "id": "moehre",
@@ -2215,7 +2231,8 @@
           8
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Süßlich, würzig und nussig, mit leichter Petersilien-Note; milder als Sellerie."
     },
     {
       "id": "rote_bete",
@@ -2252,7 +2269,8 @@
           ]
         }
       ],
-      "hinweis": "Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [6, 7, 8, 9, 10, 11]."
+      "hinweis": "Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [6, 7, 8, 9, 10, 11].",
+      "geschmack": "Erdig-süß und saftig; mit Säure (Essig, Zitrone) wird sie frischer."
     },
     {
       "id": "sellerie_knolle",
@@ -2291,7 +2309,8 @@
           ]
         }
       ],
-      "hinweis": "Gegencheck: LLX zeigt für Deutschland ein breiteres Fenster Mai-Nov (bei uns Mai/Jun nur als Lagerware, nicht als Ernte gezählt). NABU bleibt Primärquelle. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [5, 6, 7, 8, 9, 10, 11]."
+      "hinweis": "Gegencheck: LLX zeigt für Deutschland ein breiteres Fenster Mai-Nov (bei uns Mai/Jun nur als Lagerware, nicht als Ernte gezählt). NABU bleibt Primärquelle. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [5, 6, 7, 8, 9, 10, 11].",
+      "geschmack": "Würzig-aromatisch und leicht nussig; roh kräftig, gekocht milder und cremig."
     },
     {
       "id": "radieschen",
@@ -2328,7 +2347,8 @@
           2
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Knackig, saftig und angenehm scharf."
     },
     {
       "id": "rettich",
@@ -2367,7 +2387,8 @@
           ]
         }
       ],
-      "hinweis": "Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [4, 5, 6, 7, 8, 9, 10, 11]."
+      "hinweis": "Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [4, 5, 6, 7, 8, 9, 10, 11].",
+      "geschmack": "Saftig und scharf-würzig; durch Salzen wird er milder."
     },
     {
       "id": "kartoffel",
@@ -2870,7 +2891,8 @@
           ]
         }
       ],
-      "hinweis": "Länder ergänzt, Quelle: lebensmittellexikon.de/saisonkalender/gemuese. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [6, 7, 8, 9, 10]."
+      "hinweis": "Länder ergänzt, Quelle: lebensmittellexikon.de/saisonkalender/gemuese. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [6, 7, 8, 9, 10].",
+      "geschmack": "Mild und leicht nussig, nimmt Gewürze gut an."
     },
     {
       "id": "zuckermais",
@@ -3171,7 +3193,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Roh bitter. Gegart mild, cremig-weich und nimmt Aromen gut auf."
     },
     {
       "id": "bohne",
@@ -3399,7 +3422,8 @@
           ]
         }
       ],
-      "hinweis": "Länder ergänzt, Quelle: lebensmittellexikon.de/saisonkalender/gemuese. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [5, 6, 7, 8, 9, 10, 11]."
+      "hinweis": "Länder ergänzt, Quelle: lebensmittellexikon.de/saisonkalender/gemuese. Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [5, 6, 7, 8, 9, 10, 11].",
+      "geschmack": "Frisch und knackig mit deutlicher Anis-Note; gegart milder und leicht süßlich."
     },
     {
       "id": "mangold",
@@ -3446,7 +3470,8 @@
           ]
         }
       ],
-      "hinweis": "Mai ergänzt (Ernte), bestätigt durch lebensmittellexikon.de/saisonkalender/gemuese und regional-saisonal.de (Gemüse-Saisonkalender). Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [5, 6, 7, 8, 9, 10, 11]."
+      "hinweis": "Mai ergänzt (Ernte), bestätigt durch lebensmittellexikon.de/saisonkalender/gemuese und regional-saisonal.de (Gemüse-Saisonkalender). Verbraucherzentrale-Saisonkalender (jetzt Primaerquelle Deutschland - fachlich betreut von Leibniz-Institut IGZ und Uni Bonn/INRES Gartenbauwissenschaft, aus 12 Monatsseiten ausgewertet): Deutschland-Kernsaison jetzt [5, 6, 7, 8, 9, 10, 11].",
+      "geschmack": "Wie Spinat, aber kräftiger und leicht erdig; die Stiele schmecken mild und saftig."
     },
     {
       "id": "rhabarber",
@@ -3489,7 +3514,8 @@
           12
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Sehr sauer und fruchtig; erst mit Zucker gekocht wird er mild süß-säuerlich."
     },
     {
       "id": "sellerie_stange",
@@ -3758,7 +3784,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Sehr sauer und aromatischer als Zitrone, mit frisch-würziger Note."
     },
     {
       "id": "mango",
@@ -3935,7 +3962,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Reif sehr süß, saftig und tropisch-aromatisch mit leichter Harz-Note."
     },
     {
       "id": "schwarzwurzel",
@@ -3986,7 +4014,8 @@
           8
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Mild, nussig und leicht süßlich; erinnert gekocht an Spargel – daher „Winterspargel“."
     },
     {
       "id": "steckruebe",
@@ -4042,7 +4071,8 @@
           8
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Mild-süßlich und leicht kohlartig; gekocht cremig, ideal für Eintopf und Püree."
     },
     {
       "id": "butterruebe",
@@ -4083,7 +4113,8 @@
           7
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Mild, butterig-zart und leicht süßlich."
     },
     {
       "id": "topinambur",
@@ -4128,7 +4159,8 @@
           9
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Leicht süßlich und nussig, ähnlich wie Artischocke; roh knackig, gekocht cremig wie Kartoffel."
     },
     {
       "id": "zuckerschote",
@@ -4199,7 +4231,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Knackig, saftig und süß – mit Hülse essbar."
     },
     {
       "id": "fruehlingszwiebel",
@@ -4239,7 +4272,8 @@
           ],
           "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland)"
         }
-      ]
+      ],
+      "geschmack": "Frisch, mild-zwiebelig; das Grün schmeckt wie Schnittlauch."
     },
     {
       "id": "avocado",
@@ -4360,7 +4394,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Cremig-buttrig, mild und leicht nussig – kaum süß."
     },
     {
       "id": "banane",
@@ -4511,7 +4546,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Saftig süß-säuerlich und frisch, ein bisschen wie Stachelbeere und Erdbeere."
     },
     {
       "id": "grapefruit",
@@ -4624,7 +4660,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Säuerlich und leicht bitter, die rosa Sorten etwas süßer."
     },
     {
       "id": "nektarine",
@@ -4915,7 +4952,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Süß, saftig und duftend; Honigmelone besonders zuckrig, Cantaloupe aromatischer."
     },
     {
       "id": "feige",
@@ -4990,7 +5028,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Frisch weich, honigsüß und mild-fruchtig; die kleinen Kerne knacken leicht."
     },
     {
       "id": "kaki",
@@ -5079,7 +5118,8 @@
           9
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Reif sehr süß, weich und aromatisch, ähnlich wie Aprikose mit Vanille. Unreif pelzig-herb."
     },
     {
       "id": "granatapfel",
@@ -5138,7 +5178,8 @@
           2
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Die Kerne sind saftig, süß-säuerlich und knackig, mit leicht herber Note."
     },
     {
       "id": "passionsfrucht",
@@ -5186,7 +5227,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Intensiv tropisch, süß-sauer und duftend; man löffelt das Fruchtfleisch samt knackiger Kerne aus."
     },
     {
       "id": "papaya",
@@ -5263,7 +5305,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Mild-süß und weich, ein wenig wie Melone mit Möhren-Note. Mit Limette schmeckt sie frischer."
     },
     {
       "id": "physalis",
@@ -5310,7 +5353,8 @@
           11
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Süß-säuerlich und leicht exotisch, ähnlich wie eine Mischung aus Tomate, Ananas und Stachelbeere."
     },
     {
       "id": "cranberry",
@@ -5346,7 +5390,8 @@
           8
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Roh sehr sauer und herb. Getrocknet oder gekocht mit Zucker fruchtig-säuerlich."
     },
     {
       "id": "dattel",
@@ -5382,7 +5427,8 @@
           7
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Sehr süß, karamell- und honigartig, weich bis klebrig."
     },
     {
       "id": "cherimoya",
@@ -5445,7 +5491,8 @@
           6
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Cremig wie Pudding, süß mit Noten von Banane, Ananas und Vanille. Die Kerne nicht mitessen."
     },
     {
       "id": "sauerkirsche",
@@ -5502,7 +5549,8 @@
           12
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Deutlich säuerlicher als Süßkirschen, sehr aromatisch – perfekt für Kuchen, Kompott und Saft."
     },
     {
       "id": "kaktusfeige",
@@ -5614,7 +5662,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Mild-süß und saftig wie eine Mischung aus Melone und Birne, mit vielen kleinen essbaren Kernen."
     },
     {
       "id": "litchi",
@@ -5700,7 +5749,8 @@
           10
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Saftig, süß und blumig-parfümiert, leicht an Rose und Traube erinnernd."
     },
     {
       "id": "pitahaya",
@@ -5751,7 +5801,8 @@
           11
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Mild, leicht süß und erfrischend wie eine Mischung aus Kiwi und Birne; die schwarzen Kerne knacken leicht."
     },
     {
       "id": "eberesche",
@@ -5787,7 +5838,8 @@
           12
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Roh bitter und herb. Gekocht (am besten nach Frost) fruchtig-herb, ähnlich wie Preiselbeere – für Gelee und Kompott."
     },
     {
       "id": "hagebutte",
@@ -5823,7 +5875,8 @@
           12
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Fruchtig-säuerlich mit leichter Süße, etwas mehlig. Bekannt als Tee, Mus und Marmelade."
     },
     {
       "id": "holunderbeere",
@@ -5859,7 +5912,8 @@
           12
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Roh ungenießbar! Gekocht herb-fruchtig und leicht erdig – typisch für Saft, Suppe und Gelee."
     },
     {
       "id": "sanddorn",
@@ -5895,7 +5949,8 @@
           12
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Sehr sauer und herb mit Zitrus- und Maracuja-Note. Meist als Saft oder Mus, oft mit Honig gesüßt."
     },
     {
       "id": "schlehe",
@@ -5931,7 +5986,8 @@
           12
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Sehr herb und zusammenziehend. Nach dem ersten Frost milder und süßlich-säuerlich, z. B. für Likör und Gelee."
     },
     {
       "id": "preiselbeere",
@@ -5967,7 +6023,8 @@
           12
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Herb-säuerlich mit leicht bitterer Note; klassisch als Kompott zu Wild, Käse oder Kaiserschmarrn."
     },
     {
       "id": "kornelkirsche",
@@ -6003,7 +6060,8 @@
           12
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Säuerlich und herb wie eine saure Kirsche; voll reif angenehm süß-sauer."
     },
     {
       "id": "artischocke",
@@ -6053,7 +6111,8 @@
           7
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Zart, nussig und leicht bitter; man isst die fleischigen Blattenden und den Boden."
     },
     {
       "id": "chicoree",
@@ -6089,7 +6148,8 @@
           9
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Leicht bitter und knackig-frisch; der Strunk ist am bittersten."
     },
     {
       "id": "kichererbse",
@@ -6120,7 +6180,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Nussig, mild und cremig."
     },
     {
       "id": "kiwano",
@@ -6156,7 +6217,8 @@
           12
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Mild und erfrischend, gurkenartig mit Noten von Banane und Limette; das grüne Gelee löffelt man aus."
     },
     {
       "id": "loewenzahn",
@@ -6195,7 +6257,8 @@
           ],
           "hinweis": "Ergänzt 12/2026 – Quelle: lebensmittellexikon.de/saisonkalender (Importzeiten nach Deutschland)"
         }
-      ]
+      ],
+      "geschmack": "Herb-bitter und würzig; junge Blätter sind milder."
     },
     {
       "id": "maniok",
@@ -6226,7 +6289,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Nur gekocht essen! Mild, leicht süßlich und mehlig wie Kartoffel."
     },
     {
       "id": "okra",
@@ -6269,7 +6333,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Mild, leicht grasig wie grüne Bohnen; beim Kochen wird sie schleimig, angebraten bleibt sie knackig."
     },
     {
       "id": "pak_choi",
@@ -6334,7 +6399,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Mild, frisch und leicht senfartig; die Stiele saftig-knackig."
     },
     {
       "id": "portulak",
@@ -6383,7 +6449,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Saftig-fleischige Blätter, frisch, leicht säuerlich und etwas salzig."
     },
     {
       "id": "schalotte",
@@ -6427,7 +6494,8 @@
           5
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Feiner und milder als Zwiebeln, leicht süßlich."
     },
     {
       "id": "wasserspinat",
@@ -6463,7 +6531,8 @@
           5
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Mild wie Spinat, die hohlen Stiele bleiben knackig."
     },
     {
       "id": "batavia_salat",
@@ -6686,7 +6755,8 @@
           12
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Mild bis leicht scharf, etwas kohlartig und saftig."
     },
     {
       "id": "mairuebe",
@@ -6722,7 +6792,8 @@
           12
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Zart, saftig und mild-süßlich mit leichter Senf-Schärfe; roh wie Kohlrabi, gekocht sanft."
     },
     {
       "id": "teltower_ruebchen",
@@ -6758,7 +6829,8 @@
           12
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Kleine Rübchen mit würzig-süßem, leicht scharfem Geschmack, ein wenig an Rettich erinnernd."
     },
     {
       "id": "gartenkresse",
@@ -6789,7 +6861,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Scharf und würzig wie Senf."
     },
     {
       "id": "brunnenkresse",
@@ -6825,7 +6898,8 @@
           8
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Pfeffrig-scharf und frisch, mit leicht bitterer Note."
     },
     {
       "id": "kerbelruebe",
@@ -6861,7 +6935,8 @@
           12
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Süßlich, nussig-mehlig wie Maronen und Kartoffel, mit feiner Kerbel-Würze."
     },
     {
       "id": "zitrone",
@@ -6956,7 +7031,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Süß, saftig und mild, weniger sauer als Orangen."
     },
     {
       "id": "suesskartoffel",
@@ -7003,7 +7079,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Süßlich, cremig und leicht nussig – süßer als Kartoffeln."
     },
     {
       "id": "knoblauch",
@@ -7094,7 +7171,8 @@
           8
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
-      }
+      },
+      "geschmack": "Würzig-aromatisch wie Petersilie, dazu süßlich wie Pastinake."
     },
     {
       "id": "petersilie",
@@ -7121,7 +7199,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Frisch-würzig und leicht bitter; glatte Petersilie ist aromatischer als krause."
     },
     {
       "id": "basilikum",
@@ -7144,7 +7223,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Süßlich-würzig mit leichter Pfeffer- und Anisnote."
     },
     {
       "id": "schnittlauch",
@@ -7170,7 +7250,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Mild zwiebelig und frisch."
     },
     {
       "id": "dill",
@@ -7195,7 +7276,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Frisch, leicht süßlich mit Anis-Note – typisch zu Gurke und Fisch."
     },
     {
       "id": "rosmarin",
@@ -7220,7 +7302,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Kräftig harzig, an Nadelwald erinnernd, leicht bitter."
     },
     {
       "id": "thymian",
@@ -7243,7 +7326,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Würzig-herb, leicht zitronig."
     },
     {
       "id": "salbei",
@@ -7268,7 +7352,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Kräftig, herb-würzig und leicht bitter; in Butter gebraten milder."
     },
     {
       "id": "oregano",
@@ -7290,7 +7375,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Würzig, leicht bitter und pfeffrig – typisch für Pizza."
     },
     {
       "id": "minze",
@@ -7314,7 +7400,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Kühl-frisch und süßlich."
     },
     {
       "id": "melisse",
@@ -7337,7 +7424,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Mild und frisch nach Zitrone."
     },
     {
       "id": "koriander",
@@ -7358,7 +7446,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Frisch-zitronig mit seifiger Note – manche lieben ihn, andere nicht."
     },
     {
       "id": "baerlauch",
@@ -7381,7 +7470,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Kräftig nach Knoblauch, aber frischer und ohne Nachgeruch."
     },
     {
       "id": "bohnenkraut",
@@ -7404,7 +7494,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Pfeffrig-würzig, ein wenig wie Thymian."
     },
     {
       "id": "sauerampfer",
@@ -7430,7 +7521,8 @@
             }
           ]
         }
-      ]
+      ],
+      "geschmack": "Frisch-säuerlich wie Zitrone."
     }
   ],
   "faustregel_fuer_nicht_erfasste_laender": {

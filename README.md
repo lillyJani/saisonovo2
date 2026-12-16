@@ -8,7 +8,7 @@ Mobile Web-App für nachhaltiges Einkaufen und Kochen — mit Saisonkalender, Ba
 
 Die App läuft direkt im Browser, kein Download nötig:
 
-👉 **[lillyjani.github.io/saisonovo](https://lillyjani.github.io/saisonovo2/)**
+👉 **[lillyjani.github.io/saisonovo](https://lillyjani.github.io/saisonovo/)**
 
 ### Als App zum Homescreen hinzufügen
 
@@ -474,3 +474,11 @@ automatisch als „außerhalb der Saison“, auch wenn es sie als Lager- oder Im
   - Kräuter zählen nicht in die Saison-Ampel eines Rezepts (sie sind nur Würze), zeigen in der Zutatenliste aber ihr Symbol.
 - Kategorienamen werden lesbar angezeigt (z. B. „Kohlgemüse“ statt „Kohlgemuese“).
 - Einkaufsliste: Die Bereichs-Überschriften nutzen die eigenen Symbole (wo es eins gibt), und alle Symbole stehen in einer gleich breiten Spalte, damit die Namen bündig sind.
+
+## Geschmack & größere Symbole (16.12.2026)
+
+- **So schmeckt's:** 92 Lebensmittel (vor allem weniger bekannte wie Kiwano, Cherimoya, Topinambur, Schwarzwurzel, Kräuter) haben eine kurze Geschmacksbeschreibung (Feld `geschmack` in `saisondaten3.json`). Sie steht in der Detailansicht und auf den Karten im Geschmacks-Check.
+- **Nach jedem Rezept fragen:** Nach „Gekocht“ kommt wie bisher „Wie hat's geschmeckt?“, jetzt mit drei Antworten (Nicht so · Ging so · Lecker). Rezepte, die man für die Woche vorgemerkt oder auf die Einkaufsliste gesetzt, aber nicht als gekocht markiert hat, fragt die App ab dem nächsten Tag nach („Hast du das gekocht?“ – höchstens eine Frage pro Start; Vormerkungen verfallen nach drei Wochen). Speicher: `offen` in `gruenkorb-geschmack`.
+- Die Knöpfe neben der Suche (Scannen, Gespeichert, Import, Rezept) zeigen nur noch das Symbol; die Bezeichnung steht weiter für Screenreader im `aria-label`.
+- Obst-, Gemüse-, Produkt- und Rezeptsymbole sind überall größer (Einkaufsliste, Saisonkalender, Zutaten, Rezeptkarten, Geschmacks-Check).
+- Salat-, Müsli- und Reis-Symbol: Der Inhalt liegt jetzt sichtbar in der Schüssel statt dahinter.
