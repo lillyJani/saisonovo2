@@ -1425,6 +1425,754 @@
         "Saft mit Zitronensaft, Öl, Salz und Pfeffer verrühren, alles mischen und mit Walnüssen und Fenchelgrün bestreuen."
       ],
       "typ": "salat"
+    },
+    {
+      "id": "rosenkohl-maronen-pfanne",
+      "titel": "Rosenkohl-Maronen-Pfanne mit Ahornsirup",
+      "emoji": "🌰",
+      "beschreibung": "Festliche Winterpfanne: angeröstete Rosenkohlröschen mit Maronen und einem Hauch Ahornsirup.",
+      "zeit": 30,
+      "portionen": 4,
+      "tags": [
+        "vegan",
+        "vegetarisch"
+      ],
+      "typ": "hauptgericht",
+      "anlass": [
+        "weihnachten"
+      ],
+      "zutaten": [
+        {
+          "name": "Rosenkohl",
+          "menge": 600,
+          "einheit": "g"
+        },
+        {
+          "name": "Maronen (vorgegart)",
+          "menge": 200,
+          "einheit": "g"
+        },
+        {
+          "name": "Schalotten",
+          "menge": 2,
+          "einheit": "Stück"
+        },
+        {
+          "name": "Ahornsirup",
+          "menge": 2,
+          "einheit": "EL"
+        },
+        {
+          "name": "Rapsöl",
+          "menge": 2,
+          "einheit": "EL"
+        },
+        {
+          "name": "Salz"
+        },
+        {
+          "name": "Pfeffer"
+        }
+      ],
+      "schritte": [
+        "Rosenkohl putzen und halbieren, Schalotten in feine Streifen schneiden.",
+        "Rosenkohl in Salzwasser 4 Minuten vorkochen und abtropfen lassen.",
+        "Öl in einer großen Pfanne erhitzen, Rosenkohl mit der Schnittfläche nach unten 5 Minuten goldbraun braten.",
+        "Schalotten und halbierte Maronen zugeben und 3 Minuten mitbraten.",
+        "Mit Ahornsirup ablöschen, kurz schwenken, mit Salz und Pfeffer abschmecken."
+      ]
+    },
+    {
+      "id": "gruenkohl-pastinaken-blech",
+      "titel": "Grünkohl-Pastinaken-Blech mit Lauch",
+      "emoji": "🥬",
+      "beschreibung": "Alles auf ein Blech: süßliche Pastinaken, zarter Lauch und knuspriger Grünkohl.",
+      "zeit": 40,
+      "portionen": 3,
+      "tags": [
+        "vegan",
+        "vegetarisch"
+      ],
+      "typ": "hauptgericht",
+      "zutaten": [
+        {
+          "name": "Pastinaken",
+          "menge": 600,
+          "einheit": "g"
+        },
+        {
+          "name": "Lauch",
+          "menge": 1,
+          "einheit": "Stange"
+        },
+        {
+          "name": "Grünkohl",
+          "menge": 200,
+          "einheit": "g"
+        },
+        {
+          "name": "Sonnenblumenkerne",
+          "menge": 3,
+          "einheit": "EL"
+        },
+        {
+          "name": "Olivenöl",
+          "menge": 4,
+          "einheit": "EL"
+        },
+        {
+          "name": "Senf",
+          "menge": 1,
+          "einheit": "TL"
+        },
+        {
+          "name": "Salz"
+        },
+        {
+          "name": "Pfeffer"
+        }
+      ],
+      "schritte": [
+        "Ofen auf 200 °C Umluft vorheizen.",
+        "Pastinaken schälen und in Stifte schneiden, Lauch in Ringe schneiden.",
+        "Pastinaken mit der Hälfte des Öls, Salz und Pfeffer auf einem Blech 20 Minuten rösten.",
+        "Grünkohl von den Stielen zupfen, mit Lauch, restlichem Öl und Senf vermengen und auf dem Blech verteilen.",
+        "Weitere 10–12 Minuten backen, bis der Grünkohl knusprig ist. Mit Sonnenblumenkernen bestreuen."
+      ]
+    },
+    {
+      "id": "weihnachts-feldsalat",
+      "titel": "Weihnachtlicher Feldsalat mit Champignons und Birne",
+      "emoji": "🥗",
+      "beschreibung": "Feldsalat mit warm gebratenen Champignons, Birnenspalten und einem Dressing mit Lebkuchengewürz.",
+      "zeit": 20,
+      "portionen": 2,
+      "tags": [
+        "vegan",
+        "vegetarisch"
+      ],
+      "typ": "salat",
+      "anlass": [
+        "weihnachten"
+      ],
+      "zutaten": [
+        {
+          "name": "Feldsalat",
+          "menge": 150,
+          "einheit": "g"
+        },
+        {
+          "name": "Champignons",
+          "menge": 250,
+          "einheit": "g"
+        },
+        {
+          "name": "Birne",
+          "menge": 1,
+          "einheit": "Stück"
+        },
+        {
+          "name": "Apfelessig",
+          "menge": 2,
+          "einheit": "EL"
+        },
+        {
+          "name": "Ahornsirup",
+          "menge": 1,
+          "einheit": "TL"
+        },
+        {
+          "name": "Lebkuchengewürz",
+          "menge": 1,
+          "einheit": "Prise"
+        },
+        {
+          "name": "Rapsöl",
+          "menge": 4,
+          "einheit": "EL"
+        },
+        {
+          "name": "Salz"
+        },
+        {
+          "name": "Pfeffer"
+        }
+      ],
+      "schritte": [
+        "Feldsalat waschen und trocken schleudern.",
+        "Champignons in Scheiben schneiden und in 1 EL Öl kräftig anbraten, salzen und pfeffern.",
+        "Birne entkernen und in dünne Spalten schneiden.",
+        "Essig, Ahornsirup, Lebkuchengewürz, restliches Öl, Salz und Pfeffer verrühren.",
+        "Feldsalat mit Birne und warmen Champignons anrichten und mit dem Dressing beträufeln."
+      ]
+    },
+    {
+      "id": "schwarzwurzel-cremesuppe",
+      "titel": "Schwarzwurzel-Cremesuppe mit Lauch",
+      "emoji": "🥣",
+      "beschreibung": "Der „Winterspargel“ als samtige Suppe – fein, mild und ganz ohne Sahne.",
+      "zeit": 40,
+      "portionen": 4,
+      "tags": [
+        "vegan",
+        "vegetarisch"
+      ],
+      "typ": "suppe",
+      "zutaten": [
+        {
+          "name": "Schwarzwurzeln",
+          "menge": 600,
+          "einheit": "g"
+        },
+        {
+          "name": "Lauch",
+          "menge": 1,
+          "einheit": "Stange"
+        },
+        {
+          "name": "Kartoffeln",
+          "menge": 200,
+          "einheit": "g"
+        },
+        {
+          "name": "Gemüsebrühe",
+          "menge": 900,
+          "einheit": "ml"
+        },
+        {
+          "name": "Hafer-Kochsahne",
+          "menge": 150,
+          "einheit": "ml"
+        },
+        {
+          "name": "Zitronensaft",
+          "menge": 1,
+          "einheit": "EL"
+        },
+        {
+          "name": "Muskat"
+        },
+        {
+          "name": "Salz"
+        },
+        {
+          "name": "Pfeffer"
+        }
+      ],
+      "schritte": [
+        "Schwarzwurzeln unter Wasser schälen (Handschuhe tragen) und sofort in Wasser mit Zitronensaft legen.",
+        "Schwarzwurzeln und Kartoffeln in Stücke, Lauch in Ringe schneiden.",
+        "Lauch in etwas Öl andünsten, Schwarzwurzeln und Kartoffeln zugeben und mit Brühe ablöschen.",
+        "20 Minuten weich köcheln, Hafersahne zugeben und fein pürieren.",
+        "Mit Muskat, Salz und Pfeffer abschmecken."
+      ]
+    },
+    {
+      "id": "pastinaken-steckrueben-pueree",
+      "titel": "Pastinaken-Steckrüben-Püree mit Champignonrahm",
+      "emoji": "🍄",
+      "beschreibung": "Cremiges Wurzelpüree mit würzigem Pilzrahm – ein Festtagsessen ohne Fleisch.",
+      "zeit": 45,
+      "portionen": 4,
+      "tags": [
+        "vegetarisch"
+      ],
+      "typ": "hauptgericht",
+      "anlass": [
+        "weihnachten"
+      ],
+      "zutaten": [
+        {
+          "name": "Pastinaken",
+          "menge": 500,
+          "einheit": "g"
+        },
+        {
+          "name": "Steckrübe",
+          "menge": 500,
+          "einheit": "g"
+        },
+        {
+          "name": "Champignons",
+          "menge": 400,
+          "einheit": "g"
+        },
+        {
+          "name": "Schalotte",
+          "menge": 1,
+          "einheit": "Stück"
+        },
+        {
+          "name": "Butter",
+          "menge": 2,
+          "einheit": "EL"
+        },
+        {
+          "name": "Sahne",
+          "menge": 200,
+          "einheit": "ml"
+        },
+        {
+          "name": "Petersilie",
+          "menge": 1,
+          "einheit": "Bund"
+        },
+        {
+          "name": "Salz"
+        },
+        {
+          "name": "Pfeffer"
+        }
+      ],
+      "schritte": [
+        "Pastinaken und Steckrübe schälen, würfeln und in Salzwasser ca. 20 Minuten weich kochen.",
+        "Abgießen, mit 1 EL Butter stampfen und mit Salz und Pfeffer würzen.",
+        "Champignons vierteln, Schalotte fein würfeln und beides in der restlichen Butter anbraten.",
+        "Sahne zugeben und 5 Minuten einköcheln lassen, salzen und pfeffern.",
+        "Püree mit Champignonrahm anrichten und mit gehackter Petersilie bestreuen."
+      ]
+    },
+    {
+      "id": "lauch-champignon-strudel",
+      "titel": "Festlicher Lauch-Champignon-Strudel",
+      "emoji": "🥐",
+      "beschreibung": "Knuspriger Blätterteig mit Lauch, Champignons und Spinat – schön für den Feiertagstisch.",
+      "zeit": 50,
+      "portionen": 4,
+      "tags": [
+        "vegetarisch"
+      ],
+      "typ": "hauptgericht",
+      "anlass": [
+        "weihnachten"
+      ],
+      "zutaten": [
+        {
+          "name": "Blätterteig",
+          "menge": 1,
+          "einheit": "Rolle"
+        },
+        {
+          "name": "Lauch",
+          "menge": 2,
+          "einheit": "Stangen"
+        },
+        {
+          "name": "Champignons",
+          "menge": 300,
+          "einheit": "g"
+        },
+        {
+          "name": "Spinat",
+          "menge": 150,
+          "einheit": "g"
+        },
+        {
+          "name": "Schmand",
+          "menge": 150,
+          "einheit": "g"
+        },
+        {
+          "name": "Bergkäse (gerieben)",
+          "menge": 80,
+          "einheit": "g"
+        },
+        {
+          "name": "Ei",
+          "menge": 1,
+          "einheit": "Stück"
+        },
+        {
+          "name": "Salz"
+        },
+        {
+          "name": "Pfeffer"
+        }
+      ],
+      "schritte": [
+        "Ofen auf 200 °C Ober-/Unterhitze vorheizen.",
+        "Lauch in Ringe, Champignons in Scheiben schneiden und in etwas Öl anbraten, bis die Flüssigkeit verdampft ist.",
+        "Spinat kurz mitdünsten, abkühlen lassen und mit Schmand und Käse vermengen, kräftig würzen.",
+        "Füllung auf den Blätterteig geben, einrollen und mit der Naht nach unten aufs Blech legen.",
+        "Mit verquirltem Ei bestreichen, einschneiden und ca. 30 Minuten goldbraun backen."
+      ]
+    },
+    {
+      "id": "topinambur-roesti",
+      "titel": "Topinambur-Rösti mit Feldsalat",
+      "emoji": "🥔",
+      "beschreibung": "Nussig-knusprige Rösti aus Topinambur und Kartoffeln, dazu frischer Feldsalat.",
+      "zeit": 35,
+      "portionen": 2,
+      "tags": [
+        "vegan",
+        "vegetarisch"
+      ],
+      "typ": "hauptgericht",
+      "zutaten": [
+        {
+          "name": "Topinambur",
+          "menge": 400,
+          "einheit": "g"
+        },
+        {
+          "name": "Kartoffeln",
+          "menge": 200,
+          "einheit": "g"
+        },
+        {
+          "name": "Feldsalat",
+          "menge": 100,
+          "einheit": "g"
+        },
+        {
+          "name": "Speisestärke",
+          "menge": 2,
+          "einheit": "EL"
+        },
+        {
+          "name": "Rapsöl",
+          "menge": 4,
+          "einheit": "EL"
+        },
+        {
+          "name": "Senf",
+          "menge": 1,
+          "einheit": "TL"
+        },
+        {
+          "name": "Apfelessig",
+          "menge": 1,
+          "einheit": "EL"
+        },
+        {
+          "name": "Salz"
+        },
+        {
+          "name": "Pfeffer"
+        }
+      ],
+      "schritte": [
+        "Topinambur und Kartoffeln schälen und grob raspeln, gut ausdrücken.",
+        "Mit Stärke, Salz und Pfeffer vermengen.",
+        "In heißem Öl kleine Rösti portionsweise von beiden Seiten je 4 Minuten goldbraun braten.",
+        "Senf, Essig, 2 EL Öl, Salz und Pfeffer zu einem Dressing verrühren.",
+        "Rösti mit dem angemachten Feldsalat servieren."
+      ]
+    },
+    {
+      "id": "gruenkohl-pesto-nudeln",
+      "titel": "Nudeln mit Grünkohl-Pesto",
+      "emoji": "🍝",
+      "beschreibung": "Grünkohl einmal anders: als kräftiges Pesto zu Pasta, in 20 Minuten fertig.",
+      "zeit": 20,
+      "portionen": 3,
+      "tags": [
+        "vegan",
+        "vegetarisch"
+      ],
+      "typ": "hauptgericht",
+      "zutaten": [
+        {
+          "name": "Spaghetti",
+          "menge": 300,
+          "einheit": "g"
+        },
+        {
+          "name": "Grünkohl",
+          "menge": 150,
+          "einheit": "g"
+        },
+        {
+          "name": "Knoblauch",
+          "menge": 1,
+          "einheit": "Zehe"
+        },
+        {
+          "name": "Sonnenblumenkerne",
+          "menge": 40,
+          "einheit": "g"
+        },
+        {
+          "name": "Hefeflocken",
+          "menge": 2,
+          "einheit": "EL"
+        },
+        {
+          "name": "Olivenöl",
+          "menge": 80,
+          "einheit": "ml"
+        },
+        {
+          "name": "Zitronensaft",
+          "menge": 1,
+          "einheit": "EL"
+        },
+        {
+          "name": "Salz"
+        }
+      ],
+      "schritte": [
+        "Nudeln in Salzwasser nach Packungsangabe kochen.",
+        "Grünkohl von den Stielen zupfen und 1 Minute im Nudelwasser blanchieren, kalt abschrecken.",
+        "Sonnenblumenkerne ohne Fett anrösten.",
+        "Grünkohl, Knoblauch, Kerne, Hefeflocken, Öl und Zitronensaft fein pürieren und salzen.",
+        "Nudeln abgießen, etwas Kochwasser auffangen und mit dem Pesto vermengen."
+      ]
+    },
+    {
+      "id": "steckrueben-orangen-suppe",
+      "titel": "Winterliche Steckrübensuppe mit Orange und Zimt",
+      "emoji": "🍊",
+      "beschreibung": "Leuchtend und wärmend: Steckrübe und Pastinake mit einem weihnachtlichen Hauch Orange und Zimt.",
+      "zeit": 40,
+      "portionen": 4,
+      "tags": [
+        "vegan",
+        "vegetarisch"
+      ],
+      "typ": "suppe",
+      "anlass": [
+        "weihnachten"
+      ],
+      "zutaten": [
+        {
+          "name": "Steckrübe",
+          "menge": 700,
+          "einheit": "g"
+        },
+        {
+          "name": "Pastinaken",
+          "menge": 250,
+          "einheit": "g"
+        },
+        {
+          "name": "Lauch",
+          "menge": 1,
+          "einheit": "Stange"
+        },
+        {
+          "name": "Orange",
+          "menge": 1,
+          "einheit": "Stück"
+        },
+        {
+          "name": "Gemüsebrühe",
+          "menge": 1000,
+          "einheit": "ml"
+        },
+        {
+          "name": "Zimt",
+          "menge": 1,
+          "einheit": "Prise"
+        },
+        {
+          "name": "Hafer-Kochsahne",
+          "menge": 100,
+          "einheit": "ml"
+        },
+        {
+          "name": "Salz"
+        },
+        {
+          "name": "Pfeffer"
+        }
+      ],
+      "schritte": [
+        "Steckrübe und Pastinaken schälen und würfeln, Lauch in Ringe schneiden.",
+        "Lauch in etwas Öl andünsten, Gemüse zugeben und mit Brühe aufgießen.",
+        "25 Minuten weich köcheln.",
+        "Orangenschale abreiben und den Saft auspressen, beides mit Zimt und Hafersahne zugeben.",
+        "Fein pürieren und mit Salz und Pfeffer abschmecken."
+      ]
+    },
+    {
+      "id": "spinatknoedel-champignonrahm",
+      "titel": "Spinatknödel mit Champignonrahm",
+      "emoji": "🥟",
+      "beschreibung": "Südtiroler Klassiker für kalte Tage: Knödel mit Spinat, dazu eine cremige Pilzsauce.",
+      "zeit": 50,
+      "portionen": 4,
+      "tags": [
+        "vegetarisch"
+      ],
+      "typ": "hauptgericht",
+      "anlass": [
+        "weihnachten"
+      ],
+      "zutaten": [
+        {
+          "name": "Knödelbrot",
+          "menge": 250,
+          "einheit": "g"
+        },
+        {
+          "name": "Spinat",
+          "menge": 300,
+          "einheit": "g"
+        },
+        {
+          "name": "Milch",
+          "menge": 200,
+          "einheit": "ml"
+        },
+        {
+          "name": "Eier",
+          "menge": 2,
+          "einheit": "Stück"
+        },
+        {
+          "name": "Zwiebel",
+          "menge": 1,
+          "einheit": "Stück"
+        },
+        {
+          "name": "Champignons",
+          "menge": 400,
+          "einheit": "g"
+        },
+        {
+          "name": "Sahne",
+          "menge": 200,
+          "einheit": "ml"
+        },
+        {
+          "name": "Muskat"
+        },
+        {
+          "name": "Salz"
+        },
+        {
+          "name": "Pfeffer"
+        }
+      ],
+      "schritte": [
+        "Spinat kurz blanchieren, gut ausdrücken und fein hacken. Zwiebel fein würfeln und andünsten.",
+        "Knödelbrot mit warmer Milch übergießen, Spinat, die Hälfte der Zwiebel und Eier zugeben, mit Muskat, Salz und Pfeffer würzen und 15 Minuten ziehen lassen.",
+        "Mit nassen Händen 8 Knödel formen und in siedendem Salzwasser 15 Minuten garen.",
+        "Champignons in Scheiben schneiden, mit der restlichen Zwiebel anbraten, Sahne zugeben und einköcheln lassen.",
+        "Knödel mit dem Champignonrahm servieren."
+      ]
+    },
+    {
+      "id": "bratapfel-hafer",
+      "titel": "Bratäpfel mit Haferflocken-Zimt-Füllung",
+      "emoji": "🍎",
+      "beschreibung": "Duftet nach Weihnachten: Lageräpfel aus der Region, gefüllt mit Haferflocken, Rosinen und Zimt.",
+      "zeit": 35,
+      "portionen": 4,
+      "tags": [
+        "vegan",
+        "vegetarisch"
+      ],
+      "typ": "dessert",
+      "anlass": [
+        "weihnachten"
+      ],
+      "zutaten": [
+        {
+          "name": "Äpfel (z. B. Boskoop)",
+          "menge": 4,
+          "einheit": "Stück"
+        },
+        {
+          "name": "Haferflocken",
+          "menge": 4,
+          "einheit": "EL"
+        },
+        {
+          "name": "Rosinen",
+          "menge": 2,
+          "einheit": "EL"
+        },
+        {
+          "name": "Ahornsirup",
+          "menge": 2,
+          "einheit": "EL"
+        },
+        {
+          "name": "Zimt",
+          "menge": 1,
+          "einheit": "TL"
+        },
+        {
+          "name": "Margarine",
+          "menge": 2,
+          "einheit": "EL"
+        }
+      ],
+      "schritte": [
+        "Ofen auf 180 °C vorheizen.",
+        "Kerngehäuse der Äpfel großzügig ausstechen und die Äpfel in eine Auflaufform setzen.",
+        "Haferflocken, Rosinen, Ahornsirup, Zimt und weiche Margarine vermengen.",
+        "Füllung in die Äpfel drücken.",
+        "25–30 Minuten backen, bis die Äpfel weich sind. Warm servieren."
+      ]
+    },
+    {
+      "id": "lebkuchen-plaetzchen-vegan",
+      "titel": "Vegane Lebkuchen-Plätzchen",
+      "emoji": "🍪",
+      "beschreibung": "Weiche Lebkuchen-Plätzchen ohne Ei und Butter – mit Apfelmark und Lebkuchengewürz.",
+      "zeit": 40,
+      "portionen": 30,
+      "tags": [
+        "vegan",
+        "vegetarisch"
+      ],
+      "typ": "dessert",
+      "anlass": [
+        "weihnachten"
+      ],
+      "zutaten": [
+        {
+          "name": "Dinkelmehl",
+          "menge": 300,
+          "einheit": "g"
+        },
+        {
+          "name": "Gemahlene Haselnüsse",
+          "menge": 100,
+          "einheit": "g"
+        },
+        {
+          "name": "Apfelmark",
+          "menge": 150,
+          "einheit": "g"
+        },
+        {
+          "name": "Ahornsirup",
+          "menge": 100,
+          "einheit": "ml"
+        },
+        {
+          "name": "Rapsöl",
+          "menge": 50,
+          "einheit": "ml"
+        },
+        {
+          "name": "Lebkuchengewürz",
+          "menge": 2,
+          "einheit": "TL"
+        },
+        {
+          "name": "Backpulver",
+          "menge": 1,
+          "einheit": "TL"
+        },
+        {
+          "name": "Kakaopulver",
+          "menge": 1,
+          "einheit": "EL"
+        }
+      ],
+      "schritte": [
+        "Ofen auf 180 °C Ober-/Unterhitze vorheizen.",
+        "Mehl, Haselnüsse, Lebkuchengewürz, Backpulver und Kakao mischen.",
+        "Apfelmark, Ahornsirup und Öl zugeben und zu einem weichen Teig verkneten.",
+        "Teig 1 cm dick ausrollen, Plätzchen ausstechen und auf ein Blech mit Backpapier legen.",
+        "10–12 Minuten backen und auf einem Gitter auskühlen lassen."
+      ]
     }
   ]
 }

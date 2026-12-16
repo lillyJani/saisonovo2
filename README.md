@@ -8,7 +8,7 @@ Mobile Web-App für nachhaltiges Einkaufen und Kochen — mit Saisonkalender, Ba
 
 Die App läuft direkt im Browser, kein Download nötig:
 
-👉 **[lillyjani.github.io/saisonovo](https://lillyjani.github.io/saisonovo2/)**
+👉 **[lillyjani.github.io/saisonovo](https://lillyjani.github.io/saisonovo/)**
 
 ### Als App zum Homescreen hinzufügen
 
@@ -427,3 +427,50 @@ automatisch als „außerhalb der Saison“, auch wenn es sie als Lager- oder Im
   - Eine echte Bezahlung gibt es noch nicht: In der Testphase lässt sich Premium kostenlos freischalten (`gruenkorb-premium = 'test'`) und in den Einstellungen wieder ausschalten.
 - **Saisonkalender:** kein Umschalter mehr. Er öffnet sich über den Knopf „Saisonkalender“ oben rechts in der Saisonküche und hat einen Zurück-Knopf.
 
+## Geschmacksprofil, grüne Rezepte zuerst, Weihnachtszeit (16.12.2026)
+
+- **Geschmacks-Check:**
+  - 5 Obst- und Gemüsesorten bewerten (👍 mag ich, egal, 👎 mag ich nicht), per Knopf oder durch Wischen nach rechts oder links.
+  - Er startet direkt nach dem Onboarding, danach einmal pro Woche über eine Hinweiskarte im Kochbuch, und jederzeit über die Einstellungen.
+  - Abgefragt werden zuerst Sorten, die gerade Saison haben. Wildfrüchte und seltene Exoten sind ausgelassen.
+- **Lernen:** Nach „Gekocht!“ fragt die App „Wie hat's geschmeckt?“. 👍/👎 verschiebt den Wert aller Obst- und Gemüsezutaten des Rezepts um ±0,5; Austauschen zählt −0,25.
+- **Wirkung:**
+  - Rezepte mit einer Zutat, die man nicht mag, werden nicht mehr vorgeschlagen.
+  - Sonst sortieren Saison, Geschmack und etwas Zufall pro Woche.
+  - Unter jedem Wochenrezept steht eine Begründung: „Weil du Grünkohl magst“, „Passend zur Weihnachtszeit“ oder „Gerade in Saison: …“.
+- **Einstellungen:** „Geschmack“ zeigt Vorlieben und Abneigungen; antippen entfernt sie. Gespeichert in `localStorage` `gruenkorb-geschmack`.
+- **Onboarding:** Im Ernährungs-Schritt lassen sich jetzt auch die 14 Allergene wählen.
+- **Nur echte Mahlzeiten in der Woche:**
+  - Keine Getränke (z. B. Sojamilch) und keine Grundrezepte (Pesto, Saucen, Brot, Teig, Gewürze).
+  - Keine Rezepte ohne frisches Obst oder Gemüse.
+  - Zuerst alle grünen Rezepte, dann die mit dem höchsten Saisonanteil.
+- **Weihnachtszeit (27.11.–26.12.):** Pro Woche kommt ein herzhaftes und ein süßes Weihnachtsrezept dazu. Erkannt werden sie am Feld `anlass` oder an Titeln wie Plätzchen, Lebkuchen, Rotkohl, Maronen usw.
+- **Vegetarier:** Plätzchen und Kuchen ohne Fleisch, Fisch und Gelatine gelten jetzt auch für Vegetarier als passend.
+- **12 neue eigene Rezepte** in `rezepte.json`, überwiegend mit Zutaten, die im Dezember grün sind. Darunter:
+  - Rosenkohl-Maronen-Pfanne, Grünkohl-Pastinaken-Blech, Schwarzwurzelsuppe, Spinatknödel
+  - Festlicher Lauch-Champignon-Strudel
+  - Bratäpfel und vegane Lebkuchen-Plätzchen
+
+## Küchen-Filter (16.12.2026)
+
+- **Filter nur noch nach Küche:** Deutsch, Italienisch, Europäisch, Mediterran & Orient, Asiatisch, Indisch, Amerikanisch, Lateinamerika, Afrikanisch. Mehrere Küchen gelten als „oder“.
+  - Ernährung, Allergene und Geschmack stellt das Profil automatisch ein.
+  - Bei eigenen und Wikibooks-Rezepten wird die Küche aus dem Titel geraten (z. B. „Dal“ → Indisch), sonst gilt Deutsch.
+- Die zwischenzeitlich eingebauten Forkue-Rezepte sind wieder entfernt (samt `rezepte-forkue.json` und `tools/forkue/`).
+- Rezeptkarten zeigen bei internationalen Gerichten die Küche als Markierung (z. B. „Indisch“).
+
+
+## Neue Obst- und Gemüse-Symbole (16.12.2026)
+
+- Alle 119 Symbole in `produkt-icons.svg` sind neu gezeichnet: flach (2D), kräftige klare Formen, je Form eine helle und eine dunkle Farbfläche, keine Glanzeffekte. Typische Merkmale sind betont (z. B. Kerne bei Kiwi, Schnittflächen bei Avocado und Grapefruit, Blattformen bei den Salaten).
+- Erzeugt mit `tools/icons/build.py` (Bausteine in `basis.py`, Formen in `obst.py` und `gemuese.py`, Namen in `titel.txt`). `python3 vorschau.py bild.png` zeigt alle Symbole auf einen Blick (braucht `cairosvg`).
+- Rezept-Kacheln haben einen hellen, neutralen Hintergrund statt Grün/Gelb/Rot. Der Saisonstatus steht weiter als farbiger Punkt am Titel.
+
+## Symbole für Gerichte, Milchprodukte, Fleisch & Fisch – und Kräuter (16.12.2026)
+
+- **Gerichte:** 25 eigene Symbole (z. B. Suppe, Eintopf, Nudelgericht, Auflauf, Pizza, Curry, Kuchen, Plätzchen, Pfannkuchen, Knödel, Fischgericht). Die App wählt sie nach Stichwörtern im Rezepttitel, sonst nach Rezepttyp (`kbRezeptSymbol` in features.js). Sie ersetzen die Emojis in Kochbuch, Wochenvorschlägen und Rezeptansicht.
+- **Milchprodukte, Eier, Fleisch, Wurst & Fisch:** 22 Symbole (u. a. Käse, Mozzarella, Feta, Milch, Joghurt, Eier, Hähnchen, Rind, Hackfleisch, Schinken, Speck, Wurst, Fisch, Lachs, Thunfisch, Garnelen). Zuordnung nach Stichwort (`tierIcon`), z. B. „Fisch“ → Fisch statt Fleisch. Gilt für Einkaufsliste, Vorschläge und Zutatenlisten.
+- **Kräuter im Saisonkalender:** 14 frische Kräuter mit eigenem Symbol und Erntezeit im Freiland laut BZfE (Bundeszentrum für Ernährung): Petersilie, Basilikum, Schnittlauch, Dill, Rosmarin, Thymian, Salbei, Oregano, Minze, Zitronenmelisse, Koriander, Bärlauch, Bohnenkraut, Sauerampfer. Beim Dill nennt die Quelle nur den Beginn (Mitte Mai); das Ende (September) ist geschätzt.
+  - Kräuter zählen nicht in die Saison-Ampel eines Rezepts (sie sind nur Würze), zeigen in der Zutatenliste aber ihr Symbol.
+- Kategorienamen werden lesbar angezeigt (z. B. „Kohlgemüse“ statt „Kohlgemuese“).
+- Einkaufsliste: Die Bereichs-Überschriften nutzen die eigenen Symbole (wo es eins gibt), und alle Symbole stehen in einer gleich breiten Spalte, damit die Namen bündig sind.

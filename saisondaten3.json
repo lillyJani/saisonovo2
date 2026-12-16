@@ -7095,6 +7095,342 @@
         ],
         "hinweis": "Geprüft 12/2026: In diesen Monaten gibt es laut Saisonkalendern (u. a. lebensmittellexikon.de) kein nennenswertes Angebot in Deutschland – kein Datenfehler."
       }
+    },
+    {
+      "id": "petersilie",
+      "name": "Petersilie",
+      "kategorie": "Kraeuter",
+      "hinweis": "Quelle: BZfE (Bundeszentrum für Ernährung), Tabelle Aussaat- und Pflanzzeiten, Gartenkräuter - Erntezeit im Freiland: Mai–Dez. Außerhalb dieser Zeit meist Topfkräuter aus dem Gewächshaus oder Importware.",
+      "laender": [
+        {
+          "land": "Deutschland",
+          "transportart": "regional",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "basilikum",
+      "name": "Basilikum",
+      "kategorie": "Kraeuter",
+      "hinweis": "Quelle: BZfE (Bundeszentrum für Ernährung), Tabelle Aussaat- und Pflanzzeiten, Gartenkräuter - Erntezeit im Freiland: Jun–Sep. Außerhalb dieser Zeit meist Topfkräuter aus dem Gewächshaus oder Importware.",
+      "laender": [
+        {
+          "land": "Deutschland",
+          "transportart": "regional",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                6,
+                7,
+                8,
+                9
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schnittlauch",
+      "name": "Schnittlauch",
+      "kategorie": "Kraeuter",
+      "hinweis": "Quelle: BZfE (Bundeszentrum für Ernährung), Tabelle Aussaat- und Pflanzzeiten, Gartenkräuter - Erntezeit im Freiland: Mai–Nov. Außerhalb dieser Zeit meist Topfkräuter aus dem Gewächshaus oder Importware.",
+      "laender": [
+        {
+          "land": "Deutschland",
+          "transportart": "regional",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dill",
+      "name": "Dill",
+      "kategorie": "Kraeuter",
+      "hinweis": "Quelle: BZfE (Bundeszentrum für Ernährung), Tabelle Aussaat- und Pflanzzeiten, Gartenkräuter - Erntezeit im Freiland: ab Mitte Mai; Ende September geschätzt. Außerhalb dieser Zeit meist Topfkräuter aus dem Gewächshaus oder Importware.",
+      "laender": [
+        {
+          "land": "Deutschland",
+          "transportart": "regional",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "konfidenz": "mittel"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rosmarin",
+      "name": "Rosmarin",
+      "kategorie": "Kraeuter",
+      "hinweis": "Quelle: BZfE (Bundeszentrum für Ernährung), Tabelle Aussaat- und Pflanzzeiten, Gartenkräuter - Erntezeit im Freiland: Mitte Apr–Ende Sep. Außerhalb dieser Zeit meist Topfkräuter aus dem Gewächshaus oder Importware.",
+      "laender": [
+        {
+          "land": "Deutschland",
+          "transportart": "regional",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thymian",
+      "name": "Thymian",
+      "kategorie": "Kraeuter",
+      "hinweis": "Quelle: BZfE (Bundeszentrum für Ernährung), Tabelle Aussaat- und Pflanzzeiten, Gartenkräuter - Erntezeit im Freiland: Mai–Aug. Außerhalb dieser Zeit meist Topfkräuter aus dem Gewächshaus oder Importware.",
+      "laender": [
+        {
+          "land": "Deutschland",
+          "transportart": "regional",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                5,
+                6,
+                7,
+                8
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "salbei",
+      "name": "Salbei",
+      "kategorie": "Kraeuter",
+      "hinweis": "Quelle: BZfE (Bundeszentrum für Ernährung), Tabelle Aussaat- und Pflanzzeiten, Gartenkräuter - Erntezeit im Freiland: Mai–Okt. Außerhalb dieser Zeit meist Topfkräuter aus dem Gewächshaus oder Importware.",
+      "laender": [
+        {
+          "land": "Deutschland",
+          "transportart": "regional",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oregano",
+      "name": "Oregano",
+      "kategorie": "Kraeuter",
+      "hinweis": "Quelle: BZfE (Bundeszentrum für Ernährung), Tabelle Aussaat- und Pflanzzeiten, Gartenkräuter - Erntezeit im Freiland: Jun–Aug. Außerhalb dieser Zeit meist Topfkräuter aus dem Gewächshaus oder Importware.",
+      "laender": [
+        {
+          "land": "Deutschland",
+          "transportart": "regional",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                6,
+                7,
+                8
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minze",
+      "name": "Minze",
+      "kategorie": "Kraeuter",
+      "hinweis": "Quelle: BZfE (Bundeszentrum für Ernährung), Tabelle Aussaat- und Pflanzzeiten, Gartenkräuter - Erntezeit im Freiland: Pfefferminze Jun–Okt. Außerhalb dieser Zeit meist Topfkräuter aus dem Gewächshaus oder Importware.",
+      "laender": [
+        {
+          "land": "Deutschland",
+          "transportart": "regional",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "melisse",
+      "name": "Zitronenmelisse",
+      "kategorie": "Kraeuter",
+      "hinweis": "Quelle: BZfE (Bundeszentrum für Ernährung), Tabelle Aussaat- und Pflanzzeiten, Gartenkräuter - Erntezeit im Freiland: Ende Jun–Ende Sep. Außerhalb dieser Zeit meist Topfkräuter aus dem Gewächshaus oder Importware.",
+      "laender": [
+        {
+          "land": "Deutschland",
+          "transportart": "regional",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                6,
+                7,
+                8,
+                9
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "koriander",
+      "name": "Koriander (Blätter)",
+      "kategorie": "Kraeuter",
+      "hinweis": "Quelle: BZfE (Bundeszentrum für Ernährung), Tabelle Aussaat- und Pflanzzeiten, Gartenkräuter - Erntezeit im Freiland: Mitte Jul–Ende Aug. Außerhalb dieser Zeit meist Topfkräuter aus dem Gewächshaus oder Importware.",
+      "laender": [
+        {
+          "land": "Deutschland",
+          "transportart": "regional",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                7,
+                8
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "baerlauch",
+      "name": "Bärlauch",
+      "kategorie": "Kraeuter",
+      "hinweis": "Quelle: BZfE (Bundeszentrum für Ernährung), Tabelle Aussaat- und Pflanzzeiten, Gartenkräuter - Erntezeit im Freiland: Anfang Mär–Mitte Jun. Außerhalb dieser Zeit meist Topfkräuter aus dem Gewächshaus oder Importware.",
+      "laender": [
+        {
+          "land": "Deutschland",
+          "transportart": "regional",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bohnenkraut",
+      "name": "Bohnenkraut",
+      "kategorie": "Kraeuter",
+      "hinweis": "Quelle: BZfE (Bundeszentrum für Ernährung), Tabelle Aussaat- und Pflanzzeiten, Gartenkräuter - Erntezeit im Freiland: Anfang Jun–Sep. Außerhalb dieser Zeit meist Topfkräuter aus dem Gewächshaus oder Importware.",
+      "laender": [
+        {
+          "land": "Deutschland",
+          "transportart": "regional",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                6,
+                7,
+                8,
+                9
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sauerampfer",
+      "name": "Sauerampfer",
+      "kategorie": "Kraeuter",
+      "hinweis": "Quelle: BZfE (Bundeszentrum für Ernährung), Tabelle Aussaat- und Pflanzzeiten, Gartenkräuter - Erntezeit im Freiland: Apr–Okt. Außerhalb dieser Zeit meist Topfkräuter aus dem Gewächshaus oder Importware.",
+      "laender": [
+        {
+          "land": "Deutschland",
+          "transportart": "regional",
+          "phasen": [
+            {
+              "typ": "ernte",
+              "monate": [
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "faustregel_fuer_nicht_erfasste_laender": {

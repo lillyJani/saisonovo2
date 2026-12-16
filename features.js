@@ -732,7 +732,7 @@ function _gmRenderScanExtra(info, res) {
       <div class="gm-scan-recipes">
         <div class="detail-card-label">Passt in diese Rezepte</div>
         <div class="gm-scan-recipe-row">
-          ${treffer.slice(0, 3).map(r => `<button class="gm-scan-recipe" onclick="kbOpenRecipe('${r.id}', 'scan')"><span>${r.emoji || '🍽️'}</span>${_gmEsc(r.titel)}</button>`).join('')}
+          ${treffer.slice(0, 3).map(r => `<button class="gm-scan-recipe" onclick="kbOpenRecipe('${r.id}', 'scan')"><span>${kbRezeptIcon(r)}</span>${_gmEsc(r.titel)}</button>`).join('')}
         </div>
       </div>`;
   }
@@ -935,7 +935,7 @@ function listSuggestions() {
   const emojiVon = (name, produktId) => {
     const p = produktId && _saisondaten ? _saisondaten.produkte.find(x => x.id === produktId) : (typeof _matchSaisondatenByName === 'function' ? _matchSaisondatenByName(name) : null);
     if (p) return _getProduktEmoji(p);
-    return (typeof _matchErnaehrung === 'function' && _matchErnaehrung(name)?.emoji) || '🛒';
+    return tierIcon(name) || (typeof _matchErnaehrung === 'function' && _matchErnaehrung(name)?.emoji) || '🛒';
   };
   return {
     haeufig: haeufig.map(x => ({ name: x.name, emoji: emojiVon(x.name, x.produktId), n: x.n })),
@@ -1156,7 +1156,9 @@ async function kbLoad() {
     try {
       const res = await fetch(datei, { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      return (await res.json()).rezepte || [];
+      const daten = await res.json();
+      const liste = daten.rezepte || [];
+      return liste;
     } catch (e) {
       if (pflicht) console.warn(`Rezepte (${datei}) konnten nicht geladen werden:`, e);
       return [];
@@ -1165,11 +1167,49 @@ async function kbLoad() {
   const [eigene, wiki] = await Promise.all([laden('rezepte.json', true), laden('rezepte-wikibooks.json', false), nwLoad()]);
   const ids = new Set(eigene.map(r => r.id));
   const titel = new Set(eigene.map(r => (r.titel || '').trim().toLowerCase()));   // gleiche Gerichte nicht doppelt
-  KB.rezepte = [...eigene, ...wiki.filter(r => r && r.id && r.titel && r.lizenz && !ids.has(r.id) && !titel.has(r.titel.trim().toLowerCase()))];
+  const neu = r => {
+    if (!r || !r.id || !r.titel || !r.lizenz) return false;
+    const t = r.titel.trim().toLowerCase();
+    if (ids.has(r.id) || titel.has(t)) return false;
+    ids.add(r.id); titel.add(t);
+    return true;
+  };
+  KB.rezepte = [...eigene, ...wiki.filter(neu)];
+  // Forkue-Rezepte wurden entfernt: gemerkte Forkue-Rezepte aus den Favoriten löschen
+  const st = kbStore();
+  if (st.favoriten.some(id => String(id).startsWith('fk-'))) { st.favoriten = st.favoriten.filter(id => !String(id).startsWith('fk-')); kbSaveStore(st); }
+  for (const r of KB.rezepte) if (!r.kuecheGruppe) r.kuecheGruppe = _kbKuecheRaten(r);
   _nwPortionenSchaetzen(KB.rezepte);
   return KB.rezepte;
 }
 kbLoad();
+
+// Küchen-Gruppen für den Filter. Rezepte ohne eigene Angabe bekommen die Küche aus dem Titel
+// geraten, sonst „Deutsch & Alpenländisch“.
+const KB_KUECHEN = [
+  { key: 'deutsch', label: 'Deutsch' },
+  { key: 'italienisch', label: 'Italienisch' },
+  { key: 'europa', label: 'Europäisch' },
+  { key: 'mediterran', label: 'Mediterran & Orient' },
+  { key: 'asiatisch', label: 'Asiatisch' },
+  { key: 'indisch', label: 'Indisch' },
+  { key: 'amerikanisch', label: 'Amerikanisch' },
+  { key: 'lateinamerika', label: 'Lateinamerika' },
+  { key: 'afrikanisch', label: 'Afrikanisch' },
+];
+const _KB_KUECHE_RATEN = [
+  ['indisch', /(dal\b|dhal|masala|tikka|korma|biryani|paneer|chutney|naan|pakora|samosa|vindaloo|tandoori|raita|chapati|indisch)/i],
+  ['asiatisch', /(wok|sushi|teriyaki|nasi|bami|pad thai|kimchi|ramen|miso|gyoza|dim sum|frühlingsrolle|sate|satay|chop suey|pho\b|thai|chinesisch|japanisch|koreanisch|vietnam|asiatisch|glasnudel|mie\b|tofu|udon|bibimbap|curry.*kokos|kokos.*curry)/i],
+  ['italienisch', /(pasta|spaghetti|risotto|lasagne|pizza|gnocchi|pesto|bruschetta|tiramisu|panna cotta|minestr|carbonara|bolognese|ravioli|tortellini|focaccia|polenta|penne|tagliatelle|antipasti|saltimbocca|ossobuco|italienisch|caprese|parmigiana)/i],
+  ['mediterran', /(falafel|hummus|couscous|tajine|tagine|shakshuka|baba ganoush|tzatziki|moussaka|gyros|souvlaki|börek|köfte|bulgur|tabou?leh|griechisch|türkisch|orientalisch|marokkanisch|libanesisch|persisch|feta|halloumi|dolmades|mezze)/i],
+  ['lateinamerika', /(taco|burrito|enchilada|quesadilla|chili con carne|guacamole|empanada|mexikanisch|nachos|fajita|salsa|ceviche|arepa|brasilianisch|karibisch|jamaika)/i],
+  ['amerikanisch', /(burger|pancake|brownie|muffin|cookie|coleslaw|bbq|barbecue|cheesecake|bagel|hot ?dog|mac ?and ?cheese|amerikanisch)/i],
+  ['europa', /(quiche|ratatouille|crêpe|crepe|gratin|paella|gazpacho|tapas|gulasch|goulash|borschtsch|borscht|pierogi|piroggen|blini|smørrebrød|köttbullar|französisch|spanisch|ungarisch|polnisch|russisch|schwedisch|englisch|irisch|scones|bœuf|boeuf|bourguignon|flammkuchen|elsässer|fondue|raclette)/i],
+];
+function _kbKuecheRaten(r) {
+  for (const [gruppe, re] of _KB_KUECHE_RATEN) if (re.test(r.titel || '')) return gruppe;
+  return r.lizenz?.sprache === 'en' ? 'europa' : 'deutsch';
+}
 
 function kbStore() {
   try {
@@ -1250,7 +1290,10 @@ function kbProfilFilter() {
   const regeln = [];
   const tags = r => r.tags || [];
   if (diet.includes('Veganer') || diet.includes('Frutarier')) regeln.push({ label: 'vegan', test: r => tags(r).includes('vegan') });
-  else if (diet.includes('Vegetarier')) regeln.push({ label: 'vegetarisch', test: r => tags(r).includes('vegetarisch') || tags(r).includes('vegan') });
+  // Viele Plätzchen und Kuchen sind in den Quelldaten nicht als vegetarisch markiert: Süßes ohne
+  // Fleisch, Fisch und Gelatine (Prüfung über Zutaten und Titel) gilt deshalb als vegetarisch.
+  else if (diet.includes('Vegetarier')) regeln.push({ label: 'vegetarisch', test: r => tags(r).includes('vegetarisch') || tags(r).includes('vegan')
+    || (r.typ === 'dessert' && !_kbEnthaelt(r, _KB_FLEISCH_RE) && !_kbEnthaelt(r, _KB_FISCH_RE)) });
   else if (diet.includes('Pescetarier')) regeln.push({ label: 'ohne Fleisch', test: r => tags(r).includes('vegetarisch') || tags(r).includes('vegan') || !_kbEnthaelt(r, _KB_FLEISCH_RE) });
   if (diet.includes('Kein Rindfleisch')) regeln.push({ label: 'ohne Rind', test: r => !_kbEnthaelt(r, _KB_RIND_RE) });
   if (diet.includes('Kein Schwein')) regeln.push({ label: 'ohne Schwein', test: r => !_kbEnthaelt(r, _KB_SCHWEIN_RE) });
@@ -1287,7 +1330,7 @@ function _kbDataReady() {
 // Der Produkt-Matcher aus app.js erkennt auch zusammengesetzte Wörter ("Kürbiskerne" beginnt
 // mit "Kürbis", "Apfelessig" mit "Apfel"). Für Rezepte wären das falsche Treffer – verarbeitete
 // Vorratszutaten haben keine Saison. Deshalb hier vorab aussortieren.
-const _KB_VORRAT_RE = /(kerne|essig|saft|sirup|mus\b|brühe|öl\b|dose|getrocknet|tk\b|tiefgekühlt|pulver|mehl|flocken|paste|kraut\b|meerrettich)/i;
+const _KB_VORRAT_RE = /(gemahlen|samen\b|kerne|essig|saft|sirup|mus\b|brühe|öl\b|dose|getrocknet|tk\b|tiefgekühlt|pulver|mehl|flocken|paste|kraut\b|meerrettich)/i;
 
 // Zwischenspeicher pro Zutatenname (bei vielen Rezepten wiederholen sich die Zutaten ständig).
 // Erst füllen, wenn die Daten geladen sind – sonst würde ein „kein Treffer“ dauerhaft gemerkt.
@@ -1325,7 +1368,7 @@ function kbRecipeInfo(r, portionen) {
   const zutaten = (r.zutaten || []).map(z => {
     const produkt = _kbMatch(z.name);
     let ampel = null;
-    if (produkt) {
+    if (produkt && produkt.kategorie !== 'Kraeuter') {
       saisonZutaten += 1;
       const score = _kbSaisonScore(produkt);
       ampel = score?.ampel || 'rot';
@@ -1435,6 +1478,7 @@ function kbRenderKochbuch() {
   const search = document.getElementById('kb-search');
   if (search && search.value !== KB.suche) search.value = KB.suche;
   kbRenderSavedButton();
+  gsRenderHinweis();
   kbRenderWoche();
   kbRenderPremiumTeaser();
   kbRenderFilters();
@@ -1462,14 +1506,11 @@ const KB_FILTER = [
   { key: 'dessert', label: 'Süßes', gruppe: 'typ' },
 ];
 
+// Filter: nur noch die Küche (Essensrichtung). Ernährung, Allergene und Geschmack stellt das Profil
+// automatisch ein. Mehrere Küchen = „oder“ (z. B. Asiatisch oder Indisch).
 function _kbFilterSichtbar() {
-  // Was das Profil ohnehin vorgibt, braucht keinen eigenen Chip
-  const l = kbProfilFilter().labels;
-  return KB_FILTER.filter(f =>
-    !(l.includes('vegan') && (f.key === 'vegan' || f.key === 'vegetarisch')) &&
-    !(l.includes('vegetarisch') && f.key === 'vegetarisch') &&
-    !(l.includes('laktosefrei') && f.key === 'laktosefrei') &&
-    !(l.includes('glutenfrei') && f.key === 'glutenfrei'));
+  const vorhanden = new Set((KB.rezepte || []).map(r => r.kuecheGruppe));
+  return KB_KUECHEN.filter(k => vorhanden.has(k.key));
 }
 
 function kbRenderFilters() {
@@ -1479,7 +1520,7 @@ function kbRenderFilters() {
   const chips = _kbFilterSichtbar().map(f =>
     `<button class="kb-fchip${aktiv.includes(f.key) ? ' is-on' : ''}" onclick="kbToggleFilter('${f.key}')" aria-pressed="${aktiv.includes(f.key)}">${f.label}</button>`).join('');
   el.innerHTML = (aktiv.length
-    ? `<button class="kb-fchip kb-fchip--reset" onclick="kbResetFilter()" aria-label="Filter zurücksetzen">✕ Zurücksetzen</button>` : '') + chips;
+    ? `<button class="kb-fchip kb-fchip--reset" onclick="kbResetFilter()" aria-label="Filter zurücksetzen">✕ Alle Küchen</button>` : '') + chips;
 }
 
 function kbToggleFilter(key) {
@@ -1491,11 +1532,7 @@ function kbToggleFilter(key) {
 function kbResetFilter() { KB.filter = []; kbRenderFilters(); kbRenderList(); }
 
 function _kbFilterPasst(r) {
-  if (!KB.filter.length) return true;
-  const test = key => { const k = KB_KATEGORIEN.find(x => x.key === key); try { return !!k && k.test(r); } catch (e) { return false; } };
-  const typ = KB.filter.filter(k => KB_FILTER.find(f => f.key === k)?.gruppe === 'typ');
-  const rest = KB.filter.filter(k => !typ.includes(k));
-  return rest.every(test) && (!typ.length || typ.some(test));
+  return !KB.filter.length || KB.filter.includes(r.kuecheGruppe);
 }
 
 // Rezept des Tages: dieselbe Karte auf der Startseite und oben im Kochbuch
@@ -1503,7 +1540,7 @@ function _kbTodayCardHtml(r) {
   const info = r._info;
   return `
     <div class="recipe-card kb-home-card">
-      <div class="recipe-thumb kb-home-thumb kb-thumb--${info.status.key}" onclick="kbOpenToday()" style="cursor:pointer"><span>${r.emoji || '🍽️'}</span></div>
+      <div class="recipe-thumb kb-home-thumb kb-thumb--${info.status.key}" onclick="kbOpenToday()" style="cursor:pointer"><span>${kbRezeptIcon(r)}</span></div>
       <div class="recipe-body">
         <div class="recipe-header">
           <div class="recipe-title">${_gmEsc(r.titel)}</div>
@@ -1542,7 +1579,7 @@ function kbRenderTiles() {
   const r = kbRecipeOfDay();
   if (todayEl && r) {
     todayEl.innerHTML = `
-      <span class="kb-tile-emoji">${r.emoji || '🍽️'}</span>
+      <span class="kb-tile-emoji">${kbRezeptIcon(r)}</span>
       <span class="kb-tile-sub">${_gmEsc(r.titel)}</span>`;
   }
   const catEl = document.getElementById('kb-tile-cat-preview');
@@ -1580,6 +1617,7 @@ function _kbBadges(r) {
   if (kat('ballaststoffe')) out.push({ cls: 'fibre', label: 'ballaststoffreich' });
   if (kat('fettarm')) out.push({ cls: 'fat', label: 'fettarm' });
   if (kat('schnell')) out.push({ cls: 'quick', label: 'schnell' });
+  if (r.kueche && r.kuecheGruppe !== 'deutsch') out.unshift({ cls: 'kueche', label: r.kueche });
   if (r.lizenz?.sprache === 'en') out.push({ cls: 'lang', label: 'EN' });
   return out;
 }
@@ -1592,7 +1630,7 @@ function _kbCardHtml(r, info, favs, inOverlay) {
   const open = inOverlay ? `kbOvOpen('rezept','${r.id}')` : `kbOpenRecipe('${r.id}')`;
   return `
     <div class="kb-card g9" onclick="${open}" role="button" tabindex="0">
-      <div class="kb-card-thumb span-2 kb-thumb--${info.status.key}">${r.emoji || '🍽️'}${r.bild ? `<img class="kb-thumb-img" src="${_gmEsc(r.bild)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>
+      <div class="kb-card-thumb span-2 kb-thumb--${info.status.key}">${kbRezeptIcon(r)}${r.bild ? `<img class="kb-thumb-img" src="${_gmEsc(r.bild)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>
       <div class="kb-card-body span-6">
         <div class="kb-card-title"><span class="kb-dot kb-dot--${info.status.key}" title="${_gmEsc(saisonTitel)}" aria-label="${_gmEsc(saisonTitel)}"></span><span>${_gmEsc(r.titel)}</span></div>
         ${tags.length ? `<div class="kb-badges">${tags.join('')}</div>` : ''}
@@ -1631,7 +1669,7 @@ function kbRenderList() {
     }
     if (!_kbFilterPasst(r)) return false;
     if (!q) return true;
-    const hay = [r.titel, r.beschreibung, ...(r.zutaten || []).map(z => z.name)].join(' ').toLowerCase();
+    const hay = [r.titel, r.beschreibung, r.kueche, ...(r.andereNamen || []), ...(r.zutaten || []).map(z => z.name)].join(' ').toLowerCase();
     return hay.includes(q);
   });
   const label = document.getElementById('kb-list-label');
@@ -1707,29 +1745,59 @@ function _kbAbgelehnt() {
   try { return JSON.parse(localStorage.getItem('gruenkorb-abgelehnt') || '[]'); } catch (e) { return []; }
 }
 
-// Kandidaten in fester Reihenfolge für diese Woche: erst nach Saison, dann gemischt
-function _kbWochenKandidaten(seed) {
+// Nur echte Mahlzeiten: keine Getränke, Grundrezepte (Pesto, Saucen, Brot, Teig, Gewürze) und keine
+// Rezepte ohne frisches Obst/Gemüse (grauer Punkt) – die sagen nichts über die Saison aus.
+const _KB_KEINE_MAHLZEIT_RE = /(milch\b|sojamilch|hafermilch|mandelmilch|drink|smoothie|saft\b|limonade|\btee\b|kaffee|kakao\b|punsch|glühwein|likör|lik[oö]r|\bale\b|bier|bowle|sirup|pesto|sauce|soße|sosse|béchamel|bechamel|roux|mehlschwitze|dressing|\bdip\b|marinade|brühe|\bfond\b|gewürz|garam masala|curry ?paste|\bpaste\b|chutney|marmelade|konfitüre|gelee|aufstrich|\bteig\b|grundteig|sauerteig|\bbrot\b|brötchen|broetchen|grissini|crème anglaise|creme anglaise|ersatz\b)/i;
+function kbIstMahlzeit(r, info = r._info || kbRecipeInfo(r)) {
+  return info.status.key !== 'neutral' && !_KB_KEINE_MAHLZEIT_RE.test(r.titel || '');
+}
+
+// Anlässe im Jahr: in der Weihnachtszeit (27.11.–26.12.) kommen bis zu 2 Weihnachtsrezepte in die Woche
+const _KB_WEIHNACHT_RE = /(weihnacht|advent|plätzchen|lebkuchen|spekulatius|stollen|zimtstern|kipferl|printen|pfeffern[uü]ss|bratapf|bratäpf|rotkohl|rotkraut|blaukraut|\bgans\b|gänse|entenbrust|maronen|marone|kastanie|marzipan|elisen|dominostein|früchtebrot|kletzenbrot|honigkuchen|makronen|spritzgebäck|bethmännchen|springerle|christ|nikolaus|rumkugel|zimtschnecke|husarenkrapfen|engelsaugen)/i;
+function kbAnlass(d = new Date()) {
+  const m = d.getMonth(), t = d.getDate();
+  if ((m === 10 && t >= 27) || (m === 11 && t <= 26)) return 'weihnachten';
+  return null;
+}
+function kbIstWeihnachtlich(r) {
+  return (r.anlass || []).includes('weihnachten') || _KB_WEIHNACHT_RE.test(r.titel || '');
+}
+
+// Für die Woche geeignet: nur deutschsprachige Rezepte (englische Zutaten wären auf der Einkaufsliste unpraktisch)
+function _kbWochenTauglich(r) {
+  return r.lizenz?.sprache !== 'en';
+}
+function _kbWochenBasis(g) {
   const abgelehnt = new Set(_kbAbgelehnt());
-  // Nur deutschsprachige Rezepte (englische Zutaten wären auf der Einkaufsliste unpraktisch)
-  const ranked = _kbRanked(kbRezepteFuerMich()).filter(r => !abgelehnt.has(r.id) && r.typ !== 'dessert' && r.lizenz?.sprache !== 'en');
-  const gut = ranked.filter(r => r._info.status.key === 'saison');
-  const mittel = ranked.filter(r => r._info.status.key !== 'saison');
-  // Deterministisch mischen (gleiche Woche → gleiche Reihenfolge)
-  const mischen = arr => {
-    let x = seed * 9301 + 49297;
-    const a = arr.slice();
-    for (let i = a.length - 1; i > 0; i--) {
-      x = (x * 9301 + 49297) % 233280;
-      const j = Math.floor((x / 233280) * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  };
-  return [...mischen(gut.slice(0, 60)), ...mischen(mittel.slice(0, 60)), ...gut.slice(60), ...mittel.slice(60)];
+  return _kbRanked(kbRezepteFuerMich()).filter(r => !abgelehnt.has(r.id) && _kbWochenTauglich(r) && !gsAusgeschlossen(r, g));
+}
+function _kbZufall(id, seed) { let h = seed; for (const c of id) h = (h * 31 + c.charCodeAt(0)) % 100003; return h / 100003; }
+
+// Kandidaten in fester Reihenfolge: zuerst alle grünen Rezepte (voll in Saison), dann die mit dem
+// höchsten Anteil an Saisonzutaten. Innerhalb einer Stufe entscheiden Geschmack und etwas Zufall pro Woche.
+function _kbWochenKandidaten(seed) {
+  const g = gsLoad();
+  const stufe = r => ({ saison: 0, teils: 1, aus: 2 }[r._info.status.key] ?? 3);
+  return _kbWochenBasis(g)
+    .filter(r => r.typ !== 'dessert' && kbIstMahlzeit(r))
+    .map(r => ({ r, st: stufe(r), key: r._info.score + 0.9 * gsRezeptWert(r, g) + 0.2 * _kbZufall(r.id, seed) }))
+    .sort((a, b) => a.st - b.st || b.key - a.key)
+    .map(x => x.r);
+}
+
+// Weihnachtsrezepte (auch Plätzchen/Gebäck, aber keine Getränke oder Grundrezepte)
+function _kbAnlassKandidaten(seed) {
+  if (kbAnlass() !== 'weihnachten') return [];
+  const g = gsLoad();
+  return _kbWochenBasis(g)
+    .filter(r => kbIstWeihnachtlich(r) && !_KB_KEINE_MAHLZEIT_RE.test(r.titel || ''))
+    .map(r => ({ r, key: r._info.score + 0.9 * gsRezeptWert(r, g) + 0.3 * _kbZufall(r.id, seed) + ((r.anlass || []).length ? 0.2 : 0) }))
+    .sort((a, b) => b.key - a.key)
+    .map(x => x.r);
 }
 
 // Abwechslung: höchstens 4 Hauptgerichte, 2 Suppen, 2 Salate, 1 Frühstück
-const _KB_WOCHE_MAX = { hauptgericht: 4, suppe: 2, salat: 2, fruehstueck: 1 };
+const _KB_WOCHE_MAX = { hauptgericht: 4, suppe: 2, salat: 2, fruehstueck: 1, dessert: 1 };
 function _kbWocheAuffuellen(ids, kandidaten) {
   const zaehler = {};
   ids.forEach(id => { const t = kbFind(id)?.typ || 'hauptgericht'; zaehler[t] = (zaehler[t] || 0) + 1; });
@@ -1751,13 +1819,26 @@ function kbWoche() {
   let w = null;
   try { w = JSON.parse(localStorage.getItem(KB_WOCHE_KEY) || 'null'); } catch (e) { w = null; }
   if (!_kbDataReady()) return w && w.woche === iso.key ? w : { woche: iso.key, ids: [], geplant: [] };
-  if (!w || w.woche !== iso.key) w = { woche: iso.key, sig, ids: [], geplant: [] };
+  // v4: ohne Forkue-Rezepte (v2: nur Mahlzeiten, grüne zuerst, Weihnachtsrezepte) – ältere Wochen neu zusammenstellen
+  if (!w || w.woche !== iso.key || w.v !== 4) w = { v: 4, woche: iso.key, sig, ids: [], geplant: [] };
   // Profil geändert (z. B. neue Allergie): unpassende Rezepte rauswerfen und auffüllen
   const passt = kbProfilFilter().passt;
   const vorher = w.ids.join();
-  w.ids = w.ids.filter(id => { const r = kbFind(id); return r && passt(r) && r.lizenz?.sprache !== 'en'; });
+  const g = gsLoad();
+  w.ids = w.ids.filter(id => { const r = kbFind(id); return r && passt(r) && _kbWochenTauglich(r) && !gsAusgeschlossen(r, g); });
   w.geplant = (w.geplant || []).filter(id => w.ids.includes(id));
-  if (w.ids.length < KB_WOCHE_ANZAHL) _kbWocheAuffuellen(w.ids, _kbWochenKandidaten(iso.jahr * 100 + iso.nr));
+  if (w.ids.length < KB_WOCHE_ANZAHL) {
+    const seed = iso.jahr * 100 + iso.nr;
+    // Anlass (z. B. Weihnachtszeit): ein herzhaftes und ein süßes Rezept dazu (z. B. Plätzchen, Bratäpfel)
+    const anlass = _kbAnlassKandidaten(seed);
+    const hat = pred => w.ids.some(id => { const r = kbFind(id); return r && kbIstWeihnachtlich(r) && pred(r); });
+    for (const suess of [false, true]) {
+      if (w.ids.length >= KB_WOCHE_ANZAHL || hat(r => (r.typ === 'dessert') === suess)) continue;
+      const r = anlass.find(x => (x.typ === 'dessert') === suess && !w.ids.includes(x.id));
+      if (r) w.ids.push(r.id);
+    }
+    _kbWocheAuffuellen(w.ids, _kbWochenKandidaten(seed));
+  }
   if (w.ids.join() !== vorher || w.sig !== sig) { w.sig = sig; localStorage.setItem(KB_WOCHE_KEY, JSON.stringify(w)); }
   return w;
 }
@@ -1784,6 +1865,7 @@ function kbRenderWoche() {
         ${i === heuteIdx ? '<span class="kb-week-heute">Heute</span>' : ''}
         ${_kbCardHtml(r, info, favs)}
         <div class="kb-week-actions">
+          ${(() => { const grund = gsGrund(r); return grund ? `<div class="kb-week-grund">${_gmEsc(grund)}</div>` : ''; })()}
           <button class="kb-week-plan${geplant ? ' is-on' : ''}" onclick="kbWochePlanen('${id}')" aria-pressed="${geplant}">${geplant ? '✓ Wird gekocht' : '+ Diese Woche kochen'}</button>
           <button class="kb-week-swap" onclick="kbWocheTauschen('${id}')">${kbIstPremium() ? 'Austauschen' : '🔒 Austauschen'}</button>
         </div>
@@ -1808,6 +1890,8 @@ function kbWochePlanen(id) {
 function kbWocheTauschen(id) {
   if (!kbIstPremium()) { kbPremiumZeigen('tauschen'); return; }
   const w = kbWoche();
+  const abgelehntesRezept = kbFind(id);
+  if (abgelehntesRezept) gsLernen(abgelehntesRezept, -0.25);
   const ab = _kbAbgelehnt();
   if (!ab.includes(id)) { ab.push(id); localStorage.setItem('gruenkorb-abgelehnt', JSON.stringify(ab.slice(-300))); }
   const iso = _kbIsoWoche();
@@ -1836,6 +1920,241 @@ function kbWocheAufListe() {
     }
   }
   showRecipeImport({ title: `Wochenplan · ${w.geplant.length} ${w.geplant.length === 1 ? 'Rezept' : 'Rezepte'}`, servings: '', ingredients: [...sammlung.values()] });
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   GESCHMACKSPROFIL
+   Die App lernt, was jemand mag:
+   · Geschmacks-Check: Obst & Gemüse bewerten (nach dem Onboarding und einmal pro Woche 5 Stück)
+       → produkte[id] = 1 (mag ich), 0 (egal), -1 (mag ich nicht)
+   · 👍/👎 nach dem Kochen (±0,5) und Austauschen eines Wochenrezepts (−0,25)
+       → gelernt[id] für alle Obst-/Gemüsezutaten des Rezepts, begrenzt auf −1 … 1
+   Wirkung: Rezepte mit einer Zutat, die man ausdrücklich nicht mag, werden nicht mehr
+   vorgeschlagen; alle anderen werden nach Geschmack + Saison sortiert, mit Begründung.
+   Speicher: localStorage 'gruenkorb-geschmack'
+   ══════════════════════════════════════════════════════════════════ */
+const GS_KEY = 'gruenkorb-geschmack';
+const GS_RUNDE = 5;
+
+function gsLoad() {
+  const leer = { produkte: {}, gelernt: {}, bewertet: {}, runden: [] };
+  try { return { ...leer, ...(JSON.parse(localStorage.getItem(GS_KEY) || 'null') || {}) }; } catch (e) { return leer; }
+}
+function gsSave(g) { localStorage.setItem(GS_KEY, JSON.stringify(g)); }
+
+function gsWert(pid, g = gsLoad()) {
+  if (pid in g.produkte) return g.produkte[pid];
+  return Math.max(-1, Math.min(1, g.gelernt[pid] || 0));
+}
+
+const _GS_RP_CACHE = {};
+function _gsRezeptProdukte(r) {
+  if (!_GS_RP_CACHE[r.id]) {
+    _GS_RP_CACHE[r.id] = [...new Set((r.zutaten || []).map(z => _kbMatch(z.name)?.id).filter(Boolean))];
+  }
+  return _GS_RP_CACHE[r.id];
+}
+function _gsProduktName(pid) {
+  return (typeof _saisondaten !== 'undefined' && _saisondaten?.produkte.find(p => p.id === pid)?.name) || pid;
+}
+
+// Rezept enthält etwas, das man ausdrücklich nicht mag
+function gsAusgeschlossen(r, g = gsLoad()) {
+  return _gsRezeptProdukte(r).some(pid => g.produkte[pid] === -1);
+}
+// Geschmackswert eines Rezepts: −1 … 1
+function gsRezeptWert(r, g = gsLoad()) {
+  const werte = _gsRezeptProdukte(r).map(pid => gsWert(pid, g)).filter(v => v !== 0);
+  if (!werte.length) return 0;
+  return Math.max(-1, Math.min(1, werte.reduce((a, b) => a + b, 0) / Math.max(2, werte.length)));
+}
+// Kurze Begründung für einen Vorschlag
+function gsGrund(r, g = gsLoad()) {
+  const pids = _gsRezeptProdukte(r);
+  const mag = pids.filter(pid => g.produkte[pid] === 1).map(_gsProduktName);
+  if (mag.length) return `Weil du ${mag.slice(0, 2).join(' und ')} magst`;
+  if (kbAnlass() === 'weihnachten' && kbIstWeihnachtlich(r)) return 'Passend zur Weihnachtszeit';
+  if (pids.some(pid => (g.gelernt[pid] || 0) > 0.2)) return 'Passt zu Rezepten, die dir geschmeckt haben';
+  const saison = pids.filter(pid => {
+    const p = _saisondaten?.produkte.find(x => x.id === pid);
+    return p && _kbSaisonScore(p)?.ampel === 'gruen';
+  }).map(_gsProduktName);
+  return saison.length ? `Gerade in Saison: ${saison.slice(0, 2).join(', ')}` : '';
+}
+
+function gsLernen(r, delta) {
+  const g = gsLoad();
+  for (const pid of _gsRezeptProdukte(r)) {
+    g.gelernt[pid] = Math.max(-1, Math.min(1, Math.round(((g.gelernt[pid] || 0) + delta) * 100) / 100));
+  }
+  if (Math.abs(delta) >= 0.5) g.bewertet[r.id] = delta > 0 ? 1 : -1;
+  gsSave(g);
+}
+
+/* ── Geschmacks-Check (Karten wischen) ── */
+function _gsAuswahl() {
+  const g = gsLoad();
+  if (typeof _saisondaten === 'undefined' || !_saisondaten) return [];
+  // Wildfrüchte und Exoten, die in Rezepten kaum vorkommen, fragen wir nicht ab
+  const selten = new Set(['eberesche', 'hagebutte', 'schlehe', 'sanddorn', 'kornelkirsche', 'holunderbeere', 'kiwano', 'kaktusfeige',
+    'portulak', 'wasserspinat', 'cherimoya', 'pitahaya', 'litchi', 'maniok', 'okra', 'kerbelruebe', 'herbstruebe', 'teltower_ruebchen', 'brunnenkresse', 'preiselbeere']);
+  const offen = _saisondaten.produkte.filter(p => !(p.id in g.produkte) && !selten.has(p.id) && PI_IDS?.has?.(p.id));
+  const saison = offen.filter(p => _kbSaisonScore(p)?.ampel === 'gruen');
+  const iso = _kbIsoWoche();
+  let x = iso.jahr * 100 + iso.nr;
+  const mischen = a => a.map(p => { x = (x * 9301 + 49297) % 233280; return [x, p]; }).sort((u, v) => u[0] - v[0]).map(v => v[1]);
+  return [...mischen(saison), ...mischen(offen.filter(p => !saison.includes(p)))].slice(0, GS_RUNDE);
+}
+
+let _gs = null;
+function gsStart(anlass) {
+  if (typeof _saisondaten === 'undefined' || !_saisondaten || !PI_IDS?.size) { setTimeout(() => gsStart(anlass), 400); return; }
+  const karten = _gsAuswahl();
+  if (!karten.length) { _showToast('Du hast schon alle Lebensmittel bewertet 👌'); return; }
+  _gs = { karten, i: 0, anlass };
+  document.getElementById('gs-modal')?.remove();
+  const ov = document.createElement('div');
+  ov.className = 'center-modal';
+  ov.id = 'gs-modal';
+  ov.innerHTML = `<div class="center-modal-card gs-card-wrap" role="dialog" aria-modal="true" aria-labelledby="gs-h" onclick="event.stopPropagation()"></div>`;
+  ov.addEventListener('click', gsSchliessen);
+  document.body.appendChild(ov);
+  requestAnimationFrame(() => ov.classList.add('open'));
+  _gsRender();
+}
+
+function _gsRender() {
+  const wrap = document.querySelector('#gs-modal .gs-card-wrap');
+  if (!wrap || !_gs) return;
+  if (_gs.i >= _gs.karten.length) {
+    wrap.innerHTML = `
+      <h2 class="center-modal-title" id="gs-h">Danke!</h2>
+      <p class="kb-info-text">Deine Rezeptvorschläge richten sich jetzt nach deinem Geschmack. Ändern kannst du das jederzeit in den Einstellungen.</p>
+      <button class="btn-primary gs-fertig" onclick="gsSchliessen()">Fertig</button>`;
+    return;
+  }
+  const p = _gs.karten[_gs.i];
+  wrap.innerHTML = `
+    <div class="gs-head">
+      <h2 class="center-modal-title" id="gs-h">${_gs.anlass === 'onboarding' ? 'Was magst du?' : 'Geschmacks-Check'}</h2>
+      <button class="center-modal-close" onclick="gsSchliessen()" aria-label="Schließen"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" width="18" height="18" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg></button>
+    </div>
+    <p class="gs-sub">${_gs.i + 1} von ${_gs.karten.length} · nach links: mag ich nicht, nach rechts: mag ich</p>
+    <div class="gs-karte" id="gs-karte">
+      <div class="gs-icon">${produktIcon(p.id, 'gs-pi') || _getProduktEmoji(p)}</div>
+      <div class="gs-name">${_gmEsc(p.name)}</div>
+    </div>
+    <div class="gs-buttons">
+      <button class="gs-btn gs-btn--nein" onclick="gsAntwort(-1)">👎 Mag ich nicht</button>
+      <button class="gs-btn gs-btn--egal" onclick="gsAntwort(0)">Egal</button>
+      <button class="gs-btn gs-btn--ja" onclick="gsAntwort(1)">👍 Mag ich</button>
+    </div>`;
+  _gsSwipe(document.getElementById('gs-karte'));
+}
+
+function _gsSwipe(el) {
+  if (!el) return;
+  let x0 = null, dx = 0;
+  el.addEventListener('pointerdown', e => { x0 = e.clientX; dx = 0; el.setPointerCapture(e.pointerId); el.style.transition = 'none'; });
+  el.addEventListener('pointermove', e => {
+    if (x0 == null) return;
+    dx = e.clientX - x0;
+    el.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`;
+    el.classList.toggle('is-ja', dx > 40); el.classList.toggle('is-nein', dx < -40);
+  });
+  const ende = () => {
+    if (x0 == null) return;
+    x0 = null; el.style.transition = '';
+    if (Math.abs(dx) > 90) gsAntwort(dx > 0 ? 1 : -1);
+    else { el.style.transform = ''; el.classList.remove('is-ja', 'is-nein'); }
+  };
+  el.addEventListener('pointerup', ende); el.addEventListener('pointercancel', ende);
+}
+
+function gsAntwort(wert) {
+  if (!_gs) return;
+  const p = _gs.karten[_gs.i];
+  const g = gsLoad();
+  g.produkte[p.id] = wert;
+  gsSave(g);
+  _gs.i += 1;
+  _gsRender();
+}
+
+function gsSchliessen() {
+  const ov = document.getElementById('gs-modal');
+  if (_gs && _gs.i > 0) {
+    const g = gsLoad();
+    const w = _kbIsoWoche().key;
+    if (!g.runden.includes(w)) { g.runden.push(w); g.runden = g.runden.slice(-30); gsSave(g); }
+  }
+  _gs = null;
+  if (ov) { ov.classList.remove('open'); setTimeout(() => ov.remove(), 180); }
+  if (document.getElementById('pane-kochbuch')) kbRenderKochbuch();
+  if (document.getElementById('kb-home-suggestion')) kbRenderHomeSuggestion();
+  if (document.getElementById('gs-settings')) gsRenderEinstellungen();
+}
+
+// Hinweiskarte im Kochbuch, solange der Check dieser Woche fehlt
+function gsRenderHinweis() {
+  const el = document.getElementById('gs-hinweis');
+  if (!el) return;
+  const g = gsLoad();
+  const offen = !g.runden.includes(_kbIsoWoche().key) && _gsAuswahl().length > 0;
+  el.innerHTML = offen ? `
+    <div class="card gs-hinweis-card">
+      <div class="gs-hinweis-text"><strong>Geschmacks-Check der Woche</strong><br>Bewerte ${GS_RUNDE} Lebensmittel, die gerade Saison haben – dann passen deine Vorschläge besser.</div>
+      <button class="home-more-btn" onclick="gsStart('woche')">Los geht's</button>
+    </div>` : '';
+}
+
+/* ── 👍/👎 nach dem Kochen ── */
+function gsFrageNachKochen(r) {
+  document.getElementById('gs-rate')?.remove();
+  const ov = document.createElement('div');
+  ov.className = 'center-modal';
+  ov.id = 'gs-rate';
+  ov.innerHTML = `
+    <div class="center-modal-card" role="dialog" aria-modal="true" aria-labelledby="gs-rate-h" onclick="event.stopPropagation()">
+      <h2 class="center-modal-title" id="gs-rate-h">Wie hat's geschmeckt?</h2>
+      <p class="kb-info-text">${_gmEsc(r.titel)}</p>
+      <div class="gs-buttons gs-buttons--2">
+        <button class="gs-btn gs-btn--nein" onclick="gsRezeptBewerten('${r.id}', -1)">👎 Nicht so</button>
+        <button class="gs-btn gs-btn--ja" onclick="gsRezeptBewerten('${r.id}', 1)">👍 Lecker</button>
+      </div>
+      <button class="gm-link-btn gs-skip" onclick="gsRezeptBewerten(null, 0)">Überspringen</button>
+    </div>`;
+  ov.addEventListener('click', () => gsRezeptBewerten(null, 0));
+  document.body.appendChild(ov);
+  requestAnimationFrame(() => ov.classList.add('open'));
+}
+function gsRezeptBewerten(id, wert) {
+  const r = id && kbFind(id);
+  if (r && wert) { gsLernen(r, wert * 0.5); _showToast(wert > 0 ? 'Gemerkt – davon gibt es mehr 👍' : 'Gemerkt – kommt seltener 👎'); }
+  const ov = document.getElementById('gs-rate');
+  if (ov) { ov.classList.remove('open'); setTimeout(() => ov.remove(), 180); }
+}
+
+/* ── Geschmacksprofil in den Einstellungen ── */
+function gsRenderEinstellungen() {
+  const el = document.getElementById('gs-settings');
+  if (!el) return;
+  const g = gsLoad();
+  const chip = (pid, w) => `<button class="gs-chip gs-chip--${w > 0 ? 'ja' : 'nein'}" onclick="gsVergessen('${pid}')" aria-label="${_gmEsc(_gsProduktName(pid))} entfernen">${w > 0 ? '👍' : '👎'} ${_gmEsc(_gsProduktName(pid))} <span aria-hidden="true">×</span></button>`;
+  const ja = Object.keys(g.produkte).filter(pid => g.produkte[pid] === 1);
+  const nein = Object.keys(g.produkte).filter(pid => g.produkte[pid] === -1);
+  const bew = Object.values(g.bewertet);
+  el.innerHTML = `
+    ${ja.length || nein.length ? `<div class="gs-chips">${ja.map(pid => chip(pid, 1)).join('')}${nein.map(pid => chip(pid, -1)).join('')}</div>`
+      : '<p class="sub">Noch nichts bewertet.</p>'}
+    ${bew.length ? `<p class="sub gs-gelernt">Aus ${bew.length} bewerteten Rezepten gelernt (${bew.filter(v => v > 0).length} 👍, ${bew.filter(v => v < 0).length} 👎).</p>` : ''}
+    <button class="home-more-btn" onclick="gsStart('einstellungen')">Weitere Lebensmittel bewerten</button>`;
+}
+function gsVergessen(pid) {
+  const g = gsLoad();
+  delete g.produkte[pid];
+  gsSave(g);
+  gsRenderEinstellungen();
 }
 
 /* ───────────── Premium (Abo) ─────────────
@@ -2133,7 +2452,7 @@ function kbFoodRecipesHtml(produktId) {
     <div class="card">
       <div class="detail-card-label">Rezepte aus dem Kochbuch</div>
       <div class="gm-scan-recipe-row">
-        ${treffer.map(r => `<button class="gm-scan-recipe" onclick="kbOpenRecipe('${r.id}', 'season')"><span>${r.emoji || '🍽️'}</span>${_gmEsc(r.titel)}</button>`).join('')}
+        ${treffer.map(r => `<button class="gm-scan-recipe" onclick="kbOpenRecipe('${r.id}', 'season')"><span>${kbRezeptIcon(r)}</span>${_gmEsc(r.titel)}</button>`).join('')}
       </div>
     </div>`;
 }
@@ -2199,7 +2518,7 @@ function _kbRecipeBodyHtml(r, info, inOverlay) {
     return `
       <li class="kb-ing"${klick}>
         <span class="kb-ing-amount">${_gmEsc(menge)}</span>
-        <span class="kb-ing-name">${z.produktId && typeof produktIcon === 'function' ? produktIcon(z.produktId, 'pi-ing') : ''}${_gmEsc(z.name)}${z.hinweis ? `<small class="kb-ing-note">${_gmEsc(z.hinweis)}</small>` : ''}</span>
+        <span class="kb-ing-name">${(z.produktId && produktIcon(z.produktId, 'pi-ing')) || tierIcon(z.name, 'pi-ing')}${_gmEsc(z.name)}${z.hinweis ? `<small class="kb-ing-note">${_gmEsc(z.hinweis)}</small>` : ''}</span>
         ${ampelBadge(z.ampel)}
       </li>`;
   }).join('');
@@ -2209,12 +2528,12 @@ function _kbRecipeBodyHtml(r, info, inOverlay) {
   const pts = 10 + (info.status.key === 'saison' ? 5 : 0);
 
   return `
-      <div class="kb-hero kb-thumb--${info.status.key}${inOverlay ? ' kb-hero--sm' : ''}">${r.emoji || '🍽️'}${r.bild ? `<img class="kb-hero-img" src="${_gmEsc(r.bild)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>
+      <div class="kb-hero kb-thumb--${info.status.key}${inOverlay ? ' kb-hero--sm' : ''}">${kbRezeptIcon(r)}${r.bild ? `<img class="kb-hero-img" src="${_gmEsc(r.bild)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>
       <h1 class="kb-detail-title">${_gmEsc(r.titel)}</h1>
       ${r.beschreibung ? `<p class="sub">${_gmEsc(r.beschreibung)}</p>` : ''}
       <div class="kb-chip-row">
         ${r.zeit ? `<span class="kb-chip">⏱️ ${r.zeit} Min.</span>` : ''}
-        ${r.lizenz?.sprache === 'en' ? '<span class="kb-chip kb-chip-lang">EN · auf Englisch</span>' : ''}
+        ${r.lizenz?.sprache === 'en' ? `<span class="kb-chip kb-chip-lang">EN · auf Englisch</span>` : ''}
         ${(r.tags || []).includes('vegan') ? '<span class="kb-chip">🌱 vegan</span>' : (r.tags || []).includes('vegetarisch') ? '<span class="kb-chip">🥕 vegetarisch</span>' : ''}
         <span class="kb-chip kb-season--${info.status.key}">${info.status.dot} ${info.status.label}</span>
       </div>
@@ -2329,6 +2648,11 @@ function kbMarkCooked(id) {
   }
   gmCheckProgress();
   _kbRerender();
+  // Erst fragen, wenn Punkte-/Abzeichen-Meldungen durch sind (höchstens 8 s warten)
+  const start = Date.now();
+  const warten = () => (document.getElementById('gk-toast') && Date.now() - start < 8000)
+    ? setTimeout(warten, 300) : gsFrageNachKochen(r);
+  setTimeout(warten, 600);
 }
 
 /* ───────────── Importierte Rezepte im Kochbuch speichern ───────────── */
@@ -3108,10 +3432,11 @@ function _kbFinish(r) {
    Symbol (#pi-<id>). Die Datei wird einmal geladen und in die Seite eingefügt;
    angezeigt wird ein Icon über <svg><use href="#pi-<id>"></svg>.
    ══════════════════════════════════════════════════════════════════ */
-const PI_IDS = new Set(["apfel", "birne", "quitte", "aprikose", "kirsche", "mirabelle", "pfirsich", "pflaume", "brombeere", "erdbeere", "heidelbeere", "himbeere", "johannisbeere", "stachelbeere", "tafeltraube", "eisbergsalat", "endiviensalat", "feldsalat", "kopfsalat", "radicchio", "romanasalat", "rucola", "blumenkohl", "brokkoli", "chinakohl", "gruenkohl", "rosenkohl", "rotkohl", "spitzkohl", "weisskohl", "wirsing", "kohlrabi", "moehre", "pastinake", "rote_bete", "sellerie_knolle", "radieschen", "rettich", "kartoffel", "zwiebel", "lauch", "gurke", "kuerbis", "tomate", "zucchini", "zuckermais", "paprika", "aubergine", "bohne", "erbse", "champignon", "fenchel", "mangold", "rhabarber", "sellerie_stange", "spargel", "spinat", "orange", "limette", "mango", "schwarzwurzel", "steckruebe", "butterruebe", "topinambur", "zuckerschote", "fruehlingszwiebel", "avocado", "banane", "ananas", "kiwi", "grapefruit", "nektarine", "wassermelone", "melone", "feige", "kaki", "granatapfel", "passionsfrucht", "papaya", "physalis", "cranberry", "dattel", "cherimoya", "sauerkirsche", "kaktusfeige", "litchi", "pitahaya", "eberesche", "hagebutte", "holunderbeere", "sanddorn", "schlehe", "preiselbeere", "kornelkirsche", "artischocke", "chicoree", "kichererbse", "kiwano", "loewenzahn", "maniok", "okra", "pak_choi", "portulak", "schalotte", "wasserspinat", "batavia_salat", "eichblattsalat", "lollo_rosso", "herbstruebe", "mairuebe", "teltower_ruebchen", "gartenkresse", "brunnenkresse", "kerbelruebe", "zitrone", "mandarine", "suesskartoffel", "knoblauch", "wurzelpetersilie"]);
+const PI_IDS = new Set(["apfel", "birne", "quitte", "aprikose", "kirsche", "mirabelle", "pfirsich", "pflaume", "brombeere", "erdbeere", "heidelbeere", "himbeere", "johannisbeere", "stachelbeere", "tafeltraube", "eisbergsalat", "endiviensalat", "feldsalat", "kopfsalat", "radicchio", "romanasalat", "rucola", "blumenkohl", "brokkoli", "chinakohl", "gruenkohl", "rosenkohl", "rotkohl", "spitzkohl", "weisskohl", "wirsing", "kohlrabi", "moehre", "pastinake", "rote_bete", "sellerie_knolle", "radieschen", "rettich", "kartoffel", "zwiebel", "lauch", "gurke", "kuerbis", "tomate", "zucchini", "zuckermais", "paprika", "aubergine", "bohne", "erbse", "champignon", "fenchel", "mangold", "rhabarber", "sellerie_stange", "spargel", "spinat", "orange", "limette", "mango", "schwarzwurzel", "steckruebe", "butterruebe", "topinambur", "zuckerschote", "fruehlingszwiebel", "avocado", "banane", "ananas", "kiwi", "grapefruit", "nektarine", "wassermelone", "melone", "feige", "kaki", "granatapfel", "passionsfrucht", "papaya", "physalis", "cranberry", "dattel", "cherimoya", "sauerkirsche", "kaktusfeige", "litchi", "pitahaya", "eberesche", "hagebutte", "holunderbeere", "sanddorn", "schlehe", "preiselbeere", "kornelkirsche", "artischocke", "chicoree", "kichererbse", "kiwano", "loewenzahn", "maniok", "okra", "pak_choi", "portulak", "schalotte", "wasserspinat", "batavia_salat", "eichblattsalat", "lollo_rosso", "herbstruebe", "mairuebe", "teltower_ruebchen", "gartenkresse", "brunnenkresse", "kerbelruebe", "zitrone", "mandarine", "suesskartoffel", "knoblauch", "wurzelpetersilie",
+  "petersilie", "basilikum", "schnittlauch", "dill", "rosmarin", "thymian", "salbei", "oregano", "minze", "melisse", "koriander", "baerlauch", "bohnenkraut", "sauerampfer"]);
 
 (function piLoadSprite() {
-  fetch('produkt-icons.svg?v=20261119a')
+  fetch('produkt-icons.svg?v=20261216b')
     .then(r => r.ok ? r.text() : Promise.reject(r.status))
     .then(t => {
       if (typeof _stripDevServerInjection === 'function') t = _stripDevServerInjection(t);
@@ -3126,6 +3451,84 @@ const PI_IDS = new Set(["apfel", "birne", "quitte", "aprikose", "kirsche", "mira
 function produktIcon(id, cls) {
   if (!id || !PI_IDS.has(id)) return '';
   return `<svg class="pi${cls ? ' ' + cls : ''}" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pi-${id}"></use></svg>`;
+}
+
+function _piSvg(symbol, cls) {
+  return `<svg class="pi${cls ? ' ' + cls : ''}" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pi-${symbol}"></use></svg>`;
+}
+
+// Milchprodukte, Eier, Fleisch, Wurst und Fisch: Symbol nach Stichwort im Namen (Reihenfolge zählt)
+const _TIER_ICONS = [
+  ['garnelen', /(garnele|shrimp|scampi|gambas|krabben)/],
+  ['lachs', /lachs/],
+  ['thunfisch', /thunfisch/],
+  ['fisch', /(fisch|forelle|kabeljau|hering|dorsch|makrele|sardine|sardelle|zander|karpfen|scholle|pangasius|matjes|barsch|heilbutt|rotbarsch|seehecht)/],
+  ['speck', /(speck|bacon|pancetta)/],
+  ['schinken', /(schinken|prosciutto)/],
+  ['wurst', /(wurst|würstchen|salami|chorizo|wiener|frankfurter|kabanos|kabanossi|cabanossi|\bmett\b)/],
+  ['hackfleisch', /(hackfleisch|\bhack\b|gehacktes|hackepeter)/],
+  ['pute', /(pute|truthahn)/],
+  ['haehnchen', /(hähnchen|haehnchen|hühnchen|huhn\b|hühnerbrust|chicken|geflügel|hendl)/],
+  ['lamm', /lamm/],
+  ['rind', /(rind|steak|beef|kalb|tafelspitz)/],
+  ['schwein', /(schwein|kotelett|nacken|kassler|schnitzel)/],
+  ['mozzarella', /(mozzarella|burrata)/],
+  ['feta', /(feta|schafskäse|hirtenkäse|halloumi)/],
+  ['quark', /(quark|frischkäse|skyr|hüttenkäse)/],
+  ['kaese', /(käse|kaese|gouda|emmentaler|parmesan|cheddar|camembert|brie\b|pecorino|grana padano|raclette)/],
+  ['butter', /butter(?!milch|rübe|bohne|keks|kuchen)/],
+  ['sahne', /(sahne|schmand|crème fra|creme fra)/],
+  ['joghurt', /(joghurt|jogurt|kefir)/],
+  ['milch', /(?<!kokos)milch(?!schokolade|reis|brötchen)/],
+  ['ei', /(\beier?\b|eigelb|eiweiß|eiweiss)/],
+];
+function tierIcon(name, cls) {
+  const t = String(name || '').toLowerCase();
+  if (!t) return '';
+  const treffer = _TIER_ICONS.find(([, re]) => re.test(t));
+  return treffer ? _piSvg('t-' + treffer[0], cls) : '';
+}
+
+// Gerichte: Symbol nach Stichwort im Titel, sonst nach Rezepttyp
+const _GERICHT_ICONS = [
+  ['glas', /(smoothie|punsch|glühwein|limonade|lassi|milchshake|bowle|eistee|kakao\b|\btee\b)/],
+  ['glas_vorrat', /(marmelade|konfitüre|gelee|chutney|eingemacht|eingelegt|pickle|kompott|sirup)/],
+  ['plaetzchen', /(plätzchen|kekse?\b|cookie|lebkuchen|makrone|zimtstern|spekulatius|kipferl|shortbread|biscotti|printen)/],
+  ['pfannkuchen', /(pfannkuchen|pancake|crêpe|crepe|waffel|eierkuchen|kaiserschmarrn|palatschinke|blini)/],
+  ['kuchen', /(kuchen|torte|muffin|brownie|cake|strudel|crumble|stollen|gugelhupf|schnecken|dampfnudel|krapfen|berliner|tarte tatin)/],
+  ['pizza', /(pizza|flammkuchen)/],
+  ['burger', /(burger|bratling|frikadelle|bulette|falafel)/],
+  ['quiche', /(quiche|tarte|wähe|zwiebelkuchen)/],
+  ['auflauf', /(auflauf|gratin|lasagne|moussaka|überbacken)/],
+  ['pasta', /(nudel|pasta|spaghetti|penne|tagliatelle|farfalle|maultasche|ravioli|tortellini|gnocchi|spätzle|makkaroni|fusilli|linguine|bolognese|carbonara)/],
+  ['knoedel', /(knödel|klöße|kloß)/],
+  ['reis', /(reis\b|risotto|paella|pilaw|pilaf|biryani|jambalaya|\brice\b)/],
+  ['curry', /(curry|\bdal\b|dhal|masala|korma|sambar|tikka)/],
+  ['eintopf', /(eintopf|gulasch|chili|ragout|\bstew\b|bigos|frikassee|schmortopf)/],
+  ['suppe', /(suppe|soup|gazpacho|borschtsch|minestrone)/],
+  ['salat', /(salat|salad|insalata|\bbowl\b)/],
+  ['muesli', /(müsli|muesli|porridge|haferbrei|granola|overnight|grießbrei|milchreis)/],
+  ['dessert', /(mousse|pudding|crème brûlée|creme brulee|panna cotta|tiramisu|parfait|\beis\b|sorbet|grütze|trifle|dessert|creme\b)/],
+  ['aufstrich', /(aufstrich|\bdip\b|hummus|pesto|spread|salsa|guacamole|tzatziki|pâté|\bpate\b|obatzda)/],
+  ['brot', /(brot|brötchen|bread|baguette|zopf|chapati|fladen|focaccia|toast|sandwich)/],
+  ['fischgericht', /(fisch|lachs|hering|forelle|kabeljau|thunfisch|garnele|zander|scholle|matjes)/],
+  ['fleischgericht', /(schnitzel|braten|steak|kotelett|rouladen|hähnchen|huhn|ente\b|gans|lamm|rind|schwein|wurst|leber|geschnetzeltes)/],
+  ['pfanne', /(pfanne|\bwok\b|gebraten|bratkartoffel|rösti|kartoffelpuffer|gemüse)/],
+  ['beilage', /(kartoffeln|püree|stampf|pommes)/],
+];
+const _GERICHT_TYP = { hauptgericht: 'teller', suppe: 'suppe', salat: 'salat', fruehstueck: 'muesli', dessert: 'dessert', beilage: 'beilage', snack: 'brot' };
+function kbRezeptSymbol(r) {
+  if (!r) return 'teller';
+  if (r._symbol) return r._symbol;
+  const t = String(r.titel || '').toLowerCase();
+  // Herzhafter Strudel ist kein Kuchen
+  if (/strudel/.test(t)) return (r._symbol = r.typ === 'dessert' ? 'kuchen' : 'quiche');
+  const treffer = _GERICHT_ICONS.find(([, re]) => re.test(t));
+  r._symbol = treffer ? treffer[0] : (_GERICHT_TYP[r.typ] || 'teller');
+  return r._symbol;
+}
+function kbRezeptIcon(r, cls) {
+  return _piSvg('g-' + kbRezeptSymbol(r), cls);
 }
 
 // Überall, wo app.js bisher das Emoji eines Produkts zeigt, erscheint jetzt das eigene Icon.
@@ -3588,6 +3991,7 @@ function scanSchedulePendingRefresh(result, versuch = 0) {
       const inp = document.getElementById('edit-plz');
       if (inp) inp.value = localStorage.getItem('gruenkorb-plz') || '';
       document.getElementById('premium-toggle')?.classList.toggle('on', kbIstPremium());
+      gsRenderEinstellungen();
       return r;
     };
   }
@@ -3616,28 +4020,28 @@ function scanSchedulePendingRefresh(result, versuch = 0) {
    4. Saisonkalender (frisches Obst & Gemüse), 5. Lebensmitteldaten (Milch, Eier, Fleisch, Fisch).
    ══════════════════════════════════════════════════════════════════ */
 const LIST_KATEGORIEN = [
-  { key: 'obst_gemuese', name: 'Obst & Gemüse',            icon: '🥦',
+  { key: 'obst_gemuese', name: 'Obst & Gemüse',            get icon() { return produktIcon('brokkoli') || '🥦'; },
     re: /\b(ingwer|petersilie|basilikum|schnittlauch|dill|koriander frisch|rosmarin frisch|kräuter frisch|frische kräuter|sprossen|pilze)\b/,
     off: /^(fruits|vegetables|fresh-vegetables|fresh-fruits|fruits-and-vegetables-based-foods|fresh-plant-based-foods|mushrooms|fresh-herbs)$/ },
-  { key: 'brot', name: 'Brot & Backwaren',                  icon: '🥖',
+  { key: 'brot', name: 'Brot & Backwaren',                  get icon() { return _piSvg('g-brot'); },
     re: /(brot|brötchen|broetchen|toast|baguette|croissant|brezel|knäcke|semmel|ciabatta|tortilla|wraps?\b|fladenbrot|zwieback)/,
     off: /^(breads|bakery-products|viennoiseries|crispbreads|sliced-breads|wraps)$/ },
-  { key: 'kuehl', name: 'Kühlregal: Milch, Käse & Eier',     icon: '🧀',
+  { key: 'kuehl', name: 'Kühlregal: Milch, Käse & Eier',     get icon() { return _piSvg('t-kaese'); },
     re: /(milch(?!schokolade|reis)|joghurt|jogurt|quark|käse|kaese|butter(?!rübe|milch)|sahne|schmand|crème fra|creme fra|mozzarella|feta|halloumi|skyr|kefir|margarine|\beier?\b|haferdrink|sojadrink|mandeldrink|tofu|hummus|frischkäse)/,
     off: /^(dairies|milks|cheeses|yogurts|eggs|butters|creams|plant-based-milk-alternatives|dairy-substitutes|margarines|tofus|fermented-milk-products)$/ },
-  { key: 'fleisch', name: 'Fleisch, Wurst & Fisch',          icon: '🥩',
+  { key: 'fleisch', name: 'Fleisch, Wurst & Fisch',          get icon() { return _piSvg('t-rind'); },
     re: /(fleisch|hähnchen|haehnchen|hühnchen|huhn|pute|rind|schwein|hackfleisch|\bhack\b|wurst|würstchen|salami|schinken|speck|bacon|lachs|thunfisch|fisch|garnelen|forelle|kabeljau|hering)/,
     off: /^(meats|poultries|sausages|hams|fishes|seafood|smoked-fishes|meat-alternatives)$/ },
-  { key: 'vorrat', name: 'Nudeln, Reis & Konserven',         icon: '🍝',
+  { key: 'vorrat', name: 'Nudeln, Reis & Konserven',         get icon() { return _piSvg('g-pasta'); },
     re: /(nudel|pasta|spaghetti|penne|fusilli|lasagne|reis\b|basmati|couscous|bulgur|quinoa|linsen|kichererbsen|kidneybohnen|bohnen in|dose\b|konserve|passiert|tomatenmark|gehackte tomaten|mehl|grieß|brühe|bouillon|polenta|gnocchi)/,
     off: /^(pastas|rices|canned-foods|legumes|flours|cereal-grains|soups|broths|canned-vegetables|tomato-sauces)$/ },
-  { key: 'fruehstueck', name: 'Frühstück & Süßes',          icon: '🥣',
+  { key: 'fruehstueck', name: 'Frühstück & Süßes',          get icon() { return _piSvg('g-muesli'); },
     re: /(müsli|muesli|haferflocken|cornflakes|granola|marmelade|konfitüre|honig|nutella|aufstrich|schokolade|schoko|kekse?\b|chips|gummibär|süßigkeit|süßwaren|kuchen|riegel|nüsse|nuss\b|mandeln|kerne\b|rosinen|trockenobst|popcorn)/,
     off: /^(breakfasts|breakfast-cereals|spreads|sweet-spreads|jams|honeys|chocolates|biscuits|snacks|sweet-snacks|salty-snacks|confectioneries|nuts|dried-fruits|cakes)$/ },
   { key: 'gewuerze', name: 'Gewürze, Öle & Backzutaten',     icon: '🧂',
     re: /(\bsalz\b|\bpfeffer\b|gewürz|pulver|curry|zimt|oregano|kurkuma|\böl\b|olivenöl|rapsöl|sonnenblumenöl|essig|zucker|backpulver|hefe|vanille|senf|ketchup|mayo|soße|sauce|sojasoße|tahin|kokosmilch|speisestärke)/,
     off: /^(condiments|sauces|spices|herbs-and-spices|oils|vegetable-oils|vinegars|sugars|baking-aids|salts|mustards|ketchup)$/ },
-  { key: 'getraenke', name: 'Getränke, Tee & Kaffee',        icon: '🧃',
+  { key: 'getraenke', name: 'Getränke, Tee & Kaffee',        get icon() { return _piSvg('g-glas'); },
     re: /(wasser|saft\b|säfte|schorle|limo|cola|bier|wein|sekt|\btee\b|tee$|teebeutel|kräutertee|kaffee|espresso|kakao|smoothie|sirup|eistee)/,
     off: /^(beverages|teas|herbal-teas|coffees|waters|juices|sodas|alcoholic-beverages|plant-based-beverages|hot-beverages)$/ },
   { key: 'tk', name: 'Tiefkühl',                             icon: '❄️',

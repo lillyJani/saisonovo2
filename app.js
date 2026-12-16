@@ -292,7 +292,7 @@ function startApp(skipChallenges) {
   const selectedChallengeIds = skipChallenges ? [] : Array.from(document.querySelectorAll('#onboard-challenge-options .challenge-option.selected'))
     .map(el => el.dataset.challengeId);
 
-  const allergien = Array.from(document.querySelectorAll('#edit-allergen-pills .auswahl.aktiv')).map(p => p.dataset.code);
+  const allergien = Array.from(document.querySelectorAll('#ob-allergen-pills .auswahl.aktiv')).map(p => p.dataset.code);
 
   const profileData = {
     avatar,
@@ -317,6 +317,8 @@ function startApp(skipChallenges) {
   document.querySelectorAll('.onboard-step').forEach(s => s.classList.remove('active'));
   app.classList.remove('onboarding');
   showScreen('home');
+  // Direkt danach: kurzer Geschmacks-Check, damit die ersten Vorschläge schon passen
+  if (typeof gsStart === 'function') setTimeout(() => gsStart('onboarding'), 900);
 }
 
 async function showScreen(name) {
@@ -444,7 +446,7 @@ function _buildAutocompleteItems(query) {
       for (const p of kat) {
         const pn = _deUmlaut(p.name.toLowerCase());
         if (pn.startsWith(qu) || p.name.toLowerCase().startsWith(q)) {
-          add(p.name, p.emoji || '🛒', 'ern');
+          add(p.name, (typeof tierIcon === 'function' && tierIcon(p.name)) || p.emoji || '🛒', 'ern');
         }
       }
     }
@@ -454,7 +456,7 @@ function _buildAutocompleteItems(query) {
           const an = _deUmlaut(alias.toLowerCase());
           if (an.startsWith(qu)) {
             // show canonical product name, not alias
-            add(p.name, p.emoji || '🛒', 'ern');
+            add(p.name, (typeof tierIcon === 'function' && tierIcon(p.name)) || p.emoji || '🛒', 'ern');
           }
         }
       }
@@ -550,7 +552,7 @@ function renderList() {
     const ernProdukt = !produkt ? _matchErnaehrung(item.text) : null;
     const emoji = produkt
       ? (_getProduktEmoji(produkt))
-      : (ernProdukt?.emoji || item.scan?.emoji || (typeof listKategorieIcon === 'function' ? listKategorieIcon(item) : '🛒'));
+      : ((typeof tierIcon === 'function' && tierIcon(item.text)) || ernProdukt?.emoji || item.scan?.emoji || (typeof listKategorieIcon === 'function' ? listKategorieIcon(item) : '🛒'));
 
     // Saison-Ampel: farbiger Punkt vor dem Namen (wie im Kochbuch) + kurzer Text darunter
     let badge = '';
@@ -624,7 +626,7 @@ function showListItemDetails(itemId) {
   const ernProdukt = !produkt ? _matchErnaehrung(item.text) : null;
   const emoji = produkt
     ? (_getProduktEmoji(produkt))
-    : (ernProdukt?.emoji || item.scan?.emoji || '🛒');
+    : ((typeof tierIcon === 'function' && tierIcon(item.text)) || ernProdukt?.emoji || item.scan?.emoji || '🛒');
 
   if (!produkt) {
     const fuzzy = _fuzzyMatch(item.text);
@@ -680,7 +682,7 @@ function showListItemDetails(itemId) {
   const alternativen = _findeAlternativen(produkt.id);
   const alternativenHtml = alternativen.length ? `
     <div class="card">
-      <div class="detail-card-label">Gerade in Saison (${produkt.kategorie.replace(/_/g,' ')})</div>
+      <div class="detail-card-label">Gerade in Saison (${_katName(produkt.kategorie)})</div>
       ${alternativen.map(a => `
         <div class="detail-land-row" onclick="showFoodDetails('${a.id}')" style="cursor:pointer">
           <span class="detail-land-dot">${_getProduktEmoji(a)}</span>
@@ -703,7 +705,7 @@ function showListItemDetails(itemId) {
         <div style="font-size:56px">${emoji}</div>
         <div>
           <h1 style="margin-bottom:4px">${produkt.name}</h1>
-          <div style="font-size:var(--t-sm);color:var(--muted)">${produkt.kategorie.replace(/_/g, ' ')}</div>
+          <div style="font-size:var(--t-sm);color:var(--muted)">${_katName(produkt.kategorie)}</div>
           ${hasAmount ? `<div style="font-size:12px;color:var(--green-mid);margin-top:3px">Rezeptmenge: ${_fmtAmount(item.amount)} ${item.unit || ''}</div>` : ''}
         </div>
       </div>
@@ -911,11 +913,16 @@ function filterSeason(q) {
   });
 }
 
+// Kategorienamen lesbar machen (Kohlgemuese → Kohlgemüse, Exotische_Fruechte → Exotische Früchte)
+function _katName(k) {
+  return String(k || '').replace(/_/g, ' ').replace(/ue/g, 'ü').replace(/ae/g, 'ä').replace(/oe/g, 'ö').replace(/Ue/g, 'Ü');
+}
+
 // Quellen für die Saisonangaben eines Lebensmittels: aus den Hinweisen in saisondaten3.json erkannt.
 const _SAISON_QUELLEN = [
   [/verbraucherzentrale/i, 'Verbraucherzentrale-Saisonkalender'],
   [/\bNABU\b/, 'NABU-Saisonkalender'],
-  [/BZfE/, 'BZfE-Saisonkalender'],
+  [/BZfE/, 'BZfE (Bundeszentrum für Ernährung)'],
   [/lebensmittellexikon/i, 'lebensmittellexikon.de'],
   [/regional-saisonal/i, 'regional-saisonal.de'],
   [/\bBLE\b/, 'BLE'],
@@ -953,7 +960,7 @@ function showFoodDetails(produktId) {
   const alternativen2 = _findeAlternativen(produkt.id);
   const alternativenHtml2 = alternativen2.length ? `
     <div class="card">
-      <div class="detail-card-label">Gerade in Saison (${produkt.kategorie.replace(/_/g,' ')})</div>
+      <div class="detail-card-label">Gerade in Saison (${_katName(produkt.kategorie)})</div>
       ${alternativen2.map(a => `
         <div class="detail-land-row" onclick="showFoodDetails('${a.id}')" style="cursor:pointer">
           <span class="detail-land-dot">${_getProduktEmoji(a)}</span>
@@ -969,7 +976,7 @@ function showFoodDetails(produktId) {
         <div style="font-size:56px">${emoji}</div>
         <div>
           <h1 style="margin-bottom:4px">${produkt.name}</h1>
-          <div style="font-size:var(--t-sm);color:var(--muted)">${produkt.kategorie.replace(/_/g, ' ')}</div>
+          <div style="font-size:var(--t-sm);color:var(--muted)">${_katName(produkt.kategorie)}</div>
         </div>
       </div>
 
@@ -2355,7 +2362,7 @@ function _renderScanSaisonExtra(produkt, saisonScore) {
     if (alternativen.length) {
       alternativenHtml = `
         <div class="card detail-insaison-card">
-          <div class="detail-card-label">Gerade in Saison (${produkt.kategorie.replace(/_/g,' ')})</div>
+          <div class="detail-card-label">Gerade in Saison (${_katName(produkt.kategorie)})</div>
           ${alternativen.map(a => `
             <div class="detail-land-row" onclick="showFoodDetails('${a.id}')" style="cursor:pointer">
               <span class="detail-land-dot">${_getProduktEmoji(a)}</span>
@@ -2661,6 +2668,7 @@ const KATEGORIE_EMOJI = {
   'Salate':          '🥬',
   'Huelsenfruechte': '🫘',
   'Sonstiges_Gemuese': '🌿',
+  'Kraeuter':        '🌿',
 };
 
 const PRODUKT_EMOJI = {
