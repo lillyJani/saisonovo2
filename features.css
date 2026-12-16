@@ -2119,3 +2119,34 @@
 .gs-info .month-current::after { bottom: 2px; width: 3px; height: 3px; }
 .gs-info .month-legend { gap: 4px 12px; margin-top: 8px; padding-top: 6px; }
 .gs-info .mleg { font-size: 10px; }
+/* Profilbild-Auswahl (statt Eingabefeld) */
+.avatar-wahl { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: -12px 0 var(--s-xl); }
+.avatar-opt { aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--border); background: var(--surface); font: inherit; font-size: 22px; line-height: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; padding: 0; color: var(--text); overflow: hidden; position: relative; }
+.avatar-opt--initiale { background: var(--green-dark); color: var(--cream); font-weight: 600; font-size: 20px; }
+.avatar-opt.aktiv { border-color: var(--green-dark); box-shadow: 0 0 0 2px var(--green-dark); }
+.avatar-opt--foto svg { width: 22px; height: 22px; color: var(--muted); }
+.avatar-opt--foto span { font-size: 10px; color: var(--muted); margin-top: 1px; }
+.avatar-opt--foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.avatar-opt--foto:has(img) span { display: none; }
+.avatar.hat-foto, .pf-avatar.hat-foto { overflow: hidden; padding: 0; background: var(--border); }
+.avatar.hat-foto img, .pf-avatar.hat-foto img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+:root[data-theme="dark"] .avatar-opt--initiale { background: var(--green-light); color: var(--green-dark); }
+/* Vegane Alternativen in Rezepten und in der Einkaufsliste */
+.kb-vegan-box { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 10px; border-radius: 14px; background: #e7f2dd; border: 0.5px solid #cfe3c0; }
+:root[data-theme="dark"] .kb-vegan-box { background: #22331b; border-color: #34502a; }
+.kb-vegan-text { flex: 1; font-size: var(--t-sm); line-height: 1.4; color: var(--text); }
+.kb-vegan-text strong { display: block; color: var(--green-dark); }
+:root[data-theme="dark"] .kb-vegan-text strong { color: var(--green-light); }
+.kb-vegan-text span { color: var(--muted); font-size: var(--t-xs); }
+.kb-vegan-switch { flex-shrink: 0; width: 48px; height: 28px; border-radius: 999px; border: none; background: #c9cfc2; position: relative; cursor: pointer; padding: 0; transition: background .2s; }
+.kb-vegan-switch span { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); transition: transform .2s; }
+.kb-vegan-switch.an { background: var(--green-dark); }
+.kb-vegan-switch.an span { transform: translateX(20px); }
+.kb-ing-vegan { display: block; font-size: .78em; color: var(--green-mid, #4c7a3a); margin-top: 2px; font-weight: 500; }
+:root[data-theme="dark"] .kb-ing-vegan { color: var(--green-light); }
+.kb-ing--vegan .kb-ing-name { color: var(--green-dark); }
+:root[data-theme="dark"] .kb-ing--vegan .kb-ing-name { color: var(--green-light); }
+.kb-ing-vegan-icon { display: inline-flex; width: 28px; justify-content: center; margin-right: 6px; font-size: 18px; }
+.list-vegan-chip { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; padding: 1px 8px; border-radius: 999px; border: 0.5px solid #cfe3c0; background: #eef6e7; color: var(--green-dark); font: inherit; font-size: 11px; line-height: 1.6; cursor: pointer; }
+.list-item-sub .list-vegan-chip:first-child { margin-left: 0; }
+:root[data-theme="dark"] .list-vegan-chip { background: #22331b; border-color: #34502a; color: var(--green-light); }

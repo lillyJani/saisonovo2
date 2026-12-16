@@ -2116,7 +2116,7 @@ function _gsRender() {
       <h2 class="center-modal-title" id="gs-h">${_gs.anlass === 'onboarding' ? 'Was magst du?' : 'Geschmacks-Check'}</h2>
       <button class="center-modal-close" onclick="gsSchliessen()" aria-label="Schließen"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" width="18" height="18" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg></button>
     </div>
-    <p class="gs-sub">${_gs.i + 1} von ${_gs.karten.length} · rechts ✓ · links ✕ · hoch = egal</p>
+    <p class="gs-sub">${_gs.i + 1} von ${_gs.karten.length}</p>
     <div class="gs-karte" id="gs-karte">
       <div class="gs-stempel gs-stempel--ja" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
       <div class="gs-stempel gs-stempel--nein" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></div>
@@ -2126,7 +2126,11 @@ function _gsRender() {
       ${p.geschmack ? `<div class="gs-geschmack">${_gmEsc(p.geschmack)}</div>` : ''}
       <div class="gs-info">${_gsInfoHtml(p)}</div>
     </div>
-    <button class="gs-egal" onclick="gsAntwort(0)">Egal</button>`;
+    <div class="gs-buttons">
+      <button class="gs-btn gs-btn--nein" onclick="gsAntwort(-1)">👎 Mag ich nicht</button>
+      <button class="gs-btn gs-btn--egal" onclick="gsAntwort(0)">Egal</button>
+      <button class="gs-btn gs-btn--ja" onclick="gsAntwort(1)">👍 Mag ich</button>
+    </div>`;
   const karte = document.getElementById('gs-karte');
   _gsSwipe(karte);
   // Der Info-Knopf soll nicht als Wischen zählen
@@ -2511,7 +2515,7 @@ function kbOvOpen(view, arg, opts) {
     requestAnimationFrame(() => ov.classList.add('open'));
     KB.ov = [];
   }
-  if (view === 'rezept') { KB.detailId = arg; KB.detailPortionen = null; }
+  if (view === 'rezept') { KB.detailId = arg; KB.detailPortionen = null; KB.vegan = null; }
   KB.ov.push({ view, arg, opts: opts || {} });
   kbOvRender();
 }
@@ -2520,7 +2524,7 @@ function kbOvBack() {
   KB.ov.pop();
   if (!KB.ov.length) { kbOvClose(); return; }
   const top = KB.ov[KB.ov.length - 1];
-  if (top.view === 'rezept') { KB.detailId = top.arg; KB.detailPortionen = null; }
+  if (top.view === 'rezept') { KB.detailId = top.arg; KB.detailPortionen = null; KB.vegan = null; }
   kbOvRender();
 }
 
@@ -2668,6 +2672,7 @@ async function kbOpenRecipe(id, fromTab) {
   KB.returnTab = fromTab || activeTab || 'season';
   KB.detailId = id;
   KB.detailPortionen = null;
+  KB.vegan = null;
   if (!_kbDataReady()) { setTimeout(() => kbOpenRecipe(id, fromTab), 300); return; }
   kbRenderDetail();
 }
@@ -2675,6 +2680,96 @@ async function kbOpenRecipe(id, fromTab) {
 function kbCloseDetail() {
   KB.detailId = null;
   showScreen(KB.returnTab || 'season');
+}
+
+/* ───────────── Vegane Alternativen (Rezepte + Einkaufsliste) ─────────────
+   Grundlage sind die Alternativen aus ernaehrung.json; für Rezepte wählen wir je Zutat
+   einen passenden Ersatz (z. B. Parmesan → Hefeflocken statt „veganer Käse“). */
+const _VEGAN_SCHON = /hafer|soja|mandel|kokos|reisdrink|reismilch|pflanz|vegan|margarine|magarine|erdnuss|nussbutter|peanut|almond|kakaobutter|cashew|seidentofu|tofu|lupine|erbsen(drink|milch)|butterkeks|sahnesteif/i;
+function _veganWahl(ernId, name) {
+  const n = name.toLowerCase();
+  switch (ernId) {
+    case 'milch': return /buttermilch/.test(n) ? { name: 'Haferdrink mit etwas Zitronensaft', einkauf: 'Haferdrink' } : { name: 'Haferdrink' };
+    case 'butter': return /schmalz/.test(n) ? { name: 'Kokosöl' } : { name: 'Pflanzenmargarine' };
+    case 'sahne':
+      if (/cr[eè]me|schmand|sauerrahm|saure/.test(n)) return { name: 'pflanzliche Crème fraîche', einkauf: 'Hafer-Crème-fraîche' };
+      if (/schlag/.test(n)) return { name: 'aufschlagbare Pflanzensahne' };
+      return { name: 'Hafer-Kochsahne' };
+    case 'joghurt': return { name: 'Sojajoghurt' };
+    case 'kaese':
+      if (/parmesan|pecorino|grana|hartk|bergk|reibek|gerieben/.test(n)) return { name: 'Hefeflocken', faktor: 0.4, hinweis: 'würzt käsig, sparsamer dosieren' };
+      if (/mozzarella/.test(n)) return { name: 'vegane Mozzarella-Alternative' };
+      if (/feta|schafsk|hirtenk/.test(n)) return { name: 'Tofu', hinweis: 'zerbröselt, mit Salz, Zitrone und Oregano' };
+      return { name: 'veganer Käse' };
+    case 'quark':
+      if (/frischk/.test(n)) return { name: 'veganer Frischkäse' };
+      if (/mascarpone/.test(n)) return { name: 'Cashewcreme' };
+      if (/ricotta/.test(n)) return { name: 'Seidentofu' };
+      return { name: 'Sojaquark' };
+    case 'ei': return { name: 'Leinsamen-Ei', einkauf: 'Leinsamen (geschrotet)', einheit: 'EL', hinweis: 'je Ei 1 EL Leinsamen + 3 EL Wasser, 10 Min. quellen lassen' };
+  }
+  return null;
+}
+function _veganErsatz(name) {
+  if (!name || _VEGAN_SCHON.test(name)) return null;
+  if (/honig/i.test(name)) return { name: 'Agavendicksaft', ernId: null, hinweis: 'oder Ahornsirup' };
+  if (typeof _matchErnaehrung !== 'function' || typeof _ernaehrung === 'undefined' || !_ernaehrung) return null;
+  const kandidaten = ['milchprodukte', 'eier'];
+  const worte = name.toLowerCase().split(/[\s,;()\/+-]+/).filter(Boolean);
+  let treffer = null;
+  for (const w of [name.toLowerCase(), ...worte]) {
+    if (w === 'eis') continue;
+    const m = _matchErnaehrung(w);
+    if (m && !m.vegan && kandidaten.includes(m._kategorie)) { treffer = m; break; }
+  }
+  // zusammengesetzte Wörter wie „Bergkäse“, „Vollmilch“, „Sahnequark“ (Wortende entscheidet, längster Treffer zuerst)
+  if (!treffer) {
+    const aliase = [];
+    for (const k of kandidaten) for (const p of (_ernaehrung[k] || [])) if (!p.vegan) for (const a of p.aliases || []) if (a.length >= 4) aliase.push([a, p]);
+    aliase.sort((x, y) => y[0].length - x[0].length);
+    treffer = aliase.find(([a]) => worte.some(w => w.endsWith(a)))?.[1] || null;
+    if (!treffer && worte.some(w => /^butterschmalz/.test(w))) treffer = _getErnProduktById('butter');
+    if (!treffer && worte.some(w => /^(eigelb|eiweiß|eiweiss|eiklar)$/.test(w))) treffer = _getErnProduktById('ei');
+  }
+  if (!treffer) return null;
+  const wahl = _veganWahl(treffer.id, name);
+  return wahl ? { ...wahl, ernId: treffer.id } : null;
+}
+// Für ein Rezept: gibt es etwas zu ersetzen, und ist der Vegan-Schalter an?
+function _kbVeganInfo(r, info) {
+  const tags = r.tags || [];
+  if (!tags.includes('vegetarisch') || tags.includes('vegan')) return null;
+  const ersatz = info.zutaten.map(z => _veganErsatz(z.name));
+  const anzahl = ersatz.filter(Boolean).length;
+  if (!anzahl) return null;
+  if (KB.vegan == null) {
+    // Wer sich vegan ernährt, bekommt den Ersatz direkt eingesetzt
+    try { KB.vegan = (JSON.parse(localStorage.getItem('gruenkorb-profile') || '{}').diet || []).includes('Veganer'); } catch (e) { KB.vegan = false; }
+  }
+  return { ersatz, anzahl, an: !!KB.vegan };
+}
+function kbVeganUmschalten() {
+  KB.vegan = !KB.vegan;
+  _kbRerender();
+}
+// Einkaufsliste: kleiner Hinweis „🌱 vegan: …“ an tierischen Produkten, öffnet die Alternativen
+function listVeganChip(item) {
+  if (!item || item.done || item.ecoSwap) return '';
+  let alt = _veganErsatz(item.text);
+  let name = alt ? (alt.einkauf || alt.name) : null;
+  if (!name && typeof _matchErnaehrung === 'function') {
+    const m = _matchErnaehrung(item.text);
+    if (m && !m.vegan && !_VEGAN_SCHON.test(item.text)) name = m.alternativen?.vegan?.[0] || null;
+  }
+  if (!name) return '';
+  return `<button class="list-vegan-chip" onclick="event.stopPropagation(); listVeganZeigen(${item.id})">🌱 vegan: ${_gmEsc(name)}</button>`;
+}
+function listVeganZeigen(id) {
+  showListItemDetails(id);
+  setTimeout(() => {
+    const ziel = [...document.querySelectorAll('.detail-card-label')].find(el => /Pflanzliche Alternativen/.test(el.textContent));
+    ziel?.closest('.card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 80);
 }
 
 function kbChangePortions(delta) {
@@ -2713,13 +2808,24 @@ function _kbRecipeBodyHtml(r, info, inOverlay) {
   const ampelBadge = a => a
     ? `<span class="recipe-ing-badge ${{ gruen: 'recipe-ing-badge-gruen', gelb: 'recipe-ing-badge-gelb', rot: 'recipe-ing-badge-rot' }[a]}">${{ gruen: 'In Saison', gelb: 'Bedingt', rot: 'Außer Saison' }[a]}</span>`
     : '';
-  const zutatenHtml = info.zutaten.map(z => {
+  // Vegetarische Rezepte: vegane Alternativen pro Zutat, auf Wunsch direkt eingesetzt
+  const vegan = _kbVeganInfo(r, info);
+  const zutatenHtml = info.zutaten.map((z, i) => {
+    const ers = vegan?.ersatz[i];
+    if (ers && vegan.an) {
+      const m = z.menge != null ? `${_fmtAmount(z.menge * (ers.faktor || 1))} ${ers.einheit ?? z.einheit ?? ''}`.trim() : '';
+      return `
+      <li class="kb-ing kb-ing--vegan">
+        <span class="kb-ing-amount">${_gmEsc(m)}</span>
+        <span class="kb-ing-name"><span class="kb-ing-vegan-icon" aria-hidden="true">🌱</span>${_gmEsc(ers.name)}<small class="kb-ing-note">statt ${_gmEsc(z.name)}${ers.hinweis ? ` · ${_gmEsc(ers.hinweis)}` : ''}</small></span>
+      </li>`;
+    }
     const menge = z.menge != null ? `${_fmtAmount(z.menge)} ${z.einheit || ''}`.trim() : '';
     const klick = z.produktId ? ` onclick="kbOvClose();showFoodDetails('${z.produktId}')" style="cursor:pointer"` : '';
     return `
       <li class="kb-ing"${klick}>
         <span class="kb-ing-amount">${_gmEsc(menge)}</span>
-        <span class="kb-ing-name">${(z.produktId && produktIcon(z.produktId, 'pi-ing')) || tierIcon(z.name, 'pi-ing')}${_gmEsc(z.name)}${z.hinweis ? `<small class="kb-ing-note">${_gmEsc(z.hinweis)}</small>` : ''}</span>
+        <span class="kb-ing-name">${(z.produktId && produktIcon(z.produktId, 'pi-ing')) || tierIcon(z.name, 'pi-ing')}${_gmEsc(z.name)}${z.hinweis ? `<small class="kb-ing-note">${_gmEsc(z.hinweis)}</small>` : ''}${ers ? `<small class="kb-ing-vegan">🌱 vegan: ${_gmEsc(ers.name)}</small>` : ''}</span>
         ${ampelBadge(z.ampel)}
       </li>`;
   }).join('');
@@ -2765,9 +2871,14 @@ function _kbRecipeBodyHtml(r, info, inOverlay) {
           <button onclick="kbChangePortions(1)" aria-label="Mehr Portionen">+</button>
         </div>
       </div>
+      ${vegan ? `
+      <div class="kb-vegan-box">
+        <div class="kb-vegan-text"><strong>🌱 Vegan kochen</strong><span>${vegan.anzahl} ${vegan.anzahl === 1 ? 'Zutat lässt' : 'Zutaten lassen'} sich pflanzlich ersetzen${vegan.an ? ' – Ersatz ist unten eingesetzt' : ''}.</span></div>
+        <button class="kb-vegan-switch${vegan.an ? ' an' : ''}" role="switch" aria-checked="${vegan.an}" aria-label="Vegane Alternativen einsetzen" onclick="kbVeganUmschalten()"><span></span></button>
+      </div>` : ''}
       <ul class="kb-ings card">${zutatenHtml}</ul>
 
-      <button class="btn-primary" onclick="kbAddToList()">🛒 Zutaten auf die Einkaufsliste</button>
+      <button class="btn-primary" onclick="kbAddToList()">🛒 ${vegan?.an ? 'Vegane Zutaten' : 'Zutaten'} auf die Einkaufsliste</button>
 
       ${schritteHtml ? `<h2 style="margin-top:var(--s-xl)">Zubereitung</h2>${schritteHtml}` : ''}
       ${_kbNaehrwertHtml(r)}
@@ -2812,14 +2923,25 @@ function kbAddToList() {
   if (!r || typeof showRecipeImport !== 'function') return;
   gsRezeptVormerken(r.id);
   const info = kbRecipeInfo(r, KB.detailPortionen);
+  const vegan = _kbVeganInfo(r, info);
   showRecipeImport({
     title: r.titel,
     servings: String(info.portionen),
-    ingredients: info.zutaten.map(z => ({
-      name: z.name,
-      amount: z.menge != null ? Math.round(z.menge * 100) / 100 : null,
-      unit: z.einheit || null,
-    })),
+    ingredients: info.zutaten.map((z, i) => {
+      const ers = vegan?.an ? vegan.ersatz[i] : null;
+      if (ers) return {
+        name: ers.einkauf || ers.name,
+        amount: z.menge != null ? Math.round(z.menge * (ers.faktor || 1) * 100) / 100 : null,
+        unit: ers.einheit ?? z.einheit ?? null,
+        // gleiche Markierung wie beim Tauschen in der Einkaufsliste (zählt als bewusste Alternative)
+        ecoSwap: ers.ernId ? { from: z.name, fromErnId: ers.ernId, to: ers.einkauf || ers.name } : null,
+      };
+      return {
+        name: z.name,
+        amount: z.menge != null ? Math.round(z.menge * 100) / 100 : null,
+        unit: z.einheit || null,
+      };
+    }),
   });
 }
 

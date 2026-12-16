@@ -591,7 +591,10 @@ function renderList() {
         <span class="list-item-emoji">${emoji}</span>
         <div class="list-item-main">
           <span class="list-item-text${item.done ? ' done' : ''}">${dotHtml}${swapBadge}${escapeHtml(item.text)}${rezeptIcon}</span>
-          ${!item.done && badge ? `<div class="list-item-sub">${badge}</div>` : ''}
+          ${(() => {
+            const vegChip = typeof listVeganChip === 'function' ? listVeganChip(item) : '';
+            return !item.done && (badge || vegChip) ? `<div class="list-item-sub">${badge}${vegChip}</div>` : '';
+          })()}
         </div>
         ${item.done ? '' : qtyDisplay}
       </div>
@@ -1043,11 +1046,64 @@ function toggleDarkMode() {
   if (darkToggle) darkToggle.classList.toggle('on', !isDark);
 }
 
+// Profilbild: Buchstabe, Emoji oder eigenes Foto (als kleines Bild im Gerät gespeichert)
+const AVATAR_EMOJIS = ['🥕','🍅','🥦','🍎','🍐','🍓','🍋','🌽','🥔','🍄','🌿','🌻','🐝','🦔','🦊','😊'];
+function avatarSetzen(el, avatar) {
+  if (!el) return;
+  if (typeof avatar === 'string' && avatar.startsWith('data:image/')) {
+    el.textContent = '';
+    const img = document.createElement('img');
+    img.src = avatar; img.alt = '';
+    el.appendChild(img);
+    el.classList.add('hat-foto');
+  } else {
+    el.textContent = avatar;
+    el.classList.remove('hat-foto');
+  }
+}
+function _avatarWahlRendern(aktuell, name) {
+  const wrap = document.getElementById('avatar-wahl');
+  if (!wrap) return;
+  const initiale = (name || 'B').charAt(0).toUpperCase();
+  const istFoto = aktuell?.startsWith?.('data:image/');
+  const knopf = (wert, inhalt, label, extra = '') =>
+    `<button type="button" class="avatar-opt${wert === aktuell ? ' aktiv' : ''}${extra}" role="radio" aria-checked="${wert === aktuell}" aria-label="${label}" data-wert="${wert}">${inhalt}</button>`;
+  wrap.innerHTML =
+    knopf(initiale, initiale, 'Anfangsbuchstabe ' + initiale, ' avatar-opt--initiale') +
+    AVATAR_EMOJIS.map(e => knopf(e, e, e)).join('') +
+    `<button type="button" class="avatar-opt avatar-opt--foto${istFoto ? ' aktiv' : ''}" role="radio" aria-checked="${!!istFoto}" aria-label="Eigenes Foto wählen" onclick="document.getElementById('avatar-foto').click()">${istFoto ? `<img src="${aktuell}" alt="">` : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6l1.4-2h7l1.4 2h1.6A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg>'}<span>Foto</span></button>`;
+  wrap.querySelectorAll('.avatar-opt[data-wert]').forEach(b => b.addEventListener('click', () => avatarWaehlen(b.dataset.wert)));
+}
+function avatarWaehlen(wert) {
+  const inp = document.getElementById('edit-avatar-input');
+  if (inp) inp.value = wert;
+  avatarSetzen(document.getElementById('edit-avatar'), wert);
+  _avatarWahlRendern(wert, document.getElementById('edit-name')?.value || loadProfileData().name);
+}
+// Foto quadratisch zuschneiden und auf 160 px verkleinern, damit es klein im Speicher bleibt
+function avatarFotoGewaehlt(input) {
+  const datei = input.files?.[0];
+  input.value = '';
+  if (!datei || !datei.type.startsWith('image/')) return;
+  const url = URL.createObjectURL(datei);
+  const img = new Image();
+  img.onload = () => {
+    const seite = Math.min(img.naturalWidth, img.naturalHeight);
+    const c = document.createElement('canvas');
+    c.width = c.height = 160;
+    c.getContext('2d').drawImage(img, (img.naturalWidth - seite) / 2, (img.naturalHeight - seite) / 2, seite, seite, 0, 0, 160, 160);
+    URL.revokeObjectURL(url);
+    avatarWaehlen(c.toDataURL('image/jpeg', 0.85));
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); if (typeof _showToast === 'function') _showToast('Das Foto konnte nicht geladen werden.'); };
+  img.src = url;
+}
+
 function renderProfileView() {
   const profile = loadProfileData();
   const avatar = profile.avatar || profile.name.charAt(0).toUpperCase();
 
-  document.getElementById('profile-avatar').textContent = avatar;
+  avatarSetzen(document.getElementById('profile-avatar'), avatar);
   document.getElementById('profile-name').textContent = profile.name;
   document.getElementById('profile-subtitle').textContent = profile.region + ', DE';
 
@@ -1187,15 +1243,9 @@ function loadEditForm() {
   
   if (!editAvatarEl || !editAvatarInput) return;
   
-  editAvatarEl.textContent = avatar;
+  avatarSetzen(editAvatarEl, avatar);
   editAvatarInput.value = avatar;
-  
-  // Update avatar on input change
-  editAvatarInput.addEventListener('input', (e) => {
-    const val = e.target.value.slice(0, 1) || profile.name.charAt(0).toUpperCase();
-    editAvatarEl.textContent = val;
-    e.target.value = val;
-  });
+  _avatarWahlRendern(avatar, profile.name);
   
   // Load name
   const editNameEl = document.getElementById('edit-name');
@@ -1220,8 +1270,8 @@ function saveProfile() {
   const editAvatarInput = document.getElementById('edit-avatar-input');
   const editNameEl = document.getElementById('edit-name');
   
-  const avatar = editAvatarInput?.value?.slice(0, 1) || 'B';
   const name = editNameEl?.value?.trim() || 'Benutzer';
+  const avatar = editAvatarInput?.value || name.charAt(0).toUpperCase();
   const dietPills = document.querySelectorAll('#edit-diet-pills .auswahl.aktiv');
   const diet = Array.from(dietPills).map(p => p.textContent.trim());
 
@@ -3854,6 +3904,7 @@ function _addRecipeToList() {
       unit: ing.unit || null,
       fromRecipe: true,
     };
+    if (ing.ecoSwap) newItem.ecoSwap = ing.ecoSwap;
     listItems.push(newItem);
   }
   saveList();
