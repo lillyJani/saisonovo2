@@ -593,7 +593,8 @@ function renderList() {
           <span class="list-item-text${item.done ? ' done' : ''}">${dotHtml}${swapBadge}${escapeHtml(item.text)}${rezeptIcon}</span>
           ${(() => {
             const vegChip = typeof listVeganChip === 'function' ? listVeganChip(item) : '';
-            return !item.done && (badge || vegChip) ? `<div class="list-item-sub">${badge}${vegChip}</div>` : '';
+            const nh = typeof listNhBadge === 'function' ? listNhBadge(item) : '';
+            return !item.done && (badge || vegChip || nh) ? `<div class="list-item-sub">${nh}${badge}${vegChip}</div>` : '';
           })()}
         </div>
         ${item.done ? '' : qtyDisplay}
@@ -613,7 +614,8 @@ function renderList() {
         <div class="list-cat-head list-cat--${g.key}"><span class="list-cat-icon">${g.icon}</span><span class="list-cat-name">${g.name}</span><span class="list-cat-count">${g.items.length}</span></div>
         ${g.items.map(renderItem).join('')}`).join('')
     : undone.map(renderItem).join('');
-  container.innerHTML = offenHtml + divider + done.map(renderItem).join('');
+  const klima = typeof listKlimaHtml === 'function' ? listKlimaHtml(undone) : '';
+  container.innerHTML = klima + offenHtml + divider + done.map(renderItem).join('');
 }
 
 function showListItemDetails(itemId) {

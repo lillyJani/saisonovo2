@@ -2150,3 +2150,25 @@
 .list-vegan-chip { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; padding: 1px 8px; border-radius: 999px; border: 0.5px solid #cfe3c0; background: #eef6e7; color: var(--green-dark); font: inherit; font-size: 11px; line-height: 1.6; cursor: pointer; }
 .list-item-sub .list-vegan-chip:first-child { margin-left: 0; }
 :root[data-theme="dark"] .list-vegan-chip { background: #22331b; border-color: #34502a; color: var(--green-light); }
+/* Nachhaltigkeit auf einen Blick: 5 Balken + Text */
+.nh { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; line-height: 1.3; font-weight: 600; color: var(--nh-farbe); vertical-align: middle; }
+.nh-balken { display: inline-flex; gap: 2px; flex-shrink: 0; }
+.nh-balken i { width: 5px; height: 11px; border-radius: 2px; background: color-mix(in srgb, var(--nh-farbe) 18%, transparent); }
+.nh-balken i.an { background: var(--nh-farbe); }
+.nh-text small { font-weight: 400; color: var(--muted); margin-left: 5px; }
+.nh--5 { --nh-farbe: #2f7d32; } .nh--4 { --nh-farbe: #6a9a2c; } .nh--3 { --nh-farbe: #b8860b; } .nh--2 { --nh-farbe: #d0661f; } .nh--1 { --nh-farbe: #c62828; }
+:root[data-theme="dark"] .nh--5 { --nh-farbe: #7cc47f; } :root[data-theme="dark"] .nh--4 { --nh-farbe: #a9cf6a; } :root[data-theme="dark"] .nh--3 { --nh-farbe: #e0b44a; } :root[data-theme="dark"] .nh--2 { --nh-farbe: #f0905a; } :root[data-theme="dark"] .nh--1 { --nh-farbe: #f07b72; }
+.nh--kompakt { margin-right: 8px; }
+.nh--kompakt .nh-text { text-transform: none; }
+.kb-card-nh { margin-top: 5px; }
+.kb-chip-row .nh { padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--nh-farbe) 10%, var(--surface)); }
+.list-item-sub { display: flex; flex-wrap: wrap; align-items: center; row-gap: 3px; }
+.list-klima { margin-bottom: var(--s-md); padding: 12px 14px; }
+.list-klima-kopf { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: var(--t-xs); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.list-klima-zahl { font-size: 20px; font-weight: 600; color: var(--text); margin-top: 4px; }
+.list-klima-zahl small { display: block; font-size: var(--t-xs); font-weight: 400; color: var(--muted); }
+.list-klima-tipp { margin-top: 8px; font-size: var(--t-xs); color: var(--muted); line-height: 1.5; }
+.list-klima-link { border: none; background: none; padding: 0; font: inherit; color: var(--green-dark); text-decoration: underline; cursor: pointer; }
+:root[data-theme="dark"] .list-klima-link { color: var(--green-light); }
+.kb-badge--vegan-moeglich { background: #eef6e7; color: var(--green-dark); border: 0.5px dashed #9cc488; }
+:root[data-theme="dark"] .kb-badge--vegan-moeglich { background: #22331b; color: var(--green-light); border-color: #4d7a3c; }

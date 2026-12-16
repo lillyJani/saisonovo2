@@ -74,10 +74,13 @@
           <div class="avatar" id="edit-avatar" style="width:64px;height:64px;font-size:28px">M</div>
           <div>
             <h2>Profilbild</h2>
-            <p class="sub avatar-edit-sub">Wähle ein Emoji oder einen Buchstaben</p>
-            <input type="text" id="edit-avatar-input" maxlength="1" placeholder="A" class="avatar-edit-input" />
+            <p class="sub avatar-edit-sub">Tippe auf ein Symbol oder wähle ein eigenes Foto.</p>
           </div>
         </div>
+        <!-- Auswahl statt Eingabefeld; der gewählte Wert steht im versteckten Feld -->
+        <input type="hidden" id="edit-avatar-input" />
+        <input type="file" id="avatar-foto" accept="image/*" hidden onchange="avatarFotoGewaehlt(this)" />
+        <div class="avatar-wahl" id="avatar-wahl" role="radiogroup" aria-label="Profilbild auswählen"></div>
 
         <h2>Dein Name</h2>
         <input type="text" id="edit-name" placeholder="Name" class="edit-input" />

@@ -505,8 +505,18 @@ automatisch als „außerhalb der Saison“, auch wenn es sie als Lager- oder Im
 
 ### Vegane Alternativen in Rezepten und Einkaufsliste (16.12.2026)
 - Vegetarische Rezepte zeigen bei Milch, Butter, Sahne, Joghurt, Käse, Quark, Ei und Honig darunter „🌱 vegan: …“.
-- Der Schalter „Vegan kochen“ setzt den Ersatz direkt ein, mit angepasster Menge und Tipp, z. B. Parmesan → Hefeflocken (weniger), Ei → Leinsamen-Ei.
-- So landen auch die veganen Zutaten auf der Einkaufsliste; dort zählen sie als bewusste Alternative.
-- Wer im Profil „Veganer“ gewählt hat, bekommt den Schalter automatisch eingeschaltet.
+- Einen Schalter gibt es nicht mehr. Wer im Profil „Veganer“ gewählt hat, bekommt den Ersatz direkt eingesetzt, mit angepasster Menge und Tipp (z. B. Parmesan → weniger Hefeflocken, Ei → Leinsamen-Ei). So landen auch die veganen Zutaten auf der Einkaufsliste und zählen dort als bewusste Alternative.
 - In der Einkaufsliste haben tierische Produkte einen kleinen Knopf „🌱 vegan: …“; er öffnet die Alternativen zum Tauschen.
 - Quelle der Alternativen: ernaehrung.json; Auswahl je Zutat in features.js (_veganErsatz).
+
+### Nachhaltigkeit auf einen Blick (16.12.2026)
+- Neue Anzeige „Klima“ mit 5 Balken in 5 Stufen: sehr gut, gut, mittel, schlecht, sehr schlecht.
+- Grundlage ist der CO₂-Fußabdruck. Bei Obst und Gemüse enthält er schon Saison, Lager, Gewächshaus und Transport (umwelt_faktoren). Bei tierischen Produkten kommen die Werte aus ernaehrung.json.
+- **Rezeptkarten** (Deine Woche, alle Rezepte, Merkliste) und **Rezeptseite**: Stufe plus kg CO₂ pro Portion. Grenzen: 0,3 / 0,6 / 1,2 / 2,5 kg.
+  - Fleisch und Fisch werden jetzt auch in längeren Angaben erkannt, z. B. „gekochter Schinken“ oder „Lachsfilet à 2 kg“.
+  - Wird Fleisch nicht erkannt, gibt es lieber keine Note als eine zu gute.
+  - Gegen Ausreißer in den Rezeptdaten zählen höchstens 350 g einer Zutat pro Portion.
+- **Einkaufsliste**:
+  - Jeder Artikel mit Umweltdaten zeigt seine Stufe. Grenzen pro kg: 0,6 / 1,6 / 4 / 12 kg CO₂.
+  - Oben steht die „Klima-Bilanz deiner Liste“ mit Gesamt-CO₂, Gesamtstufe und den Artikeln, bei denen ein Tausch am meisten bringt.
+- Vegetarische Rezepte mit ersetzbaren Zutaten tragen auf der Karte die Markierung „🌱 vegan möglich“. Erkannt werden jetzt auch englische Zutaten (Milk, Egg, Honey, Cream, Cheese, Ghee), „Rahm“ und Wörter wie „Parmesanflocken“.

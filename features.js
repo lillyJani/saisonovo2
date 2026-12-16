@@ -1364,7 +1364,7 @@ function kbRecipeInfo(r, portionen) {
   const port = portionen || r.portionen || 2;
   const faktor = port / (r.portionen || port);
   let summe = 0, saisonZutaten = 0, gruen = 0, gelb = 0, rot = 0;
-  let co2 = 0, erfasst = 0;
+  let co2 = 0, erfasst = 0, tierErkannt = false;
 
   const zutaten = (r.zutaten || []).map(z => {
     const produkt = _kbMatch(z.name);
@@ -1379,13 +1379,25 @@ function kbRecipeInfo(r, portionen) {
     }
     // CO₂ nur für Zutaten mit belastbaren Daten (Obst/Gemüse aus dem Saisonkalender,
     // tierische Produkte aus ernaehrung.json). Vorratszutaten bleiben bewusst außen vor.
-    const fp = _kbFootprint(z.name);
-    if (fp && z.menge != null) {
-      const kg = _itemToKg({ text: z.name, amount: z.menge * faktor, unit: z.einheit, qty: 1 }, fp);
+    // Fleisch/Fisch zuerst prüfen, damit „Lachsfilet mit Haut“ nicht als Gemüse durchgeht
+    const tierFp = _kbTierFp(z.name);
+    const fp = (tierFp?._tier ? tierFp : null) || _kbFootprint(z.name) || tierFp;
+    if (fp?._tier || (fp && _kbIstFleischFisch(z.name))) tierErkannt = true;
+    if (fp) {
+      // tierische Produkte ohne Einheit („1 Lachsfilet“, „3 Eier“) über die übliche Portionsgröße schätzen
+      const tierisch = fp._tier !== undefined || !!(typeof _matchErnaehrung === 'function' && _matchErnaehrung(z.name));
+      let kg;
+      if (z.menge != null && (z.einheit || !tierisch)) kg = _itemToKg({ text: z.name, amount: z.menge * faktor, unit: z.einheit, qty: 1 }, fp);
+      else if (z.menge != null) {
+        // Gewicht steht manchmal im Namen („Lachsfilet à 2 kg“)
+        const g = z.name.match(/(\d+(?:[.,]\d+)?)\s*(kg|g)\b/i);
+        const stueck = g ? parseFloat(g[1].replace(',', '.')) * (g[2].toLowerCase() === 'kg' ? 1 : 0.001) : (fp.portion_kg || 0.1);
+        kg = stueck * z.menge * faktor;
+      }
+      else kg = (fp.portion_kg || 0.1) * (tierisch ? port : faktor);
+      // Ausreißer in den Rezeptdaten abfangen: höchstens 350 g einer Zutat pro Portion
+      kg = Math.min(kg, 0.35 * port);
       co2 += kg * (fp.co2_kg || 0);
-      erfasst += 1;
-    } else if (fp) {
-      co2 += (fp.portion_kg || 0.1) * (fp.co2_kg || 0) * faktor;
       erfasst += 1;
     }
     return { ...z, menge: z.menge != null ? z.menge * faktor : null, produktId: produkt?.id || null, ampel, hatDaten: !!fp };
@@ -1400,6 +1412,7 @@ function kbRecipeInfo(r, portionen) {
   else status = { key: 'aus', label: 'Außerhalb der Saison', dot: '🔴' };
 
   return {
+    tierErkannt,
     zutaten, score, status, gruen, gelb, rot, saisonZutaten,
     co2Portion: co2 / port, erfasst, zutatenGesamt: zutaten.length, portionen: port,
   };
@@ -1699,9 +1712,102 @@ function _kbBadges(r) {
   return out;
 }
 
+/* ───────────── Nachhaltigkeit auf einen Blick ─────────────
+   5 Stufen aus dem CO₂-Fußabdruck. Der Wert enthält bei Obst und Gemüse schon Saison, Lager,
+   Gewächshaus und Transport (saisondaten3.json: umwelt_faktoren), bei tierischen Produkten
+   die Werte aus ernaehrung.json. Rezepte: pro Portion, Einkaufsliste: pro kg. */
+const NH_STUFEN = [null,
+  { key: 1, text: 'sehr schlecht' }, { key: 2, text: 'schlecht' }, { key: 3, text: 'mittel' }, { key: 4, text: 'gut' }, { key: 5, text: 'sehr gut' }];
+function _nhStufe(wert, grenzen) { // grenzen: [sehr gut, gut, mittel, hoch]
+  if (wert == null || !isFinite(wert)) return null;
+  const i = grenzen.findIndex(g => wert <= g);
+  return NH_STUFEN[i === -1 ? 1 : 5 - i];
+}
+const _NH_GRENZEN_PORTION = [0.3, 0.6, 1.2, 2.5];  // kg CO₂ pro Portion
+const _NH_GRENZEN_KG = [0.6, 1.6, 4, 12];          // kg CO₂ pro kg Lebensmittel
+function nhBadge(stufe, extra, kompakt) {
+  if (!stufe) return '';
+  const balken = [1, 2, 3, 4, 5].map(i => `<i${i <= stufe.key ? ' class="an"' : ''}></i>`).join('');
+  return `<span class="nh nh--${stufe.key}${kompakt ? ' nh--kompakt' : ''}" title="Nachhaltigkeit (Klima): ${stufe.text}${extra ? ' · ' + extra : ''}"><span class="nh-balken" aria-hidden="true">${balken}</span><span class="nh-text">${kompakt ? '' : 'Klima '}${stufe.text}${extra ? `<small>${extra}</small>` : ''}</span></span>`;
+}
+function _kbCo2Text(kg) {
+  if (kg < 0.01) return 'unter 0,01 kg CO₂/Port.';
+  return kg > 10 ? 'über 10 kg CO₂/Port.' : `≈ ${_gmFmt(kg, kg < 1 ? 2 : 1)} kg CO₂/Port.`;
+}
+function kbNhStufe(info, r) {
+  if (!info?.erfasst) return null;
+  // Fleisch/Fisch im Rezept, aber keine Menge erkannt → lieber keine Note als eine zu gute
+  if (r && !info.tierErkannt && !(r.tags || []).some(t => t === 'vegetarisch' || t === 'vegan')
+      && (_kbEnthaelt(r, _KB_FLEISCH_RE) || _kbEnthaelt(r, _KB_FISCH_RE))) return null;
+  return _nhStufe(info.co2Portion, _NH_GRENZEN_PORTION);
+}
+function _kbIstFleischFisch(name) {
+  const m = typeof _matchErnaehrung === 'function' ? _matchErnaehrung(name) : null;
+  return !!m && (m._kategorie === 'fleisch' || m._kategorie === 'fisch');
+}
+// Tierische Zutaten auch in längeren Angaben erkennen („gekochter Schinken in Würfeln“, „Speckwürfel“)
+const _KB_TIER_FP_CACHE = new Map();
+function _kbTierFp(name) {
+  if (!name || typeof _ernaehrung === 'undefined' || !_ernaehrung) return null;
+  if (_KB_TIER_FP_CACHE.has(name)) return _KB_TIER_FP_CACHE.get(name);
+  let treffer = null;
+  const n = name.toLowerCase();
+  if (!_VEGAN_SCHON.test(name) && !/vegan|veggie|vegetari|pflanz|soja|tofu|seitan|brühe|bouillon|fond\b|gewürz|aroma/.test(n)) {
+    const worte = n.split(/[\s,;()\/+-]+/).filter(w => w.length >= 3);
+    for (const w of worte) { const m = _matchErnaehrung(w); if (m?.umwelt && !m.vegan) { treffer = m; break; } }
+    if (!treffer) {
+      const aliase = [];
+      for (const k of Object.keys(_ernaehrung)) for (const p of _ernaehrung[k]) if (!p.vegan && p.umwelt) for (const a of p.aliases || []) if (a.length >= 4) aliase.push([a, p, k]);
+      aliase.sort((x, y) => y[0].length - x[0].length);
+      const hit = aliase.find(([a, , k]) => worte.some(w => w.endsWith(a) || ((k === 'fleisch' || k === 'fisch') && a.length >= 5 && w.startsWith(a))));
+      treffer = hit?.[1] || null;
+    }
+  }
+  const kat = treffer && Object.keys(_ernaehrung).find(k => _ernaehrung[k].some(p => p.id === treffer.id));
+  const fp = treffer ? { ...treffer.umwelt, portion_kg: treffer.portion_kg, _tier: kat === 'fleisch' || kat === 'fisch' } : null;
+  _KB_TIER_FP_CACHE.set(name, fp);
+  return fp;
+}
+function listNhInfo(item) {
+  if (!item || typeof _getFootprintData !== 'function') return null;
+  const fp = _getFootprintData(item.text, item.scan?.origin ? [item.scan.origin] : []);
+  if (!fp || !fp.co2_kg) return null;
+  return { stufe: _nhStufe(fp.co2_kg, _NH_GRENZEN_KG), co2Kg: fp.co2_kg, fp };
+}
+function listNhBadge(item) {
+  if (!item || item.done) return '';
+  const nh = listNhInfo(item);
+  return nh ? nhBadge(nh.stufe, '', true) : '';
+}
+// Gesamtbilanz oben in der Einkaufsliste
+function listKlimaHtml(offen) {
+  if (!offen?.length || typeof _itemToKg !== 'function') return '';
+  let co2 = 0, kg = 0, erfasst = 0;
+  const schlecht = [];
+  for (const it of offen) {
+    const nh = listNhInfo(it);
+    if (!nh) continue;
+    const k = _itemToKg(it, nh.fp);
+    if (!k) continue;
+    co2 += k * nh.co2Kg; kg += k; erfasst += 1;
+    if (nh.stufe.key <= 2) schlecht.push(it);
+  }
+  if (!erfasst) return '';
+  const stufe = _nhStufe(co2 / kg, _NH_GRENZEN_KG);
+  return `
+    <div class="card list-klima">
+      <div class="list-klima-kopf"><span>Klima-Bilanz deiner Liste</span>${nhBadge(stufe)}</div>
+      <div class="list-klima-zahl">≈ ${_gmFmt(co2, 1)} kg CO₂<small> für ${erfasst} von ${offen.length} Artikeln mit Umweltdaten</small></div>
+      ${schlecht.length ? `<div class="list-klima-tipp">Am meisten bringt ein Tausch bei: ${schlecht.slice(0, 3).map(i => `<button class="list-klima-link" onclick="listVeganZeigen(${i.id})">${_gmEsc(i.text)}</button>`).join(', ')}</div>` : ''}
+    </div>`;
+}
+
 function _kbCardHtml(r, info, favs, inOverlay) {
   const fav = favs.includes(r.id);
   const tags = _kbBadges(r).map(b => `<span class="kb-badge kb-badge--${b.cls}">${b.label}</span>`);
+  // Vegetarisch mit ersetzbaren Zutaten: gleich auf der Karte zeigen, dass es vegan geht
+  if ((r.tags || []).includes('vegetarisch') && !(r.tags || []).includes('vegan') && (r.zutaten || []).some(z => _veganErsatz(z.name)))
+    tags.splice(1, 0, '<span class="kb-badge kb-badge--vegan-moeglich">🌱 vegan möglich</span>');
   const saisonTitel = info.saisonZutaten ? `${info.status.label}: ${info.gruen} von ${info.saisonZutaten} frischen Zutaten in Saison`
     : r.lizenz?.sprache === 'en' ? 'Saison nicht erkannt' : 'Nur Vorratszutaten';
   const open = inOverlay ? `kbOvOpen('rezept','${r.id}')` : `kbOpenRecipe('${r.id}')`;
@@ -1711,6 +1817,7 @@ function _kbCardHtml(r, info, favs, inOverlay) {
       <div class="kb-card-body span-6">
         <div class="kb-card-title"><span class="kb-dot kb-dot--${info.status.key}" title="${_gmEsc(saisonTitel)}" aria-label="${_gmEsc(saisonTitel)}"></span><span>${_gmEsc(r.titel)}</span></div>
         ${tags.length ? `<div class="kb-badges">${tags.join('')}</div>` : ''}
+        ${(() => { const st = kbNhStufe(info, r); return st ? `<div class="kb-card-nh">${nhBadge(st, _kbCo2Text(info.co2Portion))}</div>` : ''; })()}
       </div>
       ${r.eigene
         ? `<span class="kb-fav kb-fav--own span-1" aria-label="Importiert und gespeichert">${kbHeart(true)}</span>`
@@ -2685,7 +2792,7 @@ function kbCloseDetail() {
 /* ───────────── Vegane Alternativen (Rezepte + Einkaufsliste) ─────────────
    Grundlage sind die Alternativen aus ernaehrung.json; für Rezepte wählen wir je Zutat
    einen passenden Ersatz (z. B. Parmesan → Hefeflocken statt „veganer Käse“). */
-const _VEGAN_SCHON = /hafer|soja|mandel|kokos|reisdrink|reismilch|pflanz|vegan|margarine|magarine|erdnuss|nussbutter|peanut|almond|kakaobutter|cashew|seidentofu|tofu|lupine|erbsen(drink|milch)|butterkeks|sahnesteif/i;
+const _VEGAN_SCHON = /hafer|soja|mandel|kokos|reisdrink|reismilch|pflanz|vegan|margarine|magarine|erdnuss|nussbutter|peanut|almond|kakaobutter|cashew|seidentofu|tofu|lupine|erbsen(drink|milch)|butterkeks|sahnesteif|coconut|\boat\b|\bsoy|nut butter|vegetable oil/i;
 function _veganWahl(ernId, name) {
   const n = name.toLowerCase();
   switch (ernId) {
@@ -2712,7 +2819,16 @@ function _veganWahl(ernId, name) {
 }
 function _veganErsatz(name) {
   if (!name || _VEGAN_SCHON.test(name)) return null;
-  if (/honig/i.test(name)) return { name: 'Agavendicksaft', ernId: null, hinweis: 'oder Ahornsirup' };
+  if (/honig|\bhoney\b/i.test(name)) return { name: 'Agavendicksaft', ernId: null, hinweis: 'oder Ahornsirup' };
+  // englische Rezepte und Sonderfälle („Sauerhalbrahm“, „Parmesanflocken“)
+  const extra = [[/\bmilk\b/i, 'milch'], [/\beggs?\b|egg (white|yolk)s?/i, 'ei'], [/yog(h)?urt/i, 'joghurt'], [/\bghee\b/i, 'butter'],
+    [/\bcream\b/i, 'sahne'], [/cheese|parmesan|mozzarella|feta\b|cheddar/i, 'kaese'], [/rahm\b/i, 'sahne']];
+  for (const [re, id] of extra) {
+    if (re.test(name) && typeof _getErnProduktById === 'function' && _getErnProduktById(id)) {
+      const wahl = _veganWahl(id, name.replace(/cheese/i, 'käse').replace(/\bcream\b/i, /sour/i.test(name) ? 'saure sahne' : 'sahne'));
+      if (wahl) return { ...wahl, ernId: id };
+    }
+  }
   if (typeof _matchErnaehrung !== 'function' || typeof _ernaehrung === 'undefined' || !_ernaehrung) return null;
   const kandidaten = ['milchprodukte', 'eier'];
   const worte = name.toLowerCase().split(/[\s,;()\/+-]+/).filter(Boolean);
@@ -2742,15 +2858,11 @@ function _kbVeganInfo(r, info) {
   const ersatz = info.zutaten.map(z => _veganErsatz(z.name));
   const anzahl = ersatz.filter(Boolean).length;
   if (!anzahl) return null;
-  if (KB.vegan == null) {
-    // Wer sich vegan ernährt, bekommt den Ersatz direkt eingesetzt
-    try { KB.vegan = (JSON.parse(localStorage.getItem('gruenkorb-profile') || '{}').diet || []).includes('Veganer'); } catch (e) { KB.vegan = false; }
-  }
-  return { ersatz, anzahl, an: !!KB.vegan };
-}
-function kbVeganUmschalten() {
-  KB.vegan = !KB.vegan;
-  _kbRerender();
+  // Kein Schalter: der Ersatz steht unter jeder Zutat. Nur wer im Profil „Veganer“ gewählt hat,
+  // bekommt ihn direkt eingesetzt (auch auf der Einkaufsliste).
+  let an = false;
+  try { an = (JSON.parse(localStorage.getItem('gruenkorb-profile') || '{}').diet || []).includes('Veganer'); } catch (e) { /* kein Profil */ }
+  return { ersatz, anzahl, an };
 }
 // Einkaufsliste: kleiner Hinweis „🌱 vegan: …“ an tierischen Produkten, öffnet die Alternativen
 function listVeganChip(item) {
@@ -2843,6 +2955,7 @@ function _kbRecipeBodyHtml(r, info, inOverlay) {
         ${r.lizenz?.sprache === 'en' ? `<span class="kb-chip kb-chip-lang">EN · auf Englisch</span>` : ''}
         ${(r.tags || []).includes('vegan') ? '<span class="kb-chip">🌱 vegan</span>' : (r.tags || []).includes('vegetarisch') ? '<span class="kb-chip">🥕 vegetarisch</span>' : ''}
         <span class="kb-chip kb-season--${info.status.key}">${info.status.dot} ${info.status.label}</span>
+        ${(() => { const st = kbNhStufe(info, r); return st ? nhBadge(st, _kbCo2Text(info.co2Portion)) : ''; })()}
       </div>
       ${(() => {
         const treffer = kbAllergeneImRezept(r, _kbProfilAllergene());
@@ -2856,8 +2969,8 @@ function _kbRecipeBodyHtml(r, info, inOverlay) {
         </div>
         <div class="kb-stat span-5">
           ${info.erfasst
-            ? `<span class="kb-stat-val kb-co2--${co2Lbl.cls}">≈ ${_gmFmt(info.co2Portion, 2)} kg</span>
-          <span class="kb-stat-lbl">CO₂ pro Portion* · ${co2Lbl.text}</span>`
+            ? `<span class="kb-stat-val kb-co2--${co2Lbl.cls}">${info.co2Portion > 10 ? "> 10 kg" : `≈ ${_gmFmt(info.co2Portion, 2)} kg`}</span>
+          <span class="kb-stat-lbl">CO₂ pro Portion* · Klima ${kbNhStufe(info, r)?.text || co2Lbl.text}</span>`
             : `<span class="kb-stat-val">–</span>
           <span class="kb-stat-lbl">CO₂ pro Portion: keine Zutat erkannt</span>`}
         </div>
@@ -2871,11 +2984,6 @@ function _kbRecipeBodyHtml(r, info, inOverlay) {
           <button onclick="kbChangePortions(1)" aria-label="Mehr Portionen">+</button>
         </div>
       </div>
-      ${vegan ? `
-      <div class="kb-vegan-box">
-        <div class="kb-vegan-text"><strong>🌱 Vegan kochen</strong><span>${vegan.anzahl} ${vegan.anzahl === 1 ? 'Zutat lässt' : 'Zutaten lassen'} sich pflanzlich ersetzen${vegan.an ? ' – Ersatz ist unten eingesetzt' : ''}.</span></div>
-        <button class="kb-vegan-switch${vegan.an ? ' an' : ''}" role="switch" aria-checked="${vegan.an}" aria-label="Vegane Alternativen einsetzen" onclick="kbVeganUmschalten()"><span></span></button>
-      </div>` : ''}
       <ul class="kb-ings card">${zutatenHtml}</ul>
 
       <button class="btn-primary" onclick="kbAddToList()">🛒 ${vegan?.an ? 'Vegane Zutaten' : 'Zutaten'} auf die Einkaufsliste</button>
