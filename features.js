@@ -1236,6 +1236,18 @@ const _KB_SCHWEIN_RE = /(schwein|speck|schinken|bacon|kassler|salami|chorizo|pan
 const _KB_PFLANZ_ALT_RE = /(vegetari|vegan|pflanzlich|veggie|ersatz|substitute|soja|seitan|tofu|tempeh|gemüsebrühe|vegetable (?:stock|broth)|fleischtomate|pilz|mushroom)/i;
 const _KB_ALTERNATIVEN_RE = /\s+(?:oder|or|bzw\.?)\s+|\s*\/\s*/i;
 
+// „Mit Fleisch“: Fleisch oder Wurst als echte Zutat – Brühe, Schmalz, Gelatine & Co. zählen nicht
+const _KB_FLEISCH_NEBEN_RE = /(gelatine|gelatin|aspik|brühe|brühwürfel|bouillon|\bfond\b|schmalz|\blard\b|\bsuet|\bstock\b|broth)/i;
+function _kbMitFleisch(r) {
+  if ((r.tags || []).some(t => t === 'vegetarisch' || t === 'vegan')) return false;
+  const titel = r.titel || '';
+  if (_KB_FLEISCH_RE.test(titel) && !_KB_FLEISCH_NEBEN_RE.test(titel) && !_KB_PFLANZ_ALT_RE.test(titel) && !/schoko|brühe|suppe$/i.test(titel)) return true;
+  return (r.zutaten || []).some(z => {
+    const n = String(z.name || '');
+    return (_KB_FLEISCH_RE.test(n) || /huhn\b/i.test(n)) && !_KB_FLEISCH_NEBEN_RE.test(n) && !_KB_PFLANZ_ALT_RE.test(n);
+  });
+}
+
 function _kbEnthaelt(r, re) {
   if (re.test(r.titel || '') && !_KB_PFLANZ_ALT_RE.test(r.titel || '')) return true;
   return (r.zutaten || []).some(z => {
@@ -1535,7 +1547,7 @@ const _KB_FILTER_FARBE = {
   saison: ['#dcefd2', '#2f6b1f'], schnell: ['#ececec', '#4b4b4b'],
   hauptgericht: ['#fde6cf', '#8a4a10'], suppe: ['#fbe3d6', '#9a3a1a'], salat: ['#e2f2d4', '#3d6b14'],
   fruehstueck: ['#fff0c2', '#7a5a00'], dessert: ['#fbe1ec', '#9a2a5a'],
-  vegetarisch: ['#e8f3d6', '#4a6b14'], vegan: ['#d7efd9', '#1e6b2e'], laktosefrei: ['#dceefa', '#1d5c86'],
+  vegetarisch: ['#e8f3d6', '#4a6b14'], vegan: ['#d7efd9', '#1e6b2e'], fleisch: ['#f8dcd6', '#8f2b1c'], laktosefrei: ['#dceefa', '#1d5c86'],
   glutenfrei: ['#fbeccd', '#8a5a00'], highprotein: ['#ece2f8', '#5b3593'], lowcarb: ['#d6f1ee', '#0f6a60'],
   kalorienarm: ['#e3ecfb', '#2c4f9a'], ballaststoffe: ['#f2e4d6', '#7a4a1d'], fettarm: ['#d9f2f8', '#12667a'],
   deutsch: ['#f0e6d6', '#6b4a1e'], italienisch: ['#fde0dc', '#a3271d'], europa: ['#e0e8fa', '#2c4f9a'],
@@ -1545,7 +1557,7 @@ const _KB_FILTER_FARBE = {
 const _KB_KAT_GRUPPEN = [
   ['Gerichte', ['hauptgericht', 'suppe', 'salat', 'fruehstueck', 'dessert']],
   ['Saison & Zeit', ['saison', 'schnell']],
-  ['Ernährung', ['vegetarisch', 'vegan', 'laktosefrei', 'glutenfrei']],
+  ['Ernährung', ['vegetarisch', 'vegan', 'fleisch', 'laktosefrei', 'glutenfrei']],
   ['Nährwerte', ['highprotein', 'lowcarb', 'kalorienarm', 'ballaststoffe', 'fettarm']],
 ];
 let _kbDdOffen = null;   // 'kat' | 'kueche' | null
@@ -1831,6 +1843,21 @@ function _kbRanked(list) {
 }
 
 // Liste unter den Kacheln: alle Rezepte nach Saison sortiert – die Suche filtert sie direkt.
+// Leere Trefferliste: erklären, wenn das Profil (Ernährung, Allergene) die Rezepte ausblendet
+function _kbLeerHtml() {
+  const zurueck = `<button class="gm-link-btn" onclick="KB.suche='';KB.filter=[];KB.kat=[];kbRenderKochbuch()">Filter zurücksetzen</button>`;
+  const labels = kbProfilFilter().labels;
+  if (labels.length && !KB.suche.trim()) {
+    const ohneProfil = (KB.rezepte || []).filter(r => { try { return _kbFilterPasst({ ...r, _info: kbRecipeInfo(r) }); } catch (e) { return false; } }).length;
+    if (ohneProfil) return `<div class="card kb-empty">
+      Kein Rezept gefunden, weil dein Profil auf <strong>${_gmEsc(labels.join(', '))}</strong> eingestellt ist.
+      Ohne diese Einstellung wären es ${ohneProfil} ${ohneProfil === 1 ? 'Rezept' : 'Rezepte'}.<br>
+      <button class="gm-link-btn" onclick="showScreen('profile');setTimeout(()=>{ if (typeof toggleEditMode === 'function') toggleEditMode(); }, 500)">Ernährung im Profil ändern</button> · ${zurueck}
+    </div>`;
+  }
+  return `<div class="card kb-empty">Kein Rezept gefunden.<br>${zurueck}</div>`;
+}
+
 function kbRenderList() {
   const listEl = document.getElementById('kb-list');
   if (!listEl) return;
@@ -1864,7 +1891,7 @@ function kbRenderList() {
     ? `<button class="kb-locked-more" onclick="kbPremiumZeigen('suche')">🔒 ${gesperrt} weitere ${gesperrt === 1 ? 'Rezept' : 'Rezepte'} mit Premium</button>` : '';
   listEl.innerHTML = rezepte.length
     ? rezepte.map(r => _kbCardHtml(r, r._info, favs)).join('') + mehr
-    : (mehr || `<div class="card kb-empty">Kein Rezept gefunden.<br><button class="gm-link-btn" onclick="KB.suche='';KB.filter=[];KB.kat=[];kbRenderKochbuch()">Filter zurücksetzen</button></div>`);
+    : (mehr || _kbLeerHtml());
 }
 
 function _kbDayOfYear() {
@@ -2575,6 +2602,8 @@ const KB_KATEGORIEN = [
   { key: 'saison',       icon: '🟢', titel: 'In Saison',        test: r => r._info.status.key === 'saison' },
   { key: 'vegetarisch',  icon: '🥕', titel: 'Vegetarisch',      test: r => (r.tags || []).some(t => t === 'vegetarisch' || t === 'vegan') },
   { key: 'vegan',        icon: '🌱', titel: 'Vegan',            test: r => (r.tags || []).includes('vegan') },
+  { key: 'fleisch',      icon: '🍖', titel: 'Mit Fleisch',      test: r => _kbMitFleisch(r),
+    hinweis: 'Gerichte, in denen Fleisch oder Wurst als Zutat vorkommt (nicht nur Brühe, Schmalz oder Gelatine).' },
   { key: 'laktosefrei',  icon: '🥛', titel: 'Laktosefrei',      test: r => !_kbHatMilch(r),
     hinweis: 'Ohne Milch, Butter, Sahne, Käse, Joghurt oder Quark.' },
   { key: 'glutenfrei',   icon: '🌾', titel: 'Ohne Gluten',      test: r => !_kbHatGluten(r),

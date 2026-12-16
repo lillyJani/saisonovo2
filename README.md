@@ -520,3 +520,10 @@ automatisch als „außerhalb der Saison“, auch wenn es sie als Lager- oder Im
   - Jeder Artikel mit Umweltdaten zeigt seine Stufe. Grenzen pro kg: 0,6 / 1,6 / 4 / 12 kg CO₂.
   - Oben steht die „Klima-Bilanz deiner Liste“ mit Gesamt-CO₂, Gesamtstufe und den Artikeln, bei denen ein Tausch am meisten bringt.
 - Vegetarische Rezepte mit ersetzbaren Zutaten tragen auf der Karte die Markierung „🌱 vegan möglich“. Erkannt werden jetzt auch englische Zutaten (Milk, Egg, Honey, Cream, Cheese, Ghee), „Rahm“ und Wörter wie „Parmesanflocken“.
+
+### Kategorie „Mit Fleisch“ (16.12.2026)
+- Neu im Kochbuch-Dropdown „Kategorien“ unter „Ernährung“, als rote Pille.
+- Zeigt Gerichte, in denen Fleisch oder Wurst als echte Zutat vorkommt.
+- Nicht gezählt werden Rezepte, die nur Brühe, Schmalz oder Gelatine enthalten, und Rezepte mit Markierung vegetarisch oder vegan.
+- Funktion: _kbMitFleisch() in features.js.
+- Findet ein Filter nichts, weil das Profil Rezepte ausblendet (z. B. „vegetarisch“ bei „Mit Fleisch“), erklärt die leere Liste das. Sie nennt die Zahl der Treffer ohne Profil-Einstellung und hat einen Knopf „Ernährung im Profil ändern“.
