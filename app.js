@@ -3516,6 +3516,13 @@ function renderFoodProfileCard() {
   // damit unterschiedlich extreme Werte nicht optisch gleich aussehen.
   const pct = (value, baseline) => Math.round((baseline - value) / baseline * 100);
   const referenz = _computeReferenceWeeklyTotals();
+  // Vergleichsdaten (warenkorb.json, Saisondaten) noch nicht geladen → kurz warten statt durch 0 zu teilen
+  if (hasEnoughData && !(referenz.co2 > 0 && referenz.land > 0 && referenz.wasser > 0 && referenz.energie > 0)) {
+    renderFoodProfileCard._versuche = (renderFoodProfileCard._versuche || 0) + 1;
+    if (renderFoodProfileCard._versuche <= 20) setTimeout(renderFoodProfileCard, 300);
+    return;
+  }
+  renderFoodProfileCard._versuche = 0;
   const pctMetrics = hasEnoughData ? {
     co2:     pct(totals.co2, referenz.co2),
     land:    pct(totals.land, referenz.land),

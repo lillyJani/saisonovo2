@@ -8,7 +8,7 @@ Mobile Web-App für nachhaltiges Einkaufen und Kochen — mit Saisonkalender, Ba
 
 Die App läuft direkt im Browser, kein Download nötig:
 
-👉 **[lillyjani.github.io/saisonovo](https://lillyjani.github.io/saisonovo2/)**
+👉 **[lillyjani.github.io/saisonovo](https://lillyjani.github.io/saisonovo/)**
 
 ### Als App zum Homescreen hinzufügen
 
@@ -422,7 +422,7 @@ automatisch als „außerhalb der Saison“, auch wenn es sie als Lager- oder Im
   - Gespeichert in `localStorage`: `gruenkorb-woche` und `gruenkorb-abgelehnt`. Die abgelehnten Rezepte sind die Grundlage fürs spätere Geschmacksprofil.
 - **Premium (Abo):**
   - „Austauschen“ ersetzt ein Rezept der Woche durch das nächstpassende.
-  - Suche und Filter über alle Rezepte.
+  - Alle Rezepte mit Kategorien (z. B. Suppen, Schnell, Vegan, Low Carb) und Küchen-Filter.
   - Ohne Premium findet die Suche nur Rezepte aus der Woche, Gespeicherte und eigene Rezepte und zeigt, wie viele weitere es mit Premium gäbe.
   - Eine echte Bezahlung gibt es noch nicht: In der Testphase lässt sich Premium kostenlos freischalten (`gruenkorb-premium = 'test'`) und in den Einstellungen wieder ausschalten.
 - **Saisonkalender:** kein Umschalter mehr. Er öffnet sich über den Knopf „Saisonkalender“ oben rechts in der Saisonküche und hat einen Zurück-Knopf.
@@ -482,3 +482,18 @@ automatisch als „außerhalb der Saison“, auch wenn es sie als Lager- oder Im
 - Die Knöpfe neben der Suche (Scannen, Gespeichert, Import, Rezept) zeigen nur noch das Symbol; die Bezeichnung steht weiter für Screenreader im `aria-label`.
 - Obst-, Gemüse-, Produkt- und Rezeptsymbole sind überall größer (Einkaufsliste, Saisonkalender, Zutaten, Rezeptkarten, Geschmacks-Check).
 - Salat-, Müsli- und Reis-Symbol: Der Inhalt liegt jetzt sichtbar in der Schüssel statt dahinter.
+
+## Kochbuch ohne Suchleiste, Kategorien zurück (16.12.2026)
+
+- Die Suchleiste im Kochbuch ist entfernt. Die Symbolleiste hat nur noch Scannen, Gespeichert und Import (drei gleich breite Knöpfe).
+- Mit Premium lassen sich unter „Alle Rezepte“ wieder **Kategorien** wählen: In Saison, Schnell, Hauptgerichte, Suppen & Eintöpfe, Salate, Frühstück & Snacks, Süßes, Vegetarisch, Vegan, Laktosefrei, Ohne Gluten, High Protein, Low Carb, Kalorienarm, Ballaststoffreich, Fettarm. Gerichtsarten gelten als „oder“ (Suppen oder Salate), die übrigen müssen zusätzlich passen (z. B. Suppen + Schnell).
+- Kategorien und Küche sind zwei Ausklapp-Menüs nebeneinander (Zahl = Anzahl gewählter Filter). Die Auswahl erscheint in Gruppen (Gerichte, Saison & Zeit, Ernährung, Nährwerte) als farbige Schildchen in den Farben der Rezept-Markierungen; jede Küche hat eine eigene Farbe. Gewählte Filter stehen unter den Menüs und lassen sich dort mit einem Tipp entfernen.
+
+## Symbole (16.12.2026)
+
+- Icons8-Symbole wurden kurz getestet und wieder entfernt. Es bleiben die eigenen Symbole aus `produkt-icons.svg` (erzeugt mit `tools/icons/`).
+
+## Geschmacks-Check zweimal pro Woche, Wischen wie bei Tinder (16.12.2026)
+
+- Der Geschmacks-Check kommt zweimal pro Woche (Montag–Mittwoch und Donnerstag–Sonntag; Schlüssel z. B. `2026-W51a` in `gruenkorb-geschmack.runden`).
+- Karten lassen sich nach rechts (mag ich) und links (mag ich nicht) wischen. Statt Knöpfen wird gewischt: rechts = mag ich, links = mag ich nicht, nach oben = egal (zusätzlich ein kleiner „Egal“-Knopf; am Computer Pfeiltasten ← / → / ↑). Beim Ziehen färbt sich die Karte nur leicht. Erst nach dem Wischen springt die Karte kurz in die Mitte, dort erscheint ein grünes Häkchen bzw. ein rotes X, dann fliegt sie zur Seite hinaus; die nächste Karte blendet sich ein. Die Knöpfe darunter lösen dieselbe Animation aus.

@@ -1947,7 +1947,8 @@
 .gs-head .center-modal-title { margin: 0; }
 .gs-sub { font-size: var(--t-xs); color: var(--muted); margin: 6px 0 14px; }
 .gs-karte {
-	touch-action: pan-y; user-select: none; cursor: grab;
+	position: relative;
+	touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
 	background: var(--surface); border: 0.5px solid var(--border); border-radius: 20px;
 	padding: 22px 16px 18px; margin-bottom: 14px; transition: transform .2s ease, background .2s ease;
 }
@@ -2033,3 +2034,67 @@
 .kb-home-thumb .pi { width: 1.5em; height: 1.5em; }
 .kb-tile-emoji .pi { width: 1.5em; height: 1.5em; }
 .gm-scan-recipe .pi { width: 28px; height: 28px; }
+
+/* Kochbuch: Symbolleiste ohne Suchleiste – drei gleich breite Knöpfe */
+.tb-row--ohne-suche .tb-btn { flex: 1 1 0; }
+
+/* Kochbuch-Filter als Ausklapp-Menüs mit farbigen Auswahl-Schildchen */
+.kb-dd-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.kb-dd-btn {
+	display: flex; align-items: center; gap: 8px; justify-content: space-between;
+	background: var(--surface); border: 0.5px solid var(--border); border-radius: 14px;
+	padding: 12px 14px; font: inherit; font-size: var(--t-md, 15px); font-weight: 600; color: var(--text);
+	cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.kb-dd-btn > span:first-child { flex: 1; text-align: left; }
+.kb-dd-btn.has-sel { border-color: var(--green-dark); }
+.kb-dd-pfeil { transition: transform .18s; color: var(--muted); }
+.kb-dd-btn.is-open .kb-dd-pfeil { transform: rotate(180deg); }
+.kb-dd-count { background: var(--green-dark); color: var(--cream); border-radius: 50px; min-width: 22px; height: 22px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+:root[data-theme="dark"] .kb-dd-count { background: var(--green-light); color: #2f5b23; }
+.kb-dd-panel { padding: 14px 14px 12px; margin-bottom: var(--s-md); }
+.kb-dd-gruppe { font-size: var(--t-xs); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 4px 0 8px; }
+.kb-dd-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+.kb-dd-fuss { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+.kb-dd-fertig { width: auto; padding: 9px 22px; margin: 0; }
+.kb-cchip {
+	border: 1.5px solid transparent; background: var(--c-bg); color: var(--c-fg);
+	border-radius: 50px; padding: 7px 13px; font: inherit; font-size: var(--t-sm); font-weight: 500; white-space: nowrap;
+	cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.kb-cchip.is-on { background: var(--c-fg); color: #fff; border-color: var(--c-fg); }
+:root[data-theme="dark"] .kb-cchip { background: color-mix(in srgb, var(--c-fg) 28%, #1f1f1f); color: color-mix(in srgb, var(--c-bg) 85%, #fff); }
+:root[data-theme="dark"] .kb-cchip.is-on { background: var(--c-bg); color: var(--c-fg); border-color: var(--c-bg); }
+.kb-filter-aktiv { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: var(--s-md); }
+.kb-filter-aktiv[hidden] { display: none; }
+.pf-credits a { color: var(--green-dark); }
+:root[data-theme="dark"] .pf-credits a { color: var(--green-light); }
+
+/* Food-Profil: Werte passen in die schmale Spalte (nichts wird abgeschnitten) */
+.fp-compact .profil-metric-cell { min-width: 0; }
+.fp-compact .profil-metric-cell-val { font-size: 16px; }
+.fp-compact .profil-metric-cell-icon-bg { width: 30px; height: 30px; }
+.fp-compact .profil-metric-cell-icon { width: 16px; height: 16px; }
+
+/* Tinder-Wischen: grünes Häkchen / rotes X erscheinen erst nach dem Wischen in der Kartenmitte */
+.gs-karte:active { cursor: grabbing; }
+.gs-karte img, .gs-karte svg { pointer-events: none; }
+.gs-karte { --tint-ja: 0; --tint-nein: 0; }
+.gs-stempel {
+	position: absolute; left: 50%; top: 42%; z-index: 2; width: 108px; height: 108px; margin: -54px 0 0 -54px;
+	border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff;
+	box-shadow: 0 8px 24px rgba(0,0,0,.18); pointer-events: none; opacity: 0; transform: scale(.4);
+}
+.gs-stempel svg { width: 62px; height: 62px; }
+.gs-stempel--ja { background: #3f9a3a; }
+.gs-stempel--nein { background: #d6453b; }
+.gs-karte.zeigt-ja .gs-stempel--ja, .gs-karte.zeigt-nein .gs-stempel--nein { animation: gs-stempel-auf .32s cubic-bezier(.2,1.4,.4,1) forwards; }
+@keyframes gs-stempel-auf { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+.gs-karte { background: color-mix(in srgb, color-mix(in srgb, var(--surface), #e3f0d8 calc(var(--tint-ja) * 100%)), #fbe3df calc(var(--tint-nein) * 100%)); }
+:root[data-theme="dark"] .gs-karte { background: color-mix(in srgb, color-mix(in srgb, var(--surface), #22331b calc(var(--tint-ja) * 100%)), #3a201d calc(var(--tint-nein) * 100%)); }
+.gs-karte.zeigt-ja { --tint-ja: 1; --tint-nein: 0; }
+.gs-karte.zeigt-nein { --tint-nein: 1; --tint-ja: 0; }
+@media (prefers-reduced-motion: reduce) { .gs-karte.zeigt-ja .gs-stempel--ja, .gs-karte.zeigt-nein .gs-stempel--nein { animation: none; opacity: 1; transform: none; } }
+.gs-karte:focus { outline: none; }
+.gs-egal { display: block; margin: 14px auto 0; padding: 8px 22px; border-radius: 999px; border: 1px solid var(--border, #e2e2d8); background: transparent; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; }
+.gs-egal:hover { color: var(--text); }

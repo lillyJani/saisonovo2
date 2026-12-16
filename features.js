@@ -977,7 +977,8 @@ const KB = {
   suche: '',
   returnTab: 'season',
   view: 'kochbuch',    // Saisonküche: 'saison' | 'kochbuch' (startet im Kochbuch)
-  filter: [],          // aktive Filter-Chips im Kochbuch (Schlüssel aus KB_KATEGORIEN)
+  filter: [],          // aktive Küchen-Filter (Schlüssel aus KB_KUECHEN)
+  kat: [],             // aktive Kategorien (Schlüssel aus KB_KATEGORIEN) – nur mit Premium
   detailId: null,
   detailPortionen: null,
   _matchCache: {},
@@ -1475,8 +1476,7 @@ function kbInitTab() { openKochbuch(); }
 function kbRenderKochbuch() {
   if (!document.getElementById('pane-kochbuch')) return;
   if (!_kbDataReady()) { kbLoad(); setTimeout(kbRenderKochbuch, 400); return; }
-  const search = document.getElementById('kb-search');
-  if (search && search.value !== KB.suche) search.value = KB.suche;
+  KB.suche = '';   // Die Suchleiste im Kochbuch gibt es nicht mehr
   kbRenderSavedButton();
   gsRenderHinweis();
   kbRenderWoche();
@@ -1513,14 +1513,76 @@ function _kbFilterSichtbar() {
   return KB_KUECHEN.filter(k => vorhanden.has(k.key));
 }
 
+// Kategorien für „Alle Rezepte“ (Premium): Gerichtsarten (Hauptgericht, Suppe …) gelten als „oder“,
+// alle übrigen (z. B. Schnell, Vegan, Low Carb) müssen zusätzlich zutreffen.
+const _KB_KAT_TYP = new Set(['hauptgericht', 'suppe', 'salat', 'fruehstueck', 'dessert']);
+
+// Farben der Filter (Hintergrund, Schrift) – passend zu den Markierungen auf den Rezeptkarten
+const _KB_FILTER_FARBE = {
+  saison: ['#dcefd2', '#2f6b1f'], schnell: ['#ececec', '#4b4b4b'],
+  hauptgericht: ['#fde6cf', '#8a4a10'], suppe: ['#fbe3d6', '#9a3a1a'], salat: ['#e2f2d4', '#3d6b14'],
+  fruehstueck: ['#fff0c2', '#7a5a00'], dessert: ['#fbe1ec', '#9a2a5a'],
+  vegetarisch: ['#e8f3d6', '#4a6b14'], vegan: ['#d7efd9', '#1e6b2e'], laktosefrei: ['#dceefa', '#1d5c86'],
+  glutenfrei: ['#fbeccd', '#8a5a00'], highprotein: ['#ece2f8', '#5b3593'], lowcarb: ['#d6f1ee', '#0f6a60'],
+  kalorienarm: ['#e3ecfb', '#2c4f9a'], ballaststoffe: ['#f2e4d6', '#7a4a1d'], fettarm: ['#d9f2f8', '#12667a'],
+  deutsch: ['#f0e6d6', '#6b4a1e'], italienisch: ['#fde0dc', '#a3271d'], europa: ['#e0e8fa', '#2c4f9a'],
+  mediterran: ['#fdeccc', '#8a5a00'], asiatisch: ['#fbe0e6', '#a01e4a'], indisch: ['#fde7cf', '#a3500e'],
+  amerikanisch: ['#e3e9f3', '#33507a'], lateinamerika: ['#e6f4d6', '#3f6b14'], afrikanisch: ['#f6e2cf', '#7a3e12'],
+};
+const _KB_KAT_GRUPPEN = [
+  ['Gerichte', ['hauptgericht', 'suppe', 'salat', 'fruehstueck', 'dessert']],
+  ['Saison & Zeit', ['saison', 'schnell']],
+  ['Ernährung', ['vegetarisch', 'vegan', 'laktosefrei', 'glutenfrei']],
+  ['Nährwerte', ['highprotein', 'lowcarb', 'kalorienarm', 'ballaststoffe', 'fettarm']],
+];
+let _kbDdOffen = null;   // 'kat' | 'kueche' | null
+
+function _kbChipHtml(key, label, an, onclick) {
+  const [bg, fg] = _KB_FILTER_FARBE[key] || ['#efeae2', '#6b5a3e'];
+  return `<button class="kb-cchip${an ? ' is-on' : ''}" style="--c-bg:${bg};--c-fg:${fg}" onclick="${onclick}" aria-pressed="${an}">${an ? '✓ ' : ''}${_gmEsc(label)}</button>`;
+}
+function _kbKatLabel(key) { return KB_KATEGORIEN.find(k => k.key === key)?.titel || key; }
+function _kbKuecheLabel(key) { return KB_KUECHEN.find(k => k.key === key)?.label || key; }
+
+function kbDropdown(welches) {
+  _kbDdOffen = _kbDdOffen === welches ? null : welches;
+  kbRenderFilters();
+}
+
 function kbRenderFilters() {
-  const el = document.getElementById('kb-filters');
-  if (!el) return;
-  const aktiv = KB.filter;
-  const chips = _kbFilterSichtbar().map(f =>
-    `<button class="kb-fchip${aktiv.includes(f.key) ? ' is-on' : ''}" onclick="kbToggleFilter('${f.key}')" aria-pressed="${aktiv.includes(f.key)}">${f.label}</button>`).join('');
-  el.innerHTML = (aktiv.length
-    ? `<button class="kb-fchip kb-fchip--reset" onclick="kbResetFilter()" aria-label="Filter zurücksetzen">✕ Alle Küchen</button>` : '') + chips;
+  const row = document.getElementById('kb-dd-row');
+  if (!row) return;
+  const knopf = (id, titel, n) => `
+    <button class="kb-dd-btn${_kbDdOffen === id ? ' is-open' : ''}${n ? ' has-sel' : ''}" onclick="kbDropdown('${id}')" aria-expanded="${_kbDdOffen === id}" aria-controls="kb-dd-panel">
+      <span>${titel}</span>${n ? `<span class="kb-dd-count">${n}</span>` : ''}
+      <svg class="kb-dd-pfeil" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+    </button>`;
+  row.innerHTML = knopf('kat', 'Kategorien', KB.kat.length) + knopf('kueche', 'Küche', KB.filter.length);
+
+  const panel = document.getElementById('kb-dd-panel');
+  if (panel) {
+    panel.hidden = !_kbDdOffen;
+    if (_kbDdOffen === 'kat') {
+      panel.innerHTML = _KB_KAT_GRUPPEN.map(([titel, keys]) => `
+        <div class="kb-dd-gruppe">${titel}</div>
+        <div class="kb-dd-chips">${keys.map(k => _kbChipHtml(k, _kbKatLabel(k), KB.kat.includes(k), `kbToggleKat('${k}')`)).join('')}</div>`).join('')
+        + `<div class="kb-dd-fuss">${KB.kat.length ? '<button class="gm-link-btn" onclick="kbResetKat()">Alle abwählen</button>' : '<span></span>'}<button class="btn-primary kb-dd-fertig" onclick="kbDropdown(null)">Fertig</button></div>`;
+    } else if (_kbDdOffen === 'kueche') {
+      panel.innerHTML = `<div class="kb-dd-chips">${_kbFilterSichtbar().map(f => _kbChipHtml(f.key, f.label, KB.filter.includes(f.key), `kbToggleFilter('${f.key}')`)).join('')}</div>`
+        + `<div class="kb-dd-fuss">${KB.filter.length ? '<button class="gm-link-btn" onclick="kbResetFilter()">Alle abwählen</button>' : '<span></span>'}<button class="btn-primary kb-dd-fertig" onclick="kbDropdown(null)">Fertig</button></div>`;
+    } else panel.innerHTML = '';
+  }
+
+  // Gewählte Filter als farbige Schildchen (Tippen entfernt)
+  const aktivEl = document.getElementById('kb-filter-aktiv');
+  if (aktivEl) {
+    const teile = [
+      ...KB.kat.map(k => _kbChipHtml(k, _kbKatLabel(k) + ' ✕', false, `kbToggleKat('${k}')`)),
+      ...KB.filter.map(k => _kbChipHtml(k, _kbKuecheLabel(k) + ' ✕', false, `kbToggleFilter('${k}')`)),
+    ];
+    aktivEl.innerHTML = teile.join('');
+    aktivEl.hidden = !teile.length || !!_kbDdOffen;
+  }
 }
 
 function kbToggleFilter(key) {
@@ -1530,9 +1592,24 @@ function kbToggleFilter(key) {
   kbRenderList();
 }
 function kbResetFilter() { KB.filter = []; kbRenderFilters(); kbRenderList(); }
+function kbToggleKat(key) {
+  const i = KB.kat.indexOf(key);
+  if (i > -1) KB.kat.splice(i, 1); else KB.kat.push(key);
+  kbRenderFilters();
+  kbRenderList();
+}
+function kbResetKat() { KB.kat = []; kbRenderFilters(); kbRenderList(); }
+
+function _kbKatPasst(r) {
+  if (!KB.kat.length) return true;
+  const test = key => { const k = KB_KATEGORIEN.find(x => x.key === key); try { return !!k && k.test(r); } catch (e) { return false; } };
+  const typen = KB.kat.filter(k => _KB_KAT_TYP.has(k));
+  const rest = KB.kat.filter(k => !_KB_KAT_TYP.has(k));
+  return (!typen.length || typen.some(test)) && rest.every(test);
+}
 
 function _kbFilterPasst(r) {
-  return !KB.filter.length || KB.filter.includes(r.kuecheGruppe);
+  return (!KB.filter.length || KB.filter.includes(r.kuecheGruppe)) && _kbKatPasst(r);
 }
 
 // Rezept des Tages: dieselbe Karte auf der Startseite und oben im Kochbuch
@@ -1675,12 +1752,12 @@ function kbRenderList() {
   const label = document.getElementById('kb-list-label');
   if (label) label.textContent = q
     ? `${rezepte.length} ${premium ? 'Treffer' : 'Treffer in deiner Woche und deinen gespeicherten Rezepten'} für „${KB.suche.trim()}“`
-    : KB.filter.length ? `${rezepte.length} Rezepte · nach Saison sortiert` : `Alle ${rezepte.length} Rezepte · nach Saison sortiert`;
+    : (KB.filter.length || KB.kat.length) ? `${rezepte.length} Rezepte · nach Saison sortiert` : `Alle ${rezepte.length} Rezepte · nach Saison sortiert`;
   const mehr = gesperrt
     ? `<button class="kb-locked-more" onclick="kbPremiumZeigen('suche')">🔒 ${gesperrt} weitere ${gesperrt === 1 ? 'Rezept' : 'Rezepte'} mit Premium</button>` : '';
   listEl.innerHTML = rezepte.length
     ? rezepte.map(r => _kbCardHtml(r, r._info, favs)).join('') + mehr
-    : (mehr || `<div class="card kb-empty">Kein Rezept gefunden.<br><button class="gm-link-btn" onclick="KB.suche='';KB.filter=[];kbRenderKochbuch()">Suche und Filter zurücksetzen</button></div>`);
+    : (mehr || `<div class="card kb-empty">Kein Rezept gefunden.<br><button class="gm-link-btn" onclick="KB.suche='';KB.filter=[];KB.kat=[];kbRenderKochbuch()">Filter zurücksetzen</button></div>`);
 }
 
 function _kbDayOfYear() {
@@ -2039,54 +2116,109 @@ function _gsRender() {
       <h2 class="center-modal-title" id="gs-h">${_gs.anlass === 'onboarding' ? 'Was magst du?' : 'Geschmacks-Check'}</h2>
       <button class="center-modal-close" onclick="gsSchliessen()" aria-label="Schließen"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" width="18" height="18" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg></button>
     </div>
-    <p class="gs-sub">${_gs.i + 1} von ${_gs.karten.length} · nach links: mag ich nicht, nach rechts: mag ich</p>
+    <p class="gs-sub">${_gs.i + 1} von ${_gs.karten.length} · rechts ✓ · links ✕ · hoch = egal</p>
     <div class="gs-karte" id="gs-karte">
+      <div class="gs-stempel gs-stempel--ja" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+      <div class="gs-stempel gs-stempel--nein" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></div>
       <div class="gs-icon">${produktIcon(p.id, 'gs-pi') || _getProduktEmoji(p)}</div>
       <div class="gs-name">${_gmEsc(p.name)}</div>
       ${p.geschmack ? `<div class="gs-geschmack">${_gmEsc(p.geschmack)}</div>` : ''}
     </div>
-    <div class="gs-buttons">
-      <button class="gs-btn gs-btn--nein" onclick="gsAntwort(-1)">👎 Mag ich nicht</button>
-      <button class="gs-btn gs-btn--egal" onclick="gsAntwort(0)">Egal</button>
-      <button class="gs-btn gs-btn--ja" onclick="gsAntwort(1)">👍 Mag ich</button>
-    </div>`;
-  _gsSwipe(document.getElementById('gs-karte'));
+    <button class="gs-egal" onclick="gsAntwort(0)">Egal</button>`;
+  const karte = document.getElementById('gs-karte');
+  _gsSwipe(karte);
+  // Ohne Knöpfe: per Tastatur gehen die Pfeiltasten ← / →
+  karte.tabIndex = 0;
+  karte.setAttribute('aria-label', `${p.name}: Pfeil rechts = mag ich, Pfeil links = mag ich nicht, Pfeil hoch = egal`);
+  karte.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); gsAntwort(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); gsAntwort(-1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); gsAntwort(0); }
+  });
+  karte.focus({ preventScroll: true });
 }
 
+// Wischen wie bei Tinder: nach rechts = mag ich (grünes Häkchen), nach links = mag ich nicht (rotes X).
+// Das Zeichen in der Kartenmitte wird beim Ziehen deutlicher; die Karte fliegt danach zur Seite raus.
 function _gsSwipe(el) {
   if (!el) return;
-  let x0 = null, dx = 0;
-  el.addEventListener('pointerdown', e => { x0 = e.clientX; dx = 0; el.setPointerCapture(e.pointerId); el.style.transition = 'none'; });
+  let x0 = null, y0 = 0, dx = 0, dy = 0;
+  // Beim Ziehen färbt sich die Karte nur leicht; Häkchen/X erscheinen erst nach dem Loslassen
+  const zeigen = (wert, staerke) => {
+    el.style.setProperty('--tint-ja', wert > 0 ? staerke : 0);
+    el.style.setProperty('--tint-nein', wert < 0 ? staerke : 0);
+  };
+  el.addEventListener('pointerdown', e => {
+    if (el.classList.contains('is-weg')) return;
+    x0 = e.clientX; y0 = e.clientY; dx = 0; dy = 0;
+    el.setPointerCapture(e.pointerId); el.style.transition = 'none';
+  });
   el.addEventListener('pointermove', e => {
     if (x0 == null) return;
-    dx = e.clientX - x0;
-    el.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`;
-    el.classList.toggle('is-ja', dx > 40); el.classList.toggle('is-nein', dx < -40);
+    dx = e.clientX - x0; dy = e.clientY - y0;
+    // Nach oben gezogen (mehr hoch als seitlich) = „Egal“: Karte folgt nach oben, ohne Färbung
+    const hoch = dy < 0 && -dy > Math.abs(dx);
+    el.style.transform = hoch ? `translateY(${dy}px)` : `translate(${dx}px, ${dy * 0.3}px) rotate(${dx / 14}deg)`;
+    zeigen(hoch ? 0 : Math.sign(dx), hoch ? 0 : Math.min(1, Math.abs(dx) / 110));
   });
   const ende = () => {
     if (x0 == null) return;
-    x0 = null; el.style.transition = '';
-    if (Math.abs(dx) > 90) gsAntwort(dx > 0 ? 1 : -1);
-    else { el.style.transform = ''; el.classList.remove('is-ja', 'is-nein'); }
+    x0 = null;
+    if (dy < -90 && -dy > Math.abs(dx)) { gsAntwort(0); return; }
+    if (Math.abs(dx) > 90) { gsAntwort(dx > 0 ? 1 : -1); return; }
+    el.style.transition = 'transform .25s ease';
+    el.style.transform = '';
+    zeigen(0, 0);
   };
   el.addEventListener('pointerup', ende); el.addEventListener('pointercancel', ende);
 }
 
 function gsAntwort(wert) {
-  if (!_gs) return;
+  if (!_gs || _gs.laeuft) return;
   const p = _gs.karten[_gs.i];
   const g = gsLoad();
   g.produkte[p.id] = wert;
   gsSave(g);
-  _gs.i += 1;
-  _gsRender();
+  const el = document.getElementById('gs-karte');
+  const weiter = () => { if (!_gs) return; _gs.laeuft = false; _gs.i += 1; _gsRender(); _gsEinblenden(); };
+  if (!el || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { weiter(); return; }
+  _gs.laeuft = true;
+  el.classList.add('is-weg');
+  const breite = (el.offsetWidth || 300) * 1.6;
+  const rauswerfen = () => {
+    el.style.transition = 'transform .32s ease-in, opacity .32s ease-in';
+    el.style.transform = wert ? `translate(${wert * breite}px, 30px) rotate(${wert * 24}deg)` : 'translateY(-120%) scale(.92)';
+    el.style.opacity = '0';
+    setTimeout(weiter, 330);
+  };
+  if (!wert) { requestAnimationFrame(rauswerfen); return; }
+  // Erst nach der Entscheidung: Karte kurz zurück in die Mitte, Häkchen bzw. X springt auf, dann fliegt sie raus
+  el.style.transition = 'transform .18s ease-out';
+  el.style.transform = '';
+  el.classList.add(wert > 0 ? 'zeigt-ja' : 'zeigt-nein');
+  setTimeout(rauswerfen, 480);
+}
+function _gsEinblenden() {
+  const el = document.getElementById('gs-karte');
+  if (!el) return;
+  el.style.transition = 'none'; el.style.transform = 'scale(.92)'; el.style.opacity = '0';
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    el.style.transition = 'transform .22s ease-out, opacity .22s ease-out';
+    el.style.transform = ''; el.style.opacity = '';
+  }));
+}
+
+// Der Geschmacks-Check kommt zweimal pro Woche: Montag–Mittwoch und Donnerstag–Sonntag
+function _gsRunde(d = new Date()) {
+  const tag = d.getDay() || 7;
+  return `${_kbIsoWoche(d).key}${tag <= 3 ? 'a' : 'b'}`;
 }
 
 function gsSchliessen() {
   const ov = document.getElementById('gs-modal');
   if (_gs && _gs.i > 0) {
     const g = gsLoad();
-    const w = _kbIsoWoche().key;
+    const w = _gsRunde();
     if (!g.runden.includes(w)) { g.runden.push(w); g.runden = g.runden.slice(-30); gsSave(g); }
   }
   _gs = null;
@@ -2101,10 +2233,10 @@ function gsRenderHinweis() {
   const el = document.getElementById('gs-hinweis');
   if (!el) return;
   const g = gsLoad();
-  const offen = !g.runden.includes(_kbIsoWoche().key) && _gsAuswahl().length > 0;
+  const offen = !g.runden.includes(_gsRunde()) && _gsAuswahl().length > 0;
   el.innerHTML = offen ? `
     <div class="card gs-hinweis-card">
-      <div class="gs-hinweis-text"><strong>Geschmacks-Check der Woche</strong><br>Bewerte ${GS_RUNDE} Lebensmittel, die gerade Saison haben – dann passen deine Vorschläge besser.</div>
+      <div class="gs-hinweis-text"><strong>Geschmacks-Check</strong><br>${GS_RUNDE} Lebensmittel der Saison: nach rechts wischen, was dir schmeckt, nach links, was nicht – dann passen deine Vorschläge besser.</div>
       <button class="home-more-btn" onclick="gsStart('woche')">Los geht's</button>
     </div>` : '';
 }
@@ -2205,7 +2337,7 @@ function kbRenderPremiumTeaser() {
   el.innerHTML = kbIstPremium() ? '' : `
     <div class="card kb-premium-card">
       <div class="kb-premium-title">Mehr Auswahl mit Premium</div>
-      <p class="kb-premium-text">Vorschläge austauschen, die nicht passen, und alle ${n} Rezepte durchsuchen und filtern.</p>
+      <p class="kb-premium-text">Vorschläge austauschen, die nicht passen, und alle ${n} Rezepte ansehen – nach Kategorie und Küche gefiltert.</p>
       <button class="home-more-btn" onclick="kbPremiumZeigen('teaser')">Premium ansehen</button>
     </div>`;
 }
@@ -2223,7 +2355,7 @@ function kbPremiumZeigen(anlass) {
       ${grund ? `<p class="kb-info-text"><strong>${grund}</strong></p>` : ''}
       <ul class="kb-premium-list">
         <li>Vorschläge austauschen, die dir nicht gefallen</li>
-        <li>Alle Rezepte durchsuchen und filtern</li>
+        <li>Alle Rezepte ansehen, nach Kategorie und Küche gefiltert</li>
         <li>Später: Preise pro Rezept und Budget</li>
       </ul>
       <p class="kb-info-text kb-premium-note">Premium ist noch nicht buchbar. In der Testphase kannst du es kostenlos ausprobieren.</p>
@@ -3487,7 +3619,7 @@ const PI_IDS = new Set(["apfel", "birne", "quitte", "aprikose", "kirsche", "mira
 
 function produktIcon(id, cls) {
   if (!id || !PI_IDS.has(id)) return '';
-  return `<svg class="pi${cls ? ' ' + cls : ''}" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#pi-${id}"></use></svg>`;
+  return _piSvg(id, cls);
 }
 
 function _piSvg(symbol, cls) {
