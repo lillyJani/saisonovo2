@@ -8,7 +8,7 @@ Mobile Web-App für nachhaltiges Einkaufen und Kochen — mit Saisonkalender, Ba
 
 Die App läuft direkt im Browser, kein Download nötig:
 
-👉 **[lillyjani.github.io/saisonovo](https://lillyjani.github.io/saisonovo2/)**
+👉 **[lillyjani.github.io/saisonovo](https://lillyjani.github.io/saisonovo/)**
 
 ### Als App zum Homescreen hinzufügen
 
@@ -396,4 +396,34 @@ automatisch als „außerhalb der Saison“, auch wenn es sie als Lager- oder Im
   - Low-Carb/Keto blendet nichts aus; solche Rezepte werden beim Rezept des Tages bevorzugt.
   - Die Glutenprüfung erkennt jetzt auch Tagliatelle, Penne, Maultaschen, Sojasauce u. a.
     Glasnudeln gelten als glutenfrei.
+
+## Profil, Allergene, Listenfarben (16.12.2026)
+
+- **Profil:** kleines Profilbild links neben dem Namen statt großer Fläche.
+- **Einstellungen:**
+  - Dunkelmodus als schlichte Zeile
+  - Das Postleitzahl-Feld ist entfernt, weil die REWE-Preise noch nicht eingerichtet sind.
+- **Allergene:** die 14 Hauptallergene mit Kennbuchstaben (A Gluten … R Weichtiere).
+  - Sie sind in den Einstellungen wählbar und werden in `profile.allergien` gespeichert.
+  - Rezepte mit diesen Allergenen werden überall ausgeblendet (`KB_ALLERGENE`, `kbProfilFilter()` in features.js).
+  - Gemerkte oder eigene Rezepte zeigen in der Detailansicht einen roten Warnhinweis.
+  - Die Erkennung ist eine Stichwortprüfung der Zutatenliste. Bei schweren Allergien muss man das Rezept selbst prüfen; der Hinweis dazu steht in den Einstellungen.
+- **Einkaufsliste:** jede Kategorie hat eine eigene Farbe, auch im Dunkelmodus.
+- **Sternchen-Symbole (✦/✨) entfernt,** weil sie leicht nach KI aussehen.
+
+## Deine Woche, Premium und Saisonkalender als Knopf (16.12.2026)
+
+- **Deine Woche:** Das Kochbuch zeigt pro Kalenderwoche 7 feste Rezepte statt der ganzen Datenbank.
+  - Ausgewählt nach Profil (Ernährung, Allergene), Saison und Abwechslung: höchstens 4 Hauptgerichte, 2 Suppen, 2 Salate und 1 Frühstück, keine Desserts, nur deutschsprachige Rezepte.
+  - Jeden Montag gibt es neue Rezepte; innerhalb einer Woche bleibt die Auswahl gleich.
+  - Ändert sich das Profil, fliegen unpassende Rezepte raus und werden ersetzt.
+  - Mit „Diese Woche kochen“ wählt man Rezepte aus. Ein Knopf setzt die Zutaten aller ausgewählten Rezepte gesammelt auf die Einkaufsliste; gleiche Zutaten mit gleicher Einheit werden addiert.
+  - Das Rezept des Tages auf der Startseite ist das heutige der 7 (Montag = erstes).
+  - Gespeichert in `localStorage`: `gruenkorb-woche` und `gruenkorb-abgelehnt`. Die abgelehnten Rezepte sind die Grundlage fürs spätere Geschmacksprofil.
+- **Premium (Abo):**
+  - „Austauschen“ ersetzt ein Rezept der Woche durch das nächstpassende.
+  - Suche und Filter über alle Rezepte.
+  - Ohne Premium findet die Suche nur Rezepte aus der Woche, Gespeicherte und eigene Rezepte und zeigt, wie viele weitere es mit Premium gäbe.
+  - Eine echte Bezahlung gibt es noch nicht: In der Testphase lässt sich Premium kostenlos freischalten (`gruenkorb-premium = 'test'`) und in den Einstellungen wieder ausschalten.
+- **Saisonkalender:** kein Umschalter mehr. Er öffnet sich über den Knopf „Saisonkalender“ oben rechts in der Saisonküche und hat einen Zurück-Knopf.
 

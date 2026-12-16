@@ -1834,3 +1834,112 @@
 }
 :root[data-theme="dark"] .myth-hero::before { background: rgba(255, 255, 255, 0.05); }
 .myth-hero > * { position: relative; }
+
+/* ══════════════════════════════════════════════════════════════════
+   Überarbeitung 16.12. (Feedback-Board)
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Profil: kleines Profilbild links neben Name und Untertitel statt großer Bühne */
+.pf-name-wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: center; }
+.pf-name-wrap .pf-avatar--klein { grid-row: span 2; }
+.pf-name-wrap .pf-name, .pf-name-wrap .pf-subtitle { grid-column: 2; }
+.pf-avatar.pf-avatar--klein {
+	width: 52px; height: 52px; font-size: 24px; box-shadow: none;
+}
+:root[data-theme="dark"] .pf-avatar.pf-avatar--klein { box-shadow: none; }
+.pf-name-wrap .pf-avatar-level { display: none; }
+
+/* Einstellungen: Dunkelmodus als schlichte Zeile statt großer Karte */
+.pf-dark-row {
+	display: flex; align-items: center; justify-content: space-between;
+	margin-top: var(--s-lg); padding: 10px 0; border-top: 0.5px solid var(--border);
+	font-size: var(--t-md); color: var(--text);
+}
+
+/* Allergene */
+.allergen-pill { display: inline-flex; align-items: center; gap: 6px; }
+.allergen-code {
+	display: inline-flex; align-items: center; justify-content: center;
+	width: 18px; height: 18px; border-radius: 50%; font-size: 10.5px; font-weight: 700;
+	background: rgba(47, 91, 35, 0.12); color: var(--green-dark);
+}
+.allergen-pill.aktiv .allergen-code { background: rgba(255, 255, 255, 0.25); color: inherit; }
+.allergen-hinweis { font-size: var(--t-xs); margin-top: 8px; }
+.kb-allergen-warn {
+	margin: 0 0 var(--s-md); padding: 10px 12px; border-radius: 12px;
+	background: #fdecea; color: #8a2a20; font-size: var(--t-sm); line-height: 1.4;
+}
+:root[data-theme="dark"] .kb-allergen-warn { background: #3a1f1b; color: #f4b4aa; }
+
+/* Einkaufsliste: jede Kategorie mit eigener Farbe */
+#list-items .list-cat-head { --cat-bg: var(--accent-surface, #eef6e4); --cat-fg: var(--green-mid); background: var(--cat-bg); color: var(--cat-fg); }
+#list-items .list-cat--obst_gemuese { --cat-bg: #e7f2dd; --cat-fg: #3c6e22; }
+#list-items .list-cat--brot         { --cat-bg: #f6ebd9; --cat-fg: #8a5a1c; }
+#list-items .list-cat--kuehl        { --cat-bg: #e4eef8; --cat-fg: #2c5f8a; }
+#list-items .list-cat--fleisch      { --cat-bg: #f8e4e1; --cat-fg: #a33b32; }
+#list-items .list-cat--vorrat       { --cat-bg: #fbf0d4; --cat-fg: #876212; }
+#list-items .list-cat--fruehstueck  { --cat-bg: #f3e6f2; --cat-fg: #7d3f7b; }
+#list-items .list-cat--gewuerze     { --cat-bg: #fae8da; --cat-fg: #a24f1a; }
+#list-items .list-cat--getraenke    { --cat-bg: #dff1ef; --cat-fg: #1f6e68; }
+#list-items .list-cat--tk           { --cat-bg: #e3edf7; --cat-fg: #3d5f86; }
+#list-items .list-cat--drogerie     { --cat-bg: #ececf3; --cat-fg: #55557a; }
+#list-items .list-cat--sonstiges    { --cat-bg: #efefe9; --cat-fg: #5d5d52; }
+:root[data-theme="dark"] #list-items .list-cat--obst_gemuese { --cat-bg: #22331b; --cat-fg: #9fd38a; }
+:root[data-theme="dark"] #list-items .list-cat--brot         { --cat-bg: #352a1b; --cat-fg: #e3bb84; }
+:root[data-theme="dark"] #list-items .list-cat--kuehl        { --cat-bg: #1c2a38; --cat-fg: #9cc3e8; }
+:root[data-theme="dark"] #list-items .list-cat--fleisch      { --cat-bg: #3a201d; --cat-fg: #f0a59b; }
+:root[data-theme="dark"] #list-items .list-cat--vorrat       { --cat-bg: #352d17; --cat-fg: #e6c46c; }
+:root[data-theme="dark"] #list-items .list-cat--fruehstueck  { --cat-bg: #33213a; --cat-fg: #dcabd8; }
+:root[data-theme="dark"] #list-items .list-cat--gewuerze     { --cat-bg: #3a2618; --cat-fg: #f0b48a; }
+:root[data-theme="dark"] #list-items .list-cat--getraenke    { --cat-bg: #183330; --cat-fg: #8fd6cf; }
+:root[data-theme="dark"] #list-items .list-cat--tk           { --cat-bg: #1d2836; --cat-fg: #a5c0e0; }
+:root[data-theme="dark"] #list-items .list-cat--drogerie     { --cat-bg: #26263a; --cat-fg: #b8b8dc; }
+:root[data-theme="dark"] #list-items .list-cat--sonstiges    { --cat-bg: #2a2a25; --cat-fg: #c8c8b8; }
+
+/* ── Saisonküche: Saisonkalender nur per Knopf ── */
+.sk-head-btn {
+	display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+	background: var(--surface); border: 0.5px solid var(--border); color: var(--green-dark);
+	border-radius: 50px; padding: 7px 12px; font: inherit; font-size: var(--t-sm); font-weight: 500; cursor: pointer;
+}
+.sk-head-btn[hidden] { display: none; }
+:root[data-theme="dark"] .sk-head-btn { color: var(--green-light); }
+
+/* ── Deine Woche ── */
+.kb-week-sub { margin: -4px 0 var(--s-md); font-size: var(--t-sm); }
+.kb-week-item { position: relative; margin-bottom: var(--s-sm); }
+.kb-week-item .kb-card { margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.kb-week-heute {
+	position: absolute; top: -7px; left: 12px; z-index: 2;
+	background: var(--green-dark); color: var(--cream); border-radius: 50px;
+	font-size: 10.5px; font-weight: 600; padding: 2px 8px; letter-spacing: .02em;
+}
+.kb-week-actions {
+	display: grid; grid-template-columns: 1fr auto; gap: 6px;
+	background: var(--surface); border: 0.5px solid var(--border); border-top: 0;
+	border-radius: 0 0 16px 16px; padding: 8px 10px 10px;
+}
+.kb-week-plan, .kb-week-swap {
+	border: 0.5px solid var(--border); background: transparent; color: var(--text);
+	border-radius: 50px; padding: 7px 12px; font: inherit; font-size: var(--t-sm); cursor: pointer;
+}
+.kb-week-plan.is-on { background: var(--green-light); border-color: var(--green-light); color: var(--green-dark); font-weight: 500; }
+.kb-week-swap { color: var(--muted); }
+.kb-week-list-btn { width: 100%; margin: var(--s-xs) 0 var(--s-lg); }
+.kb-week-list-btn:disabled { opacity: .45; cursor: default; }
+
+/* ── Premium ── */
+.kb-premium-card { margin-bottom: var(--s-lg); }
+.kb-premium-title { font-weight: 600; font-size: var(--t-md); margin-bottom: 4px; }
+.kb-premium-text { font-size: var(--t-sm); color: var(--muted); margin: 0 0 10px; line-height: 1.45; }
+.kb-premium-list { margin: 8px 0 12px; padding-left: 20px; font-size: var(--t-sm); line-height: 1.6; color: var(--text); }
+.kb-premium-note { font-size: var(--t-xs); }
+.kb-locked-more {
+	width: 100%; margin-top: 4px; padding: 12px; border-radius: 14px; cursor: pointer;
+	border: 0.5px dashed var(--border); background: transparent; color: var(--green-dark);
+	font: inherit; font-size: var(--t-sm); font-weight: 500;
+}
+#kb-all-wrap[hidden], #kb-filter-wrap[hidden] { display: none; }
+.kb-premium-list { text-align: left; list-style: none; padding-left: 0; display: inline-block; }
+.kb-premium-list li { position: relative; padding-left: 22px; }
+.kb-premium-list li::before { content: "✓"; position: absolute; left: 0; color: var(--green-mid); font-weight: 700; }

@@ -2,6 +2,9 @@
       <!-- Kopf: Name oben links, Einstellungen rechts (9-Spalten-Raster: 6 + 3) -->
       <div class="pf-top g9">
         <div class="pf-name-wrap span-6">
+          <!-- Kleines Profilbild neben dem Namen (statt großer Bühne) -->
+          <div class="pf-avatar pf-avatar--klein" id="profile-avatar" aria-hidden="true">M</div>
+          <div class="pf-avatar-level" id="pf-avatar-level" hidden></div>
           <h1 class="pf-name" id="profile-name">Benutzer</h1>
           <div class="pf-subtitle" id="profile-subtitle">Neu in Saisonovo</div>
         </div>
@@ -14,12 +17,6 @@
 
       <!-- View Mode -->
       <div id="profile-view">
-        <!-- Avatar -->
-        <div class="pf-avatar-stage">
-          <div class="pf-avatar" id="profile-avatar">M</div>
-          <div class="pf-avatar-level" id="pf-avatar-level"></div>
-        </div>
-
         <!-- Level -->
         <div class="pf-level-head" id="gm-level-head"></div>
 
@@ -103,20 +100,35 @@
           <div class="auswahl" onclick="togglePill(this)">Glutenfrei</div>
         </div>
 
-        <h2>Darstellung</h2>
-        <div class="card">
-          <div class="toggle-row">
-            <span>Dunkelmodus</span>
-            <div class="toggle" id="dark-mode-toggle" onclick="toggleDarkMode()"></div>
-          </div>
+        <h2>Allergien</h2>
+        <p class="sub">Rezepte mit diesen Zutaten werden dir nicht mehr vorgeschlagen.</p>
+        <div class="auswahl-gruppe" id="edit-allergen-pills">
+          <div class="auswahl allergen-pill" data-code="A" onclick="togglePill(this)"><span class="allergen-code">A</span>Gluten</div>
+          <div class="auswahl allergen-pill" data-code="B" onclick="togglePill(this)"><span class="allergen-code">B</span>Krebstiere</div>
+          <div class="auswahl allergen-pill" data-code="C" onclick="togglePill(this)"><span class="allergen-code">C</span>Eier</div>
+          <div class="auswahl allergen-pill" data-code="D" onclick="togglePill(this)"><span class="allergen-code">D</span>Fisch</div>
+          <div class="auswahl allergen-pill" data-code="E" onclick="togglePill(this)"><span class="allergen-code">E</span>Erdnüsse</div>
+          <div class="auswahl allergen-pill" data-code="F" onclick="togglePill(this)"><span class="allergen-code">F</span>Soja</div>
+          <div class="auswahl allergen-pill" data-code="G" onclick="togglePill(this)"><span class="allergen-code">G</span>Milch</div>
+          <div class="auswahl allergen-pill" data-code="H" onclick="togglePill(this)"><span class="allergen-code">H</span>Schalenfrüchte</div>
+          <div class="auswahl allergen-pill" data-code="L" onclick="togglePill(this)"><span class="allergen-code">L</span>Sellerie</div>
+          <div class="auswahl allergen-pill" data-code="M" onclick="togglePill(this)"><span class="allergen-code">M</span>Senf</div>
+          <div class="auswahl allergen-pill" data-code="N" onclick="togglePill(this)"><span class="allergen-code">N</span>Sesam</div>
+          <div class="auswahl allergen-pill" data-code="O" onclick="togglePill(this)"><span class="allergen-code">O</span>Sulfite</div>
+          <div class="auswahl allergen-pill" data-code="P" onclick="togglePill(this)"><span class="allergen-code">P</span>Lupinen</div>
+          <div class="auswahl allergen-pill" data-code="R" onclick="togglePill(this)"><span class="allergen-code">R</span>Weichtiere</div>
+        </div>
+        <p class="sub allergen-hinweis">Die Prüfung läuft automatisch über die Zutatenliste. Bei schweren Allergien lies das Rezept bitte trotzdem selbst durch.</p>
+
+        <div class="pf-dark-row">
+          <span>Dunkelmodus</span>
+          <div class="toggle" id="dark-mode-toggle" onclick="toggleDarkMode()" role="switch" aria-label="Dunkelmodus"></div>
+        </div>
+        <div class="pf-dark-row pf-premium-row">
+          <span>Premium <span class="sub">(Testphase, kostenlos)</span></span>
+          <div class="toggle" id="premium-toggle" onclick="kbPremiumUmschalten(this)" role="switch" aria-label="Premium in der Testphase"></div>
         </div>
 
-        <h2>Einkaufen</h2>
-        <div class="card pf-plz-card">
-          <label class="pf-plz-label" for="edit-plz">Postleitzahl für Marktpreise</label>
-          <input type="text" id="edit-plz" class="edit-input" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="z. B. 10115" />
-          <p class="sub pf-plz-hint">Damit zeigt der Scanner REWE-Preise aus deiner Nähe (sobald im Backend ein Apify-Zugang eingerichtet ist).</p>
-        </div>
           </div>
           <div class="pf-settings-foot">
             <button class="btn-primary" onclick="saveProfile()">Speichern</button>

@@ -1203,6 +1203,44 @@ function _kbEnthaelt(r, re) {
   });
 }
 
+// ── Allergene (14 Hauptallergene, Kennbuchstaben wie auf Speisekarten) ──
+// Erkennung über Zutaten und Titel; eine Zutat zählt nur, wenn jede Alternative betroffen ist.
+const KB_ALLERGENE = {
+  A: { name: 'Gluten',         test: r => _kbHatGluten(r) },
+  B: { name: 'Krebstiere',     re: /(garnele|krabbe|scampi|shrimp|prawn|hummer|languste|flusskrebs|\bkrebs|crayfish|lobster|\bcrab)/i },
+  C: { name: 'Eier',           re: /(\bei\b|\beier|eigelb|eiweiß|eiweiss|eiklar|\begg|mayonnaise|\bmayo\b|baiser|meringue)/i },
+  D: { name: 'Fisch',          re: /(fisch|lachs|forelle|hering|matjes|sardelle|sardine|anchovis|kabeljau|seelachs|zander|karpfen|makrele|scholle|dorsch|thunfisch|\bfish|salmon|\btuna|anchov|bonito|dashi|worcester)/i },
+  E: { name: 'Erdnüsse',       re: /(erdnuss|erdnüss|peanut)/i },
+  F: { name: 'Soja',           re: /(soja|\bsoy|tofu|tempeh|edamame|\bmiso|tamari)/i },
+  G: { name: 'Milch',          test: r => _kbHatMilch(r) },
+  H: { name: 'Schalenfrüchte', re: /(mandel|haselnuss|haselnüss|walnuss|walnüss|cashew|pekan|pecan|paranuss|pistazie|macadamia|almond|hazelnut|walnut|pistachio|nougat|marzipan|krokant|(?<!muskat|kokos|erd)nüsse\b|(?<!muskat|kokos|erd)nuss\b|\bnuts?\b)/i },
+  L: { name: 'Sellerie',       re: /(sellerie|celery|celeriac|suppengrün|gemüsebrühe|brühwürfel|vegetable (?:stock|broth))/i },
+  M: { name: 'Senf',           re: /(senf|mustard)/i },
+  N: { name: 'Sesam',          re: /(sesam|sesame|tahin)/i },
+  O: { name: 'Sulfite',        re: /(\bwein\b|weißwein|weisswein|rotwein|\bwine\b|\bsekt\b|sherry|portwein|marsala|balsamico|essig|vinegar|rosine|getrocknete aprikose|softaprikose)/i },
+  P: { name: 'Lupinen',        re: /(lupin)/i },
+  R: { name: 'Weichtiere',     re: /(muschel|auster(?!npilz)|tintenfisch|kalmar|calamar|oktopus|krake|schnecke|squid|octopus|mussel|\bclam|oyster(?! mushroom)|scallop|\bsnail)/i },
+};
+// Für Allergene keine pflanzlichen Ausnahmen (z. B. „Sojamilch“ ist für Soja relevant)
+const _KB_KEINE_AUSNAHME = /(?!)/;
+function _kbHatAllergen(r, code) {
+  const a = KB_ALLERGENE[code];
+  if (!a) return false;
+  if (a.test) return a.test(r);
+  const titelTreffer = a.re.test(r.titel || '');
+  if (titelTreffer) return true;
+  return (r.zutaten || []).some(z => {
+    const teile = String(z.name || '').split(_KB_ALTERNATIVEN_RE).filter(t => t.trim());
+    return teile.length > 0 && teile.every(t => a.re.test(t));
+  });
+}
+function kbAllergeneImRezept(r, codes) {
+  return (codes || Object.keys(KB_ALLERGENE)).filter(c => _kbHatAllergen(r, c));
+}
+function _kbProfilAllergene() {
+  try { return JSON.parse(localStorage.getItem('gruenkorb-profile') || '{}').allergien || []; } catch (e) { return []; }
+}
+
 function _kbProfilDiaet() {
   try { return JSON.parse(localStorage.getItem('gruenkorb-profile') || '{}').diet || []; } catch (e) { return []; }
 }
@@ -1219,6 +1257,10 @@ function kbProfilFilter() {
   if (diet.includes('Kein Fisch')) regeln.push({ label: 'ohne Fisch', test: r => !_kbEnthaelt(r, _KB_FISCH_RE) });
   if (diet.includes('Laktosefrei')) regeln.push({ label: 'laktosefrei', test: r => !_kbHatMilch(r) });
   if (diet.includes('Glutenfrei')) regeln.push({ label: 'glutenfrei', test: r => !_kbHatGluten(r) });
+  const allergene = _kbProfilAllergene().filter(c => KB_ALLERGENE[c]);
+  if (allergene.length) {
+    regeln.push({ label: 'ohne ' + allergene.map(c => KB_ALLERGENE[c].name).join(', '), test: r => !allergene.some(c => _kbHatAllergen(r, c)) });
+  }
   return { labels: regeln.map(x => x.label), passt: r => regeln.every(x => x.test(r)) };
 }
 // Ältere Aufrufer
@@ -1359,30 +1401,25 @@ async function openKochbuch(overlay) {
 }
 
 function skInitTab() {
-  const pill = document.getElementById('kb-month-pill');
-  const heute = new Date();
-  if (pill) pill.textContent = `${heute.getDate()}. ${_GM_MONATE[heute.getMonth()]}`;
   skSetView(KB.view, true);
 }
 
+// Die Saisonküche zeigt das Kochbuch. Der Saisonkalender ist nur noch über den Knopf oben
+// rechts erreichbar und hat einen Zurück-Knopf.
 function skSetView(view, silent) {
-  KB.view = view === 'kochbuch' ? 'kochbuch' : 'saison';
-  document.querySelectorAll('.seg-btn').forEach(b => {
-    const on = b.dataset.view === KB.view;
-    b.classList.toggle('active', on);
-    b.setAttribute('aria-selected', on ? 'true' : 'false');
-  });
-  const track = document.querySelector('.seg-switch-track');
-  if (track) track.dataset.active = KB.view;
+  KB.view = view === 'saison' ? 'saison' : 'kochbuch';
+  const istKalender = KB.view === 'saison';
   const paneS = document.getElementById('pane-saison');
   const paneK = document.getElementById('pane-kochbuch');
-  if (paneS) paneS.style.display = KB.view === 'saison' ? '' : 'none';
-  if (paneK) paneK.style.display = KB.view === 'kochbuch' ? '' : 'none';
-  const regionPill = document.getElementById('sk-region-pill');
-  const monthPill = document.getElementById('kb-month-pill');
-  if (regionPill) regionPill.hidden = KB.view !== 'saison';
-  if (monthPill) monthPill.hidden = KB.view !== 'kochbuch';
-  if (KB.view === 'kochbuch') kbRenderKochbuch();
+  if (paneS) paneS.style.display = istKalender ? '' : 'none';
+  if (paneK) paneK.style.display = istKalender ? 'none' : '';
+  const titel = document.getElementById('sk-title');
+  if (titel) titel.textContent = istKalender ? 'Saisonkalender' : 'Saisonküche';
+  const cal = document.getElementById('sk-cal-btn');
+  const back = document.getElementById('sk-back-btn');
+  if (cal) cal.hidden = istKalender;
+  if (back) back.hidden = !istKalender;
+  if (!istKalender) kbRenderKochbuch();
   if (!silent) tabContent.querySelector('.scroll-area')?.scrollTo({ top: 0 });
 }
 
@@ -1398,7 +1435,8 @@ function kbRenderKochbuch() {
   const search = document.getElementById('kb-search');
   if (search && search.value !== KB.suche) search.value = KB.suche;
   kbRenderSavedButton();
-  kbRenderToday();
+  kbRenderWoche();
+  kbRenderPremiumTeaser();
   kbRenderFilters();
   kbRenderList();
 }
@@ -1472,7 +1510,7 @@ function _kbTodayCardHtml(r) {
           <span class="tag">${info.status.dot} ${info.status.label}</span>
         </div>
         <div class="recipe-meta">${r.zeit ? `${r.zeit} min · ` : ''}${info.gruen} von ${info.saisonZutaten} frischen Zutaten in Saison</div>
-        ${r.beschreibung ? `<div class="recipe-note">✦ ${_gmEsc(r.beschreibung)}</div>` : ''}
+        ${r.beschreibung ? `<div class="recipe-note">${_gmEsc(r.beschreibung)}</div>` : ''}
         <div class="kb-home-actions">
           <button class="recipe-button kb-home-secondary" onclick="kbOpenToday()">Rezept ansehen</button>
           <button class="recipe-button" onclick="KB.detailId='${r.id}';KB.detailPortionen=null;kbAddToList()">+ Einkaufsliste</button>
@@ -1577,7 +1615,20 @@ function kbRenderList() {
   if (!_kbDataReady()) { kbLoad(); setTimeout(kbRenderList, 400); return; }
   const favs = kbStore().favoriten;
   const q = KB.suche.trim().toLowerCase();
+  const premium = kbIstPremium();
+  const wrap = document.getElementById('kb-all-wrap');
+  if (wrap) wrap.hidden = !premium && !q;
+  const fw = document.getElementById('kb-filter-wrap');
+  if (fw) fw.hidden = !premium;
+  if (!premium && !q) { listEl.innerHTML = ''; return; }
+  // Ohne Premium: nur die 7 Wochenrezepte, gespeicherte und eigene Rezepte sind durchsuchbar
+  const erlaubt = premium ? null : new Set([...kbWoche().ids, ...favs, ...kbStore().eigene.map(r => r.id)]);
+  let gesperrt = 0;
   const rezepte = _kbRanked(kbAllRecipes()).filter(r => {
+    if (erlaubt && !erlaubt.has(r.id)) {
+      if (q && [r.titel, ...(r.zutaten || []).map(z => z.name)].join(' ').toLowerCase().includes(q)) gesperrt++;
+      return false;
+    }
     if (!_kbFilterPasst(r)) return false;
     if (!q) return true;
     const hay = [r.titel, r.beschreibung, ...(r.zutaten || []).map(z => z.name)].join(' ').toLowerCase();
@@ -1585,11 +1636,13 @@ function kbRenderList() {
   });
   const label = document.getElementById('kb-list-label');
   if (label) label.textContent = q
-    ? `${rezepte.length} Treffer für „${KB.suche.trim()}“`
+    ? `${rezepte.length} ${premium ? 'Treffer' : 'Treffer in deiner Woche und deinen gespeicherten Rezepten'} für „${KB.suche.trim()}“`
     : KB.filter.length ? `${rezepte.length} Rezepte · nach Saison sortiert` : `Alle ${rezepte.length} Rezepte · nach Saison sortiert`;
+  const mehr = gesperrt
+    ? `<button class="kb-locked-more" onclick="kbPremiumZeigen('suche')">🔒 ${gesperrt} weitere ${gesperrt === 1 ? 'Rezept' : 'Rezepte'} mit Premium</button>` : '';
   listEl.innerHTML = rezepte.length
-    ? rezepte.map(r => _kbCardHtml(r, r._info, favs)).join('')
-    : `<div class="card kb-empty">Kein Rezept gefunden.<br><button class="gm-link-btn" onclick="KB.suche='';KB.filter=[];kbRenderKochbuch()">Suche und Filter zurücksetzen</button></div>`;
+    ? rezepte.map(r => _kbCardHtml(r, r._info, favs)).join('') + mehr
+    : (mehr || `<div class="card kb-empty">Kein Rezept gefunden.<br><button class="gm-link-btn" onclick="KB.suche='';KB.filter=[];kbRenderKochbuch()">Suche und Filter zurücksetzen</button></div>`);
 }
 
 function _kbDayOfYear() {
@@ -1613,19 +1666,240 @@ function kbDietInfo() {
   return { regeln, labels: regeln.map(x => x.label), passt: r => regeln.every(x => x.test(r)) };
 }
 
-// Rezept des Tages: wechselt täglich, passt zur Ernährung im Profil und bevorzugt Rezepte,
-// die gerade voll in Saison sind. Findet sich nichts Passendes, wird die Ernährung gelockert.
+// Rezept des Tages: das heutige der 7 Wochenrezepte (Montag = 1. Rezept usw.)
 function kbRecipeOfDay() {
-  const ranked = _kbRanked(kbRezepteFuerMich());
-  const diet = kbDietInfo();
-  const passend = ranked.filter(diet.passt);
-  const basis = passend.length ? passend : ranked;
-  const saison = basis.filter(r => r._info.status.key === 'saison');
-  const list = saison.length ? saison : basis;
-  if (!list.length) return null;
-  const r = list[_kbDayOfYear() % list.length];
-  r._dietLabels = passend.length ? diet.labels : [];
-  return r;
+  const w = kbWoche();
+  if (!w.ids.length) return null;
+  const tag = (new Date().getDay() + 6) % 7;
+  const r = kbFind(w.ids[tag % w.ids.length]);
+  if (!r) return null;
+  const out = { ...r, _info: kbRecipeInfo(r) };
+  out._dietLabels = kbProfilFilter().labels;
+  return out;
+}
+
+/* ───────────── Deine Woche: 7 Vorschläge pro Kalenderwoche ─────────────
+   Jeden Montag gibt es 7 neue Rezepte: passend zu Ernährung und Allergien im Profil,
+   möglichst voll in Saison, abwechslungsreich (Hauptgerichte, Suppen, Salate, mal Frühstück).
+   Austauschen („Nicht mein Fall“) und alle Rezepte durchsuchen gibt es nur mit Premium.
+   Speicher: localStorage 'gruenkorb-woche' = { woche, sig, ids[], geplant[] },
+             'gruenkorb-abgelehnt' = abgelehnte Rezept-IDs (Grundlage fürs spätere Geschmacksprofil). */
+const KB_WOCHE_KEY = 'gruenkorb-woche';
+const KB_WOCHE_ANZAHL = 7;
+
+function _kbIsoWoche(d = new Date()) {
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const tag = t.getUTCDay() || 7;
+  t.setUTCDate(t.getUTCDate() + 4 - tag);
+  const jahr = t.getUTCFullYear();
+  const nr = Math.ceil(((t - Date.UTC(jahr, 0, 1)) / 86400000 + 1) / 7);
+  return { key: `${jahr}-W${String(nr).padStart(2, '0')}`, nr, jahr };
+}
+
+function _kbProfilSignatur() {
+  try {
+    const p = JSON.parse(localStorage.getItem('gruenkorb-profile') || '{}');
+    return JSON.stringify([(p.diet || []).slice().sort(), (p.allergien || []).slice().sort()]);
+  } catch (e) { return ''; }
+}
+
+function _kbAbgelehnt() {
+  try { return JSON.parse(localStorage.getItem('gruenkorb-abgelehnt') || '[]'); } catch (e) { return []; }
+}
+
+// Kandidaten in fester Reihenfolge für diese Woche: erst nach Saison, dann gemischt
+function _kbWochenKandidaten(seed) {
+  const abgelehnt = new Set(_kbAbgelehnt());
+  // Nur deutschsprachige Rezepte (englische Zutaten wären auf der Einkaufsliste unpraktisch)
+  const ranked = _kbRanked(kbRezepteFuerMich()).filter(r => !abgelehnt.has(r.id) && r.typ !== 'dessert' && r.lizenz?.sprache !== 'en');
+  const gut = ranked.filter(r => r._info.status.key === 'saison');
+  const mittel = ranked.filter(r => r._info.status.key !== 'saison');
+  // Deterministisch mischen (gleiche Woche → gleiche Reihenfolge)
+  const mischen = arr => {
+    let x = seed * 9301 + 49297;
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      x = (x * 9301 + 49297) % 233280;
+      const j = Math.floor((x / 233280) * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  return [...mischen(gut.slice(0, 60)), ...mischen(mittel.slice(0, 60)), ...gut.slice(60), ...mittel.slice(60)];
+}
+
+// Abwechslung: höchstens 4 Hauptgerichte, 2 Suppen, 2 Salate, 1 Frühstück
+const _KB_WOCHE_MAX = { hauptgericht: 4, suppe: 2, salat: 2, fruehstueck: 1 };
+function _kbWocheAuffuellen(ids, kandidaten) {
+  const zaehler = {};
+  ids.forEach(id => { const t = kbFind(id)?.typ || 'hauptgericht'; zaehler[t] = (zaehler[t] || 0) + 1; });
+  for (const r of kandidaten) {
+    if (ids.length >= KB_WOCHE_ANZAHL) break;
+    if (ids.includes(r.id)) continue;
+    const t = r.typ || 'hauptgericht';
+    if ((zaehler[t] || 0) >= (_KB_WOCHE_MAX[t] ?? 1)) continue;
+    ids.push(r.id); zaehler[t] = (zaehler[t] || 0) + 1;
+  }
+  // Falls die Grenzen zu streng waren: ohne Grenzen auffüllen
+  for (const r of kandidaten) { if (ids.length >= KB_WOCHE_ANZAHL) break; if (!ids.includes(r.id)) ids.push(r.id); }
+  return ids;
+}
+
+function kbWoche() {
+  const iso = _kbIsoWoche();
+  const sig = _kbProfilSignatur();
+  let w = null;
+  try { w = JSON.parse(localStorage.getItem(KB_WOCHE_KEY) || 'null'); } catch (e) { w = null; }
+  if (!_kbDataReady()) return w && w.woche === iso.key ? w : { woche: iso.key, ids: [], geplant: [] };
+  if (!w || w.woche !== iso.key) w = { woche: iso.key, sig, ids: [], geplant: [] };
+  // Profil geändert (z. B. neue Allergie): unpassende Rezepte rauswerfen und auffüllen
+  const passt = kbProfilFilter().passt;
+  const vorher = w.ids.join();
+  w.ids = w.ids.filter(id => { const r = kbFind(id); return r && passt(r) && r.lizenz?.sprache !== 'en'; });
+  w.geplant = (w.geplant || []).filter(id => w.ids.includes(id));
+  if (w.ids.length < KB_WOCHE_ANZAHL) _kbWocheAuffuellen(w.ids, _kbWochenKandidaten(iso.jahr * 100 + iso.nr));
+  if (w.ids.join() !== vorher || w.sig !== sig) { w.sig = sig; localStorage.setItem(KB_WOCHE_KEY, JSON.stringify(w)); }
+  return w;
+}
+
+function kbRenderWoche() {
+  const el = document.getElementById('kb-week');
+  if (!el) return;
+  const w = kbWoche();
+  const iso = _kbIsoWoche();
+  const label = document.getElementById('kb-week-label');
+  if (label) label.textContent = `Deine Woche · KW ${iso.nr}`;
+  const sub = document.getElementById('kb-week-sub');
+  const heuteIdx = (new Date().getDay() + 6) % 7;
+  const profil = kbProfilFilter().labels;
+  if (sub) sub.textContent = `7 Rezepte, ausgewählt nach Saison${profil.length ? ' und deinem Profil (' + profil.join(', ') + ')' : ''}. Neue gibt es am Montag.`;
+  const favs = kbStore().favoriten;
+  el.innerHTML = w.ids.map((id, i) => {
+    const r = kbFind(id);
+    if (!r) return '';
+    const info = kbRecipeInfo(r);
+    const geplant = w.geplant.includes(id);
+    return `
+      <div class="kb-week-item${geplant ? ' is-geplant' : ''}">
+        ${i === heuteIdx ? '<span class="kb-week-heute">Heute</span>' : ''}
+        ${_kbCardHtml(r, info, favs)}
+        <div class="kb-week-actions">
+          <button class="kb-week-plan${geplant ? ' is-on' : ''}" onclick="kbWochePlanen('${id}')" aria-pressed="${geplant}">${geplant ? '✓ Wird gekocht' : '+ Diese Woche kochen'}</button>
+          <button class="kb-week-swap" onclick="kbWocheTauschen('${id}')">${kbIstPremium() ? 'Austauschen' : '🔒 Austauschen'}</button>
+        </div>
+      </div>`;
+  }).join('') || '<div class="card kb-empty">Für dein Profil gibt es gerade keine passenden Rezepte.</div>';
+  const btn = document.getElementById('kb-week-list-btn');
+  if (btn) {
+    const n = w.geplant.length;
+    btn.disabled = n === 0;
+    btn.textContent = n ? `Zutaten für ${n} ${n === 1 ? 'Rezept' : 'Rezepte'} auf die Einkaufsliste` : 'Rezepte zum Kochen auswählen';
+  }
+}
+
+function kbWochePlanen(id) {
+  const w = kbWoche();
+  const i = w.geplant.indexOf(id);
+  if (i > -1) w.geplant.splice(i, 1); else w.geplant.push(id);
+  localStorage.setItem(KB_WOCHE_KEY, JSON.stringify(w));
+  kbRenderWoche();
+}
+
+function kbWocheTauschen(id) {
+  if (!kbIstPremium()) { kbPremiumZeigen('tauschen'); return; }
+  const w = kbWoche();
+  const ab = _kbAbgelehnt();
+  if (!ab.includes(id)) { ab.push(id); localStorage.setItem('gruenkorb-abgelehnt', JSON.stringify(ab.slice(-300))); }
+  const iso = _kbIsoWoche();
+  const ersatz = _kbWochenKandidaten(iso.jahr * 100 + iso.nr).find(r => !w.ids.includes(r.id));
+  const pos = w.ids.indexOf(id);
+  if (pos > -1) { if (ersatz) w.ids[pos] = ersatz.id; else w.ids.splice(pos, 1); }
+  w.geplant = w.geplant.filter(x => x !== id);
+  localStorage.setItem(KB_WOCHE_KEY, JSON.stringify(w));
+  kbRenderWoche();
+  _showToast(ersatz ? `Neuer Vorschlag: ${ersatz.titel}` : 'Kein weiterer passender Vorschlag');
+}
+
+// Zutaten aller ausgewählten Rezepte gesammelt auf die Liste (gleiche Zutat + Einheit wird addiert)
+function kbWocheAufListe() {
+  const w = kbWoche();
+  if (!w.geplant.length || typeof showRecipeImport !== 'function') return;
+  const sammlung = new Map();
+  for (const id of w.geplant) {
+    const r = kbFind(id);
+    if (!r) continue;
+    for (const z of kbRecipeInfo(r).zutaten) {
+      const key = `${String(z.name).trim().toLowerCase()}|${z.einheit || ''}`;
+      const alt = sammlung.get(key);
+      if (alt) { if (alt.amount != null && z.menge != null) alt.amount = Math.round((alt.amount + z.menge) * 100) / 100; }
+      else sammlung.set(key, { name: z.name, amount: z.menge != null ? Math.round(z.menge * 100) / 100 : null, unit: z.einheit || null });
+    }
+  }
+  showRecipeImport({ title: `Wochenplan · ${w.geplant.length} ${w.geplant.length === 1 ? 'Rezept' : 'Rezepte'}`, servings: '', ingredients: [...sammlung.values()] });
+}
+
+/* ───────────── Premium (Abo) ─────────────
+   Noch keine echte Bezahlung: In der Testphase lässt sich Premium kostenlos freischalten
+   (localStorage 'gruenkorb-premium' = 'test'), damit man das Konzept mit Nutzern testen kann. */
+function kbIstPremium() { return localStorage.getItem('gruenkorb-premium') === 'test'; }
+
+function kbRenderPremiumTeaser() {
+  const el = document.getElementById('kb-premium-teaser');
+  if (!el) return;
+  const n = (KB.rezepte || []).length + kbStore().eigene.length;
+  el.innerHTML = kbIstPremium() ? '' : `
+    <div class="card kb-premium-card">
+      <div class="kb-premium-title">Mehr Auswahl mit Premium</div>
+      <p class="kb-premium-text">Vorschläge austauschen, die nicht passen, und alle ${n} Rezepte durchsuchen und filtern.</p>
+      <button class="home-more-btn" onclick="kbPremiumZeigen('teaser')">Premium ansehen</button>
+    </div>`;
+}
+
+function kbPremiumZeigen(anlass) {
+  document.getElementById('kb-premium-modal')?.remove();
+  const ov = document.createElement('div');
+  ov.className = 'center-modal';
+  ov.id = 'kb-premium-modal';
+  const grund = anlass === 'tauschen' ? 'Vorschläge austauschen gibt es mit Premium.'
+    : anlass === 'suche' ? 'Alle Rezepte durchsuchen gibt es mit Premium.' : '';
+  ov.innerHTML = `
+    <div class="center-modal-card" role="dialog" aria-modal="true" aria-labelledby="kb-premium-h" onclick="event.stopPropagation()">
+      <h2 class="center-modal-title" id="kb-premium-h">Saisonovo Premium</h2>
+      ${grund ? `<p class="kb-info-text"><strong>${grund}</strong></p>` : ''}
+      <ul class="kb-premium-list">
+        <li>Vorschläge austauschen, die dir nicht gefallen</li>
+        <li>Alle Rezepte durchsuchen und filtern</li>
+        <li>Später: Preise pro Rezept und Budget</li>
+      </ul>
+      <p class="kb-info-text kb-premium-note">Premium ist noch nicht buchbar. In der Testphase kannst du es kostenlos ausprobieren.</p>
+      <div class="list-clear-actions">
+        <button class="btn-secondary" onclick="kbPremiumSchliessen()">Später</button>
+        <button class="btn-primary" onclick="kbPremiumTesten()">Kostenlos testen</button>
+      </div>
+    </div>`;
+  ov.addEventListener('click', kbPremiumSchliessen);
+  document.body.appendChild(ov);
+  requestAnimationFrame(() => ov.classList.add('open'));
+}
+function kbPremiumSchliessen() {
+  const ov = document.getElementById('kb-premium-modal');
+  if (!ov) return;
+  ov.classList.remove('open');
+  setTimeout(() => ov.remove(), 180);
+}
+function kbPremiumTesten() {
+  localStorage.setItem('gruenkorb-premium', 'test');
+  kbPremiumSchliessen();
+  _showToast('Premium-Testphase aktiv');
+  if (document.getElementById('pane-kochbuch')) kbRenderKochbuch();
+}
+function kbPremiumUmschalten(el) {
+  if (kbIstPremium()) kbPremiumBeenden(); else localStorage.setItem('gruenkorb-premium', 'test');
+  el?.classList.toggle('on', kbIstPremium());
+}
+function kbPremiumBeenden() {
+  localStorage.removeItem('gruenkorb-premium');
+  if (document.getElementById('pane-kochbuch')) kbRenderKochbuch();
 }
 
 function kbOpenToday() {
@@ -1770,7 +2044,7 @@ function kbOvRender(keepScroll) {
         : `<button class="kb-fav${fav ? ' active' : ''}" onclick="kbToggleFav('${r.id}')" aria-label="${fav ? 'Nicht mehr speichern' : 'Rezept speichern'}">${kbHeart(fav)}</button>`;
     head.innerHTML = `${back}<div class="kb-ov-actions">${aktion}${close}</div>`;
     const kicker = top.opts.heute
-      ? `<div class="kb-ov-kicker">✨ Rezept des Tages · ${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</div>`
+      ? `<div class="kb-ov-kicker">Rezept des Tages · ${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</div>`
       : (istTemp || r.eigene) && r.quelleName
         ? `<div class="kb-ov-kicker">Importiert von ${_gmEsc(r.quelleName)}</div>`
         : '';
@@ -1944,6 +2218,10 @@ function _kbRecipeBodyHtml(r, info, inOverlay) {
         ${(r.tags || []).includes('vegan') ? '<span class="kb-chip">🌱 vegan</span>' : (r.tags || []).includes('vegetarisch') ? '<span class="kb-chip">🥕 vegetarisch</span>' : ''}
         <span class="kb-chip kb-season--${info.status.key}">${info.status.dot} ${info.status.label}</span>
       </div>
+      ${(() => {
+        const treffer = kbAllergeneImRezept(r, _kbProfilAllergene());
+        return treffer.length ? `<div class="kb-allergen-warn" role="note"><strong>Achtung, enthält vermutlich:</strong> ${treffer.map(c => KB_ALLERGENE[c].name).join(', ')}</div>` : '';
+      })()}
 
       <div class="kb-stats g9">
         <div class="kb-stat span-4">
@@ -2086,7 +2364,7 @@ function kbSaveImported() {
   });
   kbSaveStore(st);
   const btn = document.getElementById('kb-import-save');
-  if (btn) { btn.textContent = '★ Im Kochbuch gespeichert'; btn.disabled = true; }
+  if (btn) { btn.textContent = '✓ Im Kochbuch gespeichert'; btn.disabled = true; }
   _showToast('📌 Im Kochbuch gespeichert');
 }
 
@@ -2119,8 +2397,8 @@ function kbRenderHomeSuggestion() {
   const note = document.getElementById('kb-home-diet-note');
   if (note) {
     note.textContent = r._dietLabels.length
-      ? `Saisonal und passend zu deiner Ernährung: ${r._dietLabels.join(' · ')}`
-      : 'Saisonal ausgewählt – wechselt jeden Tag';
+      ? `Aus deinen 7 Rezepten dieser Woche · ${r._dietLabels.join(', ')}`
+      : 'Aus deinen 7 Rezepten dieser Woche';
   }
   el.innerHTML = _kbTodayCardHtml(r);
 }
@@ -2872,7 +3150,7 @@ let _scanBackendDown = false;   // nach einem Fehlversuch in dieser Sitzung dire
 
 const _SCAN_MSG = {
   invalid_ean: 'Dieser Code ist keine gültige EAN. Bitte erneut scannen oder die Ziffern prüfen.',
-  not_found: '✦ Dieses Produkt ist noch nicht in Open Food Facts erfasst. Scanne ein anderes Produkt oder starte den Scanner neu.',
+  not_found: 'Dieses Produkt ist noch nicht in Open Food Facts erfasst. Scanne ein anderes Produkt oder starte den Scanner neu.',
   offline: '⚠️ Keine Verbindung zur Produktdatenbank. Bitte Internetverbindung prüfen und erneut scannen.',
   timeout: '⚠️ Die Produktdatenbank antwortet gerade nicht. Bitte gleich noch einmal scannen.',
 };
@@ -3309,6 +3587,7 @@ function scanSchedulePendingRefresh(result, versuch = 0) {
       const r = origToggle.apply(this, a);
       const inp = document.getElementById('edit-plz');
       if (inp) inp.value = localStorage.getItem('gruenkorb-plz') || '';
+      document.getElementById('premium-toggle')?.classList.toggle('on', kbIstPremium());
       return r;
     };
   }

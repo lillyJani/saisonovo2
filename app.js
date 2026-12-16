@@ -292,10 +292,13 @@ function startApp(skipChallenges) {
   const selectedChallengeIds = skipChallenges ? [] : Array.from(document.querySelectorAll('#onboard-challenge-options .challenge-option.selected'))
     .map(el => el.dataset.challengeId);
 
+  const allergien = Array.from(document.querySelectorAll('#edit-allergen-pills .auswahl.aktiv')).map(p => p.dataset.code);
+
   const profileData = {
     avatar,
     name,
     diet: finalDiet,
+    allergien,
     region: 'Deutschland',
     onboardingDate: new Date().toISOString()
   };
@@ -602,7 +605,7 @@ function renderList() {
   // damit man beim Einkaufen Bereich für Bereich abarbeiten kann.
   const offenHtml = typeof listGroupItems === 'function'
     ? listGroupItems(undone).map(g => `
-        <div class="list-cat-head"><span class="list-cat-icon">${g.icon}</span><span class="list-cat-name">${g.name}</span><span class="list-cat-count">${g.items.length}</span></div>
+        <div class="list-cat-head list-cat--${g.key}"><span class="list-cat-icon">${g.icon}</span><span class="list-cat-name">${g.name}</span><span class="list-cat-count">${g.items.length}</span></div>
         ${g.items.map(renderItem).join('')}`).join('')
     : undone.map(renderItem).join('');
   container.innerHTML = offenHtml + divider + done.map(renderItem).join('');
@@ -1041,7 +1044,7 @@ function renderProfileView() {
   const notes = [
     [1,  '🌱 Super Start! Jede Alternative zählt.'],
     [5,  '🌿 Du bist auf dem richtigen Weg!'],
-    [10, '✨ Du machst einen echten Unterschied!'],
+    [10, '🌻 Du machst einen echten Unterschied!'],
     [25, '🌍 Beeindruckend bewusst eingekauft!'],
     [50, '🏆 Du bist ein echtes Vorbild!'],
   ];
@@ -1184,6 +1187,11 @@ function loadEditForm() {
   const editNameEl = document.getElementById('edit-name');
   if (editNameEl) editNameEl.value = profile.name;
   
+  // Allergien
+  document.querySelectorAll('#edit-allergen-pills .auswahl').forEach(pill => {
+    pill.classList.toggle('aktiv', (profile.allergien || []).includes(pill.dataset.code));
+  });
+
   // Load diet
   const dietPills = document.querySelectorAll('#edit-diet-pills .auswahl');
   dietPills.forEach(pill => {
@@ -1206,10 +1214,13 @@ function saveProfile() {
   const oldProfile = JSON.parse(localStorage.getItem('gruenkorb-profile') || '{}');
   const finalDiet = diet.length > 0 ? diet : ['Alles'];
 
+  const allergien = Array.from(document.querySelectorAll('#edit-allergen-pills .auswahl.aktiv')).map(p => p.dataset.code);
+
   const profileData = {
     avatar,
     name,
     diet: finalDiet,
+    allergien,
     region: 'Deutschland',
     onboardingDate: oldProfile.onboardingDate || new Date().toISOString()
   };
@@ -1606,7 +1617,7 @@ function openMythCards() {
   overlay.innerHTML = `
     <div class="myth-cards-sheet">
       <div class="myth-cards-header">
-        <span class="myth-cards-label">✦ Mythos vs. Fakten</span>
+        <span class="myth-cards-label">Mythos vs. Fakten</span>
         <button onclick="closeMythCards()" class="myth-close-btn" aria-label="Schließen">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" width="16" height="16" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
         </button>
@@ -2616,7 +2627,7 @@ function applyPluLookup(plu) {
     msgEl.textContent = saisonScore.text;
     msgEl.className   = `scan-success-message ampel-${saisonScore.ampel}`;
   } else {
-    msgEl.textContent = '✦ Nicht in Saison für diesen Monat.';
+    msgEl.textContent = 'Nicht in Saison für diesen Monat.';
     msgEl.className   = 'scan-success-message ampel-rot';
   }
 
@@ -2765,7 +2776,7 @@ function applyPluResult(query) {
     msgEl.textContent = saisonScore.text;
     msgEl.className   = `scan-success-message ampel-${saisonScore.ampel}`;
   } else {
-    msgEl.textContent = '✦ Nicht in Saison für diesen Monat.';
+    msgEl.textContent = 'Nicht in Saison für diesen Monat.';
     msgEl.className   = 'scan-success-message ampel-rot';
   }
 
@@ -2884,7 +2895,7 @@ function renderScanResult(p, barcode) {
     msgEl.textContent = saisonScore.text;
     msgEl.className   = `scan-success-message ampel-${saisonScore.ampel}`;
   } else if (saisonMatch) {
-    msgEl.textContent = '✦ Nicht in Saison für diesen Monat.';
+    msgEl.textContent = 'Nicht in Saison für diesen Monat.';
     msgEl.className   = 'scan-success-message ampel-rot';
   } else {
     msgEl.textContent = _ecoscoreMsg(grade);
@@ -2970,14 +2981,14 @@ function _categoryEmoji(tags) {
 
 function _ecoscoreMsg(grade) {
   return {
-    'A-PLUS': '✦ Hervorragende Umweltbilanz — beste Wahl!',
-    'A': '✦ Ausgezeichnete Umweltbilanz — sehr gute Wahl!',
-    'B': '✦ Gute Umweltbilanz — nachhaltige Entscheidung.',
-    'C': '✦ Mittlere Umweltbilanz — öfter Alternativen wählen.',
-    'D': '✦ Hohe Umweltbelastung — gelegentlich besser meiden.',
-    'E': '✦ Sehr hohe Umweltbelastung — Alternativen bevorzugen.',
-    'F': '✦ Sehr hohe Umweltbelastung — Alternativen bevorzugen.',
-  }[grade] || '✦ Kein Öko-Score für dieses Produkt verfügbar.';
+    'A-PLUS': 'Hervorragende Umweltbilanz — beste Wahl!',
+    'A': 'Ausgezeichnete Umweltbilanz — sehr gute Wahl!',
+    'B': 'Gute Umweltbilanz — nachhaltige Entscheidung.',
+    'C': 'Mittlere Umweltbilanz — öfter Alternativen wählen.',
+    'D': 'Hohe Umweltbelastung — gelegentlich besser meiden.',
+    'E': 'Sehr hohe Umweltbelastung — Alternativen bevorzugen.',
+    'F': 'Sehr hohe Umweltbelastung — Alternativen bevorzugen.',
+  }[grade] || 'Kein Öko-Score für dieses Produkt verfügbar.';
 }
 
 function setScanStatus(msg) {

@@ -1,19 +1,9 @@
 <div class="scroll-area">
       <div class="list-header">
-        <h1>Saisonküche</h1>
-        <div class="season-region-button sk-header-pill" id="sk-region-pill">
-          <span>🇩🇪</span> Deutschland <i class="ti ti-chevron-down" aria-hidden="true"></i>
-        </div>
-        <span class="kb-month-text sk-header-pill" id="kb-month-pill" hidden>–</span>
-      </div>
-
-      <!-- Umschalter Saisonkalender ⇄ Kochbuch -->
-      <div class="seg-switch g9" role="tablist" aria-label="Ansicht wählen">
-        <div class="seg-switch-track span-9">
-          <button class="seg-btn" role="tab" data-view="saison" onclick="skSetView('saison')">Saisonkalender</button>
-          <button class="seg-btn" role="tab" data-view="kochbuch" onclick="skSetView('kochbuch')">Kochbuch</button>
-          <span class="seg-indicator" aria-hidden="true"></span>
-        </div>
+        <h1 id="sk-title">Saisonküche</h1>
+        <!-- Saisonkalender ist nur noch über diesen Knopf erreichbar -->
+        <button class="sk-head-btn" id="sk-cal-btn" onclick="skSetView('saison')"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="16" height="16" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg >Saisonkalender</button>
+        <button class="sk-head-btn" id="sk-back-btn" onclick="skSetView('kochbuch')" hidden>‹ Zurück</button>
       </div>
 
       <!-- ───────── Saisonkalender ───────── -->
@@ -61,18 +51,24 @@
           </button>
         </div>
 
-        <!-- Rezept des Tages direkt sichtbar -->
-        <div id="kb-today-wrap">
-          <div class="section-label">Rezept des Tages</div>
-          <div id="kb-today"></div>
+        <!-- Deine Woche: 7 feste Vorschläge pro Kalenderwoche -->
+        <div class="section-label" id="kb-week-label">Deine Woche</div>
+        <p class="sub kb-week-sub" id="kb-week-sub"></p>
+        <div id="kb-week" class="kb-list"></div>
+        <button class="btn-primary kb-week-list-btn" id="kb-week-list-btn" onclick="kbWocheAufListe()" disabled>Rezepte zum Kochen auswählen</button>
+
+        <!-- Hinweis auf Premium (nur ohne Premium) -->
+        <div id="kb-premium-teaser"></div>
+
+        <!-- Alle Rezepte: mit Premium immer, ohne Premium nur Suchtreffer aus Woche + Gespeichert -->
+        <div id="kb-all-wrap" hidden>
+          <div id="kb-filter-wrap">
+            <div class="section-label">Filter</div>
+            <div class="kb-filter-row" id="kb-filters" role="group" aria-label="Rezepte filtern"></div>
+          </div>
+          <div class="section-label" id="kb-list-label">Alle Rezepte</div>
+          <div id="kb-list" class="kb-list"></div>
         </div>
-
-        <!-- Filter statt Kategorien -->
-        <div class="section-label">Filter</div>
-        <div class="kb-filter-row" id="kb-filters" role="group" aria-label="Rezepte filtern"></div>
-
-        <div class="section-label" id="kb-list-label">Alle Rezepte · nach Saison sortiert</div>
-        <div id="kb-list" class="kb-list"></div>
 
         <p class="kb-footnote">Die Saison-Ampel jedes Rezepts wird live aus dem Saisonkalender für den aktuellen Monat berechnet. Gewürze, Öl und Getreide zählen als neutrale Vorratszutaten.</p>
       </section>
