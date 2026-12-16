@@ -2098,3 +2098,24 @@
 .gs-karte:focus { outline: none; }
 .gs-egal { display: block; margin: 14px auto 0; padding: 8px 22px; border-radius: 999px; border: 1px solid var(--border, #e2e2d8); background: transparent; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; }
 .gs-egal:hover { color: var(--text); }
+/* Info-Knopf auf der Geschmacks-Karte */
+.gs-info-btn { position: absolute; top: 10px; right: 10px; z-index: 3; width: 34px; height: 34px; border-radius: 50%; border: none; background: color-mix(in srgb, var(--surface), var(--text) 6%); color: var(--muted); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.gs-info-btn svg { width: 20px; height: 20px; pointer-events: none; }
+.gs-info-btn:hover, .gs-karte.zeigt-info .gs-info-btn { color: var(--green-dark); background: color-mix(in srgb, var(--surface), var(--green-mid, #4c7a3a) 14%); }
+.gs-info { display: none; text-align: left; }
+.gs-karte.zeigt-info .gs-icon, .gs-karte.zeigt-info .gs-name, .gs-karte.zeigt-info .gs-geschmack { display: none; }
+.gs-karte.zeigt-info .gs-info { display: block; }
+.gs-info-kopf { display: flex; align-items: center; gap: 10px; margin: 0 40px 12px 0; }
+.gs-info-kopf strong { display: block; font-size: 17px; color: var(--text); }
+.gs-info-kopf span { font-size: var(--t-xs); color: var(--muted); }
+.gs-info-icon .pi, .gs-info-icon svg { width: 40px; height: 40px; }
+.gs-info-zeile { font-size: var(--t-sm); line-height: 1.4; color: var(--text); margin-bottom: 10px; }
+.gs-info-label { display: block; font-size: var(--t-xs); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--green-mid, #4c7a3a); margin-bottom: 3px; }
+:root[data-theme="dark"] .gs-info-label { color: var(--green-light); }
+.gs-info-land { color: var(--muted); }
+.gs-info .month-grid { grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 4px; }
+.gs-info .month-cell { padding: 6px 1px 8px; border-radius: 7px; font-size: 10.5px; }
+.gs-info .month-current { box-shadow: 0 0 0 2px var(--text); }
+.gs-info .month-current::after { bottom: 2px; width: 3px; height: 3px; }
+.gs-info .month-legend { gap: 4px 12px; margin-top: 8px; padding-top: 6px; }
+.gs-info .mleg { font-size: 10px; }

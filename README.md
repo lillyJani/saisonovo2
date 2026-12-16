@@ -8,7 +8,7 @@ Mobile Web-App für nachhaltiges Einkaufen und Kochen — mit Saisonkalender, Ba
 
 Die App läuft direkt im Browser, kein Download nötig:
 
-👉 **[lillyjani.github.io/saisonovo](https://lillyjani.github.io/saisonovo2/)**
+👉 **[lillyjani.github.io/saisonovo](https://lillyjani.github.io/saisonovo/)**
 
 ### Als App zum Homescreen hinzufügen
 
@@ -496,4 +496,4 @@ automatisch als „außerhalb der Saison“, auch wenn es sie als Lager- oder Im
 ## Geschmacks-Check zweimal pro Woche, Wischen wie bei Tinder (16.12.2026)
 
 - Der Geschmacks-Check kommt zweimal pro Woche (Montag–Mittwoch und Donnerstag–Sonntag; Schlüssel z. B. `2026-W51a` in `gruenkorb-geschmack.runden`).
-- Karten lassen sich nach rechts (mag ich) und links (mag ich nicht) wischen. Statt Knöpfen wird gewischt: rechts = mag ich, links = mag ich nicht, nach oben = egal (zusätzlich ein kleiner „Egal“-Knopf; am Computer Pfeiltasten ← / → / ↑). Beim Ziehen färbt sich die Karte nur leicht. Erst nach dem Wischen springt die Karte kurz in die Mitte, dort erscheint ein grünes Häkchen bzw. ein rotes X, dann fliegt sie zur Seite hinaus; die nächste Karte blendet sich ein. Die Knöpfe darunter lösen dieselbe Animation aus.
+- Karten lassen sich nach rechts (mag ich) und links (mag ich nicht) wischen. Statt Knöpfen wird gewischt: rechts = mag ich, links = mag ich nicht, nach oben = egal (zusätzlich ein kleiner „Egal“-Knopf; am Computer Pfeiltasten ← / → / ↑). Ein ⓘ-Knopf oben rechts auf der Karte zeigt Infos zum Lebensmittel (Kategorie, Geschmack, Saison im aktuellen Monat, Saisonverlauf, Anzahl Rezepte). Der Hinweis zum Geschmacks-Check bleibt vorerst immer oben im Kochbuch stehen (nach erledigter Runde mit „Weiter“). Beim Ziehen färbt sich die Karte nur leicht. Erst nach dem Wischen springt die Karte kurz in die Mitte, dort erscheint ein grünes Häkchen bzw. ein rotes X, dann fliegt sie zur Seite hinaus; die nächste Karte blendet sich ein. Die Knöpfe darunter lösen dieselbe Animation aus.

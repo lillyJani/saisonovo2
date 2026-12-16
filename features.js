@@ -2120,13 +2120,17 @@ function _gsRender() {
     <div class="gs-karte" id="gs-karte">
       <div class="gs-stempel gs-stempel--ja" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
       <div class="gs-stempel gs-stempel--nein" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></div>
+      <button class="gs-info-btn" id="gs-info-btn" onclick="gsInfo()" aria-label="Infos zu ${_gmEsc(p.name)}" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg></button>
       <div class="gs-icon">${produktIcon(p.id, 'gs-pi') || _getProduktEmoji(p)}</div>
       <div class="gs-name">${_gmEsc(p.name)}</div>
       ${p.geschmack ? `<div class="gs-geschmack">${_gmEsc(p.geschmack)}</div>` : ''}
+      <div class="gs-info">${_gsInfoHtml(p)}</div>
     </div>
     <button class="gs-egal" onclick="gsAntwort(0)">Egal</button>`;
   const karte = document.getElementById('gs-karte');
   _gsSwipe(karte);
+  // Der Info-Knopf soll nicht als Wischen zählen
+  document.getElementById('gs-info-btn')?.addEventListener('pointerdown', e => e.stopPropagation());
   // Ohne Knöpfe: per Tastatur gehen die Pfeiltasten ← / →
   karte.tabIndex = 0;
   karte.setAttribute('aria-label', `${p.name}: Pfeil rechts = mag ich, Pfeil links = mag ich nicht, Pfeil hoch = egal`);
@@ -2229,16 +2233,45 @@ function gsSchliessen() {
 }
 
 // Hinweiskarte im Kochbuch, solange der Check dieser Woche fehlt
+// Infos zum Lebensmittel direkt auf der Karte (Kategorie, Saison jetzt, Saisonverlauf, Rezepte)
+function _gsInfoHtml(p) {
+  const MON = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+  const monat = new Date().getMonth() + 1;
+  const score = _kbSaisonScore(p);
+  const punkt = score ? { gruen: '🟢', gelb: '🟡', rot: '🔴' }[score.ampel] || '⚪' : '⚪';
+  const jetzt = score
+    ? `${punkt} ${_gmEsc(score.text || '')}${score.land ? ` <span class="gs-info-land">(${_gmEsc(score.land === 'Suedeuropa' ? 'Südeuropa' : score.land === 'Suedamerika' ? 'Südamerika' : score.land)})</span>` : ''}`
+    : `⚪ Im ${MON[monat - 1]} kaum im Handel`;
+  let rezepte = 0;
+  try { if (_kbDataReady()) rezepte = kbRecipesWithProduct({ produktId: p.id, name: '' }).length; } catch (e) { /* Kochbuch noch nicht geladen */ }
+  return `
+    <div class="gs-info-kopf"><span class="gs-info-icon">${produktIcon(p.id, 'gs-pi-klein') || _getProduktEmoji(p)}</span><div><strong>${_gmEsc(p.name)}</strong><span>${_gmEsc(_katName(p.kategorie))}</span></div></div>
+    ${p.geschmack ? `<div class="gs-info-zeile"><span class="gs-info-label">So schmeckt's</span>${_gmEsc(p.geschmack)}</div>` : ''}
+    <div class="gs-info-zeile"><span class="gs-info-label">Im ${MON[monat - 1]}</span>${jetzt}</div>
+    <div class="gs-info-zeile"><span class="gs-info-label">Saisonverlauf</span>${_globalMonthGrid(p, monat)}</div>
+    ${rezepte ? `<div class="gs-info-zeile"><span class="gs-info-label">Im Kochbuch</span>in ${rezepte} Rezept${rezepte === 1 ? '' : 'en'}</div>` : ''}`;
+}
+function gsInfo() {
+  const karte = document.getElementById('gs-karte');
+  if (!karte) return;
+  const an = karte.classList.toggle('zeigt-info');
+  document.getElementById('gs-info-btn')?.setAttribute('aria-expanded', an);
+}
+
 function gsRenderHinweis() {
   const el = document.getElementById('gs-hinweis');
   if (!el) return;
   const g = gsLoad();
-  const offen = !g.runden.includes(_gsRunde()) && _gsAuswahl().length > 0;
-  el.innerHTML = offen ? `
+  // Bleibt vorerst immer oben im Kochbuch stehen, auch wenn die Runde schon erledigt ist
+  if (!_gsAuswahl().length) { el.innerHTML = ''; return; }
+  const erledigt = g.runden.includes(_gsRunde());
+  el.innerHTML = `
     <div class="card gs-hinweis-card">
-      <div class="gs-hinweis-text"><strong>Geschmacks-Check</strong><br>${GS_RUNDE} Lebensmittel der Saison: nach rechts wischen, was dir schmeckt, nach links, was nicht – dann passen deine Vorschläge besser.</div>
-      <button class="home-more-btn" onclick="gsStart('woche')">Los geht's</button>
-    </div>` : '';
+      <div class="gs-hinweis-text"><strong>Geschmacks-Check</strong><br>${erledigt
+        ? 'Diese Runde ist erledigt – du kannst gern noch mehr Lebensmittel bewerten.'
+        : `${GS_RUNDE} Lebensmittel der Saison: nach rechts wischen, was dir schmeckt, nach links, was nicht – dann passen deine Vorschläge besser.`}</div>
+      <button class="home-more-btn" onclick="gsStart('woche')">${erledigt ? 'Weiter' : "Los geht's"}</button>
+    </div>`;
 }
 
 /* ── Nach jedem Rezept nach dem Geschmack fragen ──
